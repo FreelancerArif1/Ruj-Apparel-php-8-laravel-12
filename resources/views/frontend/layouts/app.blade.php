@@ -33,6 +33,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
+
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="{{ asset(Helper::getSettings('site_favicon')) }}?v={{ time() }}">
     <link rel="apple-touch-icon" href="{{ asset(Helper::getSettings('site_favicon')) }}?v={{ time() }}">
@@ -44,17 +53,17 @@
             --theme-bg-black: #3333;
             --theme-bg-green: #33CC33;
             --theme-bg-blue: #0033CC;
-            --font-body--family: "Inter", sans-serif;
+            /* --font-body--family: "Inter", sans-serif;
             --font-body--style: normal;
-            --font-body--weight: 400;
+            --font-body--weight: 400; */
 
-            --font-heading--family: "Poppins", sans-serif;
+            /* --font-heading--family: "Poppins", sans-serif;
             --font-heading--style: normal;
             --font-heading--weight: 600;
 
             --font-button--family: "Poppins", sans-serif;
             --font-button--style: normal;
-            --font-button--weight: 600;
+            --font-button--weight: 600; */
 
             /* h1-h6 */
             --font-h1--size: 60px;
@@ -188,12 +197,13 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700" rel="stylesheet">
       
      <link rel="stylesheet" href="/frontend/assets/css/theme.css?v=<?php echo time(); ?>">
+     <link rel="stylesheet" href="/frontend/assets/css/ruja.css?v=<?php echo time(); ?>">
      
     <title>
         @hasSection('title')
             @yield('title')
         @else
-            {{ Helper::getSettings('application_name') ? Helper::getSettings('application_name') : 'Shanghai Welly International Trading Ltd ' }}
+            {{ Helper::getSettings('application_name') ? Helper::getSettings('application_name') : 'Ruja Apparels' }}
         @endif
     </title>
 </head>

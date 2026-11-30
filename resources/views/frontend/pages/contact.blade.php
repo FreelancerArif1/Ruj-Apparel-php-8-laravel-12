@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', 'Contact | ' . Helper::getSettings('application_name') ?? 'Shanghai Welly International Trading Ltd ')
+@section('title', 'Contact | ' . Helper::getSettings('application_name') ?? 'Ruja Apparels')
 @section('content')
     <main id="blog_page">
         <div class="page-banner overlay">
@@ -17,7 +17,7 @@
                                     Contact us
                                 </h3>
                                 <div class="about_main_paragraph" data-aos="fade-up" data-aos-delay="200">
-                                    Short description introducing Shanghai Welly International Trading Ltd : “Uniting clean energy, EV mobility,
+                                    Short description introducing Ruja Apparels: “Uniting clean energy, EV mobility,
                                     sustainable manufacturing, and industrial retail for multi-sector growth.”
                                 </div>
                             </div>
@@ -40,7 +40,7 @@
                                     Contact Us
                                 </h4>
                                 <p class="text text-18" data-aos="fade-up">
-                                    Feel free to contact us. Shanghai Welly International Trading Ltd  is a collective entity of sustainability-driven
+                                    Feel free to contact us. Ruja Apparels is a collective entity of sustainability-driven
                                     companies united under one ecosystem, dedicated to helping grow responsibly across
                                     multiple sectors.
                                 </p>

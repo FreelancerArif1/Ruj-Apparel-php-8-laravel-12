@@ -9,7 +9,7 @@
         <div class="col-lg-4">
 
         <a class="navbar-brand d-flex align-items-center nav_logo" href="/">
-            <img src="{{ Helper::getSettings('site_logo') ? asset(Helper::getSettings('site_logo')) : '/logo.png' }}"
+            <img src="/white-logo.png"
                 alt="logo-image">
         </a>
          <p class="mt-3 footer_about_us">
@@ -88,8 +88,8 @@
       </div>
       <hr class="border-secondary my-4">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-center developed_by">
-        <p class="small mb-2 mb-md-0">&copy; 2026 Shanghai Welly International Trading Ltd.. All rights reserved.</p>
-        <p class="small mb-0">Developed by  <a target="__blank" href="https://expotechltd.com.expoaccessories.com">Expo Technology</a></p>
+        <p class="small mb-2 mb-md-0">&copy; 2026 Ruja Apparels. All rights reserved.</p>
+        <p class="small mb-0">Developed by  <a target="__blank" href="https://rujaapparels.com/">Ruja Apparels</a></p>
       </div>
     </div>
   </footer>

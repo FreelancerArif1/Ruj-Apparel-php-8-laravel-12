@@ -1,0 +1,219 @@
+   .ruja-hero-section {
+        height: 82vh;
+        min-height: 560px;
+        max-height: 860px;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f3f1ed;
+    }
+
+    .rujaHeroSwiper,
+    .ruja-hero-slide {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ruja-hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Light gradient scrim so dark text stays crisp over bright/motion video */
+    .ruja-hero-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+            90deg,
+            rgba(248, 246, 242, 0.90) 0%,
+            rgba(248, 246, 242, 0.72) 45%,
+            rgba(248, 246, 242, 0.22) 100%
+        );
+        pointer-events: none;
+    }
+
+    .ruja-hero-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(2.5rem, 5vw, 4.25rem);
+        font-weight: 700;
+        line-height: 1.08;
+        color: #181a1f;
+        letter-spacing: -0.02em;
+    }
+
+    .ruja-hero-desc {
+        font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+        line-height: 1.65;
+        color: #4b5058;
+        max-width: 540px;
+        text-align: justify;
+    }
+
+    /* Warm bronze/ochre solid button + clean bordered secondary button */
+    .ruja-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #f69520;
+        border: 1px solid #f69520;
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        padding: 13px 22px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .ruja-btn-primary:hover,
+    .ruja-btn-primary:focus {
+        background-color: #725026;
+        border-color: #725026;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .ruja-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(24, 26, 31, 0.22);
+        color: #24272d;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        padding: 13px 22px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        backdrop-filter: blur(4px);
+        transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ruja-btn-outline:hover,
+    .ruja-btn-outline:focus {
+        background-color: #181a1f;
+        border-color: #181a1f;
+        color: #ffffff;
+    }
+
+
+
+    .ruja-swiper-nav {
+        color: #181a1f;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 50%;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .ruja-swiper-nav::after {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .ruja-swiper-pagination .swiper-pagination-bullet {
+        background: #181a1f;
+        opacity: 0.3;
+    }
+
+    .ruja-swiper-pagination .swiper-pagination-bullet-active {
+        background: #f69520;
+        opacity: 1;
+        width: 22px;
+        border-radius: 4px;
+    }
+
+    @media (max-width: 991.98px) {
+        .ruja-hero-section {
+            height: auto;
+            min-height: 620px;
+            max-height: none;
+        }
+
+        .ruja-hero-overlay {
+            background: linear-gradient(
+                180deg,
+                rgba(248, 246, 242, 0.92) 0%,
+                rgba(248, 246, 242, 0.84) 65%,
+                rgba(248, 246, 242, 0.92) 100%
+            );
+        }
+
+        .ruja-swiper-nav {
+            display: none;
+        }
+    }
+
+.swiper-button-next svg, .swiper-button-prev svg {
+    width: 40%;
+    height: 40%;
+    object-fit: contain;
+    transform-origin: center;
+}
+
+.ruja-swiper-nav {
+    z-index: 10;
+    width: 15px;
+    height: 15px;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    color: rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+    display: none;
+}
+
+.ruja-swiper-nav::after,
+.ruja-swiper-nav::before {
+    display: none !important;
+    content: none !important;
+}
+
+.swiper-button-prev.ruja-swiper-nav {
+    left: 24px;
+}
+
+.swiper-button-next.ruja-swiper-nav {
+    right: 24px;
+}
+
+.ruja-swiper-nav:hover {
+    color: rgba(255, 255, 255, 0.95);
+    transform: scale(1.08);
+}
+
+/* Optional: If your video background is bright/white, use dark semi-transparent arrows instead */
+.ruja-swiper-nav.dark-theme {
+    color: rgba(24, 26, 31, 0.45);
+}
+
+.ruja-swiper-nav.dark-theme:hover {
+    color: rgba(24, 26, 31, 0.9);
+}
+
+.ruja-stat-number {
+font-size: 20px;
+font-weight: 600;
+line-height: 1.15;
+color: #181a1f;
+}
+
+.ruja-stat-label {
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 0.09em;
+text-transform: uppercase;
+color: #6c727c;
+margin-top: 4px;
+}

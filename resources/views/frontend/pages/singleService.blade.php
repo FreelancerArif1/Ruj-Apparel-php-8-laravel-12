@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', 'News | ' . Helper::getSettings('application_name') ?? 'Shanghai Welly International Trading Ltd ')
+@section('title', 'News | ' . Helper::getSettings('application_name') ?? 'Ruja Apparels')
 @section('content')
     <main id="blog_page">
         <div class="page-banner overlay">

@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', 'Home | ' . Helper::getSettings('application_name') ?? 'Shanghai Welly International Trading Ltd ')
+@section('title', 'Home | ' . Helper::getSettings('application_name') ?? 'Ruja Apparels')
 @section('content')
 <main id="homepage" style="background-image: url(/frontend/assets/img/footer/footer-bg-larged.jpg)">
 
@@ -7,7 +7,7 @@
 
 
  <!-- ========== HERO SECTION ========== -->
-  <section id="home" class="hero-section">
+  <!-- <section id="home" class="hero-section">
     <div class="container">
       <div class="row align-items-center min-vh-75">
         <div class="col-lg-10">
@@ -41,31 +41,230 @@
       </div>
     </div>
   </div>
+</section> -->
+
+
+@php
+    $slides = $slides ?? [
+        [
+            'video' => asset('/slider/1.mp4'),
+            'poster' => asset('/slider/slider1.PNG'),
+            'title' => 'Ruja Apparels',
+            'description' => 'Ruja Apparels are an trading company in Bangladesh. We have good number of associated factory partners, where we produce any kind of garments in Knit, Woven and Sweaters for Men’s, Ladies and Children.',
+            'primary_btn_text' => 'PRODUCTS',
+            'primary_btn_url' => '#',
+            'secondary_btn_text' => 'SERVICES',
+            'secondary_btn_url' => '#',
+            'stats' => [
+                ['value' => '6+', 'label' => 'YEARS OF EXPERIENCE'],
+                ['value' => '6+', 'label' => 'COUNTRIES SERVED'],
+                ['value' => '36M+', 'label' => 'GARMENTS DELIVERED'],
+                ['value' => '163+', 'label' => 'GLOBAL PARTNERS'],
+            ],
+        ],
+        [
+            'video' => asset('/slider/3.mp4'),
+            'poster' => asset('/slider/slider2.PNG'),
+            'title' => 'Ruja Apparels',
+            'description' => 'Ruja Apparels are an trading company in Bangladesh. We have good number of associated factory partners, where we produce any kind of garments in Knit, Woven and Sweaters for Men’s, Ladies and Children.',
+            'primary_btn_text' => 'PRODUCTS',
+            'primary_btn_url' => '#',
+            'secondary_btn_text' => 'SERVICES',
+            'secondary_btn_url' => '#',
+            'stats' => [
+                ['value' => '100%', 'label' => 'COMPLIANT FACILITIES'],
+                ['value' => '250+', 'label' => 'SKILLED ARTISANS'],
+                ['value' => '45+', 'label' => 'FABRIC INNOVATIONS'],
+                ['value' => '24/7', 'label' => 'BUYER SUPPORT'],
+            ],
+        ],
+    ];
+@endphp
+
+<section class="ruja-hero-section position-relative overflow-hidden">
+    <div class="swiper rujaHeroSwiper h-100">
+        <div class="swiper-wrapper">
+            @foreach($slides as $index => $slide)
+                <div class="swiper-slide ruja-hero-slide position-relative">
+                    {{-- Background Video --}}
+                    <video
+                        class="ruja-hero-video"
+                        muted
+                        loop
+                        playsinline
+                        preload="{{ $index === 0 ? 'auto' : 'metadata' }}"
+                        poster="{{ $slide['poster'] ?? '' }}"
+                    >
+                        <source src="{{ $slide['video'] }}" type="video/mp4">
+                    </video>
+
+                    {{-- Soft Light Overlay for Readability --}}
+                    <div class="ruja-hero-overlay"></div>
+
+                    {{-- Slide Content --}}
+                    <div class="container h-100 position-relative z-2 d-flex flex-column justify-content-between py-5">
+                        <div class="row my-auto pt-3">
+                            <div class="col-12 col-lg-7 col-xl-6">
+                                <h1 class="ruja-hero-title mb-3">
+                                    {{ $slide['title'] }}
+                                </h1>
+
+                                <p class="ruja-hero-desc mb-4">
+                                    {{ $slide['description'] }}
+                                </p>
+
+                                <div class="d-flex flex-wrap align-items-center gap-3">
+                                    @if(!empty($slide['primary_btn_text']))
+                                        <a href="{{ $slide['primary_btn_url'] ?? '#' }}" class="btn ruja-btn-primary">
+                                            <span>{{ $slide['primary_btn_text'] }}</span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                                <polyline points="7 7 17 7 17 17"></polyline>
+                                            </svg>
+                                        </a>
+                                    @endif
+
+                                    @if(!empty($slide['secondary_btn_text']))
+                                        <a href="{{ $slide['secondary_btn_url'] ?? '#' }}" class="btn ruja-btn-outline">
+                                            {{ $slide['secondary_btn_text'] }}
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Bottom Stats Row --}}
+                        @if(!empty($slide['stats']))
+                            <div class="row g-4 pt-4 mt-2 border-top border-dark border-opacity-10">
+                                @foreach($slide['stats'] as $stat)
+                                    <div class="col-2 col-md-2">
+                                        <div class="ruja-stat-number">{{ $stat['value'] }}</div>
+                                        <div class="ruja-stat-label">{{ $stat['label'] }}</div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- Optional Swiper Controls --}}
+<div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+        <path d="M18 3L4 18L18 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</div>
+
+<div class="swiper-button-next ruja-swiper-nav" aria-label="Next slide">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+        <path d="M4 3L18 18L4 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</div>
+
+
+
+
+    </div>
 </section>
+
+
+{{-- Include before </body> if Swiper JS is not already loaded globally --}}
+{{-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> --}}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const swiperEl = document.querySelector('.rujaHeroSwiper');
+        if (!swiperEl || typeof Swiper === 'undefined') return;
+
+        function syncSlideVideos(swiperInstance) {
+            swiperInstance.slides.forEach((slide) => {
+                const video = slide.querySelector('video.ruja-hero-video');
+                if (!video) return;
+                video.pause();
+            });
+
+            const activeSlide = swiperInstance.slides[swiperInstance.activeIndex];
+            if (!activeSlide) return;
+
+            const activeVideo = activeSlide.querySelector('video.ruja-hero-video');
+            if (activeVideo) {
+                activeVideo.currentTime = 0;
+                const playPromise = activeVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        // Autoplay blocked by browser policy; poster remains visible
+                    });
+                }
+            }
+        }
+
+        const heroSwiper = new Swiper('.rujaHeroSwiper', {
+            loop: true,
+            speed: 700,
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true,
+            },
+            autoplay: {
+                delay: 7000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.ruja-swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            on: {
+                init: function () {
+                    syncSlideVideos(this);
+                },
+                slideChangeTransitionStart: function () {
+                    syncSlideVideos(this);
+                },
+            },
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
     <!-- ========== Company Introduction ========== -->
-  <section id="about-us" class="bg-light">
+  <!-- <section id="about-us" class="bg-light">
     <div class="about_overlay">
     <div class="container py-4">
       <div class="text-center mb-5">
-        <!-- <p class="text-uppercase text-danger fw-semibold small letter-spacing mb-2">Introduction</p> -->
         <h2 class="display-5 fw-bold mb-3"> Company <br> Introduction</h2>
         <p class="text-muted col-lg-10 mx-auto company_introduction">
         {{ Helper::getSettings('application_toll_free') ?: '#' }}</p>
       </div>
     </div>
     </div>
-  </section>
+  </section> -->
 
 
 
   <!-- ========== CORE SOLUTIONS ========== -->
-  <section id="services" class="py-5 bg-light">
+  <!-- <section id="services" class="py-5 bg-light">
     <div class="container py-4">
       <div class="text-center mb-5">
-        <!-- <p class="text-uppercase text-danger fw-semibold small letter-spacing mb-2">Core Solutions</p> -->
         <h2 class="display-5 fw-bold mb-3"> Our Specialities</h2>
         <p class="text-muted col-lg-8 mx-auto">
           Choose a partner that covers the full stack—fixtures, dispensing, and MRO—so you spend less time coordinating vendors and more time hitting yield, takt, and budget. We standardize what should be standard, and custom-engineer what must be bespoke.
@@ -93,7 +292,7 @@
 
       </div>
     </div>
-  </section>
+  </section> -->
 
 
 
@@ -171,13 +370,12 @@
 
 
  <!-- ========== GALLERY ========== -->
-<section id="introduction" class="py-5 bg-light">
+<!-- <section id="introduction" class="py-5 bg-light">
     <div class="container py-4">
         <div class="text-center mb-5">
-            <!-- <p class="text-uppercase text-danger fw-semibold small letter-spacing mb-2">Gallery</p> -->
             <h2 class="display-5 fw-bold mb-3">Our Gallery</h2>
             
-            <!-- Category Filters -->
+            
             <div class="row gallery_images">
                 <div class="col-12">
                     <div class="d-flex flex-wrap justify-content-center gap-2" id="category-filters">
@@ -198,7 +396,6 @@
                 </div>
             </div>
 
-            <!-- Gallery Grid -->
             <div class="row g-4" id="gallery">
                 @forelse($images as $image)
                     <div class="col-4 col-sm-6 col-md-4 col-lg-3 gallery-item" 
@@ -226,10 +423,10 @@
             </div>
         </div>
     </div>
-</section>
+</section> -->
 
 <!-- Unique Popup Slider Modal -->
-<div class="img-slider-modal-overlay" id="imgSliderModal">
+<!-- <div class="img-slider-modal-overlay" id="imgSliderModal">
     <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
     
     <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
@@ -241,19 +438,18 @@
     </div>
 
     <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
-</div>
+</div> -->
 
 
 
 
 
     <!-- ========== Our team ========== -->
-    <section class="our-team-section">
+    <!-- <section class="our-team-section">
         <div class="container">
 
           <div class="row">
             <div class="text-center mb-5">
-              <!-- <p class="text-uppercase text-danger fw-semibold small letter-spacing mb-2">Members</p> -->
               <h2 class="display-5 fw-bold mb-3"> Company  <br> Members </h2>
             </div>
           </div>
@@ -364,7 +560,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
 
 
@@ -376,10 +572,9 @@
 
 
   <!-- ========== CONTACT / CTA ========== -->
-  <section id="contact" class="py-5 bg-danger text-white bg-welly2">
+  <!-- <section id="contact" class="py-5 bg-danger text-white bg-welly2">
     <div class="container py-5 text-center">
-      <!-- <p class="text-uppercase fw-semibold small letter-spacing mb-2 opacity-75">Contact us</p> -->
-      <h2 class="display-4 fw-bold mb-3">Get in touch!</h2>
+       <h2 class="display-4 fw-bold mb-3">Get in touch!</h2>
       <p class="lead mb-4 col-lg-6 mx-auto opacity-90">
         Ready to improve your production line? Reach out for a consultation or request a quote today.
       </p>
@@ -443,7 +638,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
 
 

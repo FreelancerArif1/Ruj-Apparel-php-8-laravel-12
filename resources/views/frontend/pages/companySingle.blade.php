@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', 'Company | ' . Helper::getSettings('application_name') ?? 'Shanghai Welly International Trading Ltd ')
+@section('title', 'Company | ' . Helper::getSettings('application_name') ?? 'Ruja Apparels')
 @section('content')
     <main id="companysingle_page">
         <!-- Page Banner -->

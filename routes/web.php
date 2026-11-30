@@ -159,6 +159,10 @@ Route::get('admin/logout', [LoginController::class, 'logout'])->name('admin.logo
 Route::get('/', [FrontendController::class, 'home'])->name('home');
 Route::get('/about-us', [FrontendController::class, 'about'])->name('about');
 Route::get('/contact-us', [FrontendController::class, 'contact'])->name('contact');
+
+Route::get('/team', [FrontendController::class, 'team'])->name('team');
+Route::get('/career', [FrontendController::class, 'career'])->name('career');
+
 Route::post('/contact-submit', [FrontendController::class, 'contactsubmit'])->name('contact.submit');
 Route::get('/company/{slug}', [FrontendController::class, 'singleCompany'])->name('single.company');
 Route::get('/news', [FrontendController::class, 'news'])->name('news');
