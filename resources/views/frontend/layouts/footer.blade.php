@@ -21,18 +21,19 @@
         <div class="col-6 col-lg-2">
           <h6 class="text-white mb-3">Quick Links</h6>
           <ul class="list-unstyled">
-              <li class="mb-2"><a href="/" class="text-white-50 text-decoration-none">Home</a></li>
-              <li class="mb-2"><a href="/#about-us" class="text-white-50 text-decoration-none">About Us</a></li>
+              <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Home</a></li>
+              <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
               
-              <li class="mb-2"><a href="/news" class="text-white-50 text-decoration-none">News</a></li>
-              <li class="mb-2"><a href="/contact-us" class="text-white-50 text-decoration-none">Contact Us</a></li>
+              <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">News</a></li>
+              <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Contact Us</a></li>
             </ul>
         </div>
         <div class="col-6 col-lg-3">
           <h6 class="text-white mb-3">Solutions</h6>
           <ul class="list-unstyled">
             @foreach($services as $service)
-              <li class="mb-2"><a href="/service/{{ $service->slug }}" class="text-white-50 text-decoration-none">{{ $service->title }}</a></li>
+              <!-- <li class="mb-2"><a href="/service/{{ $service->slug }}" class="text-white-50 text-decoration-none">{{ $service->title }}</a></li> -->
+              <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">{{ $service->title }}</a></li>
             @endforeach
             </ul>
         </div>
