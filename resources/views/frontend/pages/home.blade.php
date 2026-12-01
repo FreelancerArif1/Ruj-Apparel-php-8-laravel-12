@@ -148,91 +148,69 @@
                 </div>
             @endforeach
         </div>
+    <div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+            <path d="M18 3L4 18L18 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
 
-        {{-- Optional Swiper Controls --}}
-<div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
-    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
-        <path d="M18 3L4 18L18 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-</div>
-
-<div class="swiper-button-next ruja-swiper-nav" aria-label="Next slide">
-    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
-        <path d="M4 3L18 18L4 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-</div>
-
-
-
-
+    <div class="swiper-button-next ruja-swiper-nav" aria-label="Next slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+            <path d="M4 3L18 18L4 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
     </div>
 </section>
 
 
-{{-- Include before </body> if Swiper JS is not already loaded globally --}}
-{{-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> --}}
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const swiperEl = document.querySelector('.rujaHeroSwiper');
-        if (!swiperEl || typeof Swiper === 'undefined') return;
-
-        function syncSlideVideos(swiperInstance) {
-            swiperInstance.slides.forEach((slide) => {
-                const video = slide.querySelector('video.ruja-hero-video');
-                if (!video) return;
-                video.pause();
-            });
-
-            const activeSlide = swiperInstance.slides[swiperInstance.activeIndex];
-            if (!activeSlide) return;
-
-            const activeVideo = activeSlide.querySelector('video.ruja-hero-video');
-            if (activeVideo) {
-                activeVideo.currentTime = 0;
-                const playPromise = activeVideo.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(() => {
-                        // Autoplay blocked by browser policy; poster remains visible
-                    });
-                }
-            }
-        }
-
-        const heroSwiper = new Swiper('.rujaHeroSwiper', {
-            loop: true,
-            speed: 700,
-            effect: 'fade',
-            fadeEffect: {
-                crossFade: true,
-            },
-            autoplay: {
-                delay: 7000,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: '.ruja-swiper-pagination',
-                clickable: true,
-            },
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            on: {
-                init: function () {
-                    syncSlideVideos(this);
-                },
-                slideChangeTransitionStart: function () {
-                    syncSlideVideos(this);
-                },
-            },
-        });
-    });
-</script>
 
 
 
 
+
+
+<!-- ======About Us Start====== -->
+ <section id="about_us_ruja">
+    
+<div class="container">
+    <div class="about_us_container"> 
+  <div class="contentLeft">
+    <div class="row">
+        <div class="imgWrapper">
+            <img src="https://images.unsplash.com/photo-1687579521048-217e24217d53?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcxNzl8&ixlib=rb-4.0.3&q=85" alt="">
+        </div>
+        <div class="imgWrapper">
+            <img src="https://images.unsplash.com/photo-1686580546412-80e80519abd7?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcyMDN8&ixlib=rb-4.0.3&q=85" alt="">
+        </div>
+        <div class="imgWrapper">
+            <img src="https://images.unsplash.com/photo-1688133338995-a394ce7314e4?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcyMDN8&ixlib=rb-4.0.3&q=85" alt="">
+        </div>
+        <div class="imgWrapper">
+            <img src="https://images.unsplash.com/photo-1686354715732-7e4685269a25?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcyNzN8&ixlib=rb-4.0.3&q=85" alt="">
+        </div>
+    </div>
+  </div>
+  <div class="contentRight">
+    <div class="content about_us_content">
+      <h2>About Us</h2>
+      <p>
+            Ruja Apparels company established by some energetic, enthusiasm group of people who has Textile education background and more than 15 years working experience in factories as well as buying and liaison office.
+                <br>
+            We are always ready to take the challenge of meeting buyers demand for all sort of high quality garments as per buyer’s requirement. We welcome customers from all over the world, and in return allow us to prove to you that Ruja Apparels can be your best source of buying. We always keep our promises to keep a good and long term business relationship to our customers all over the world.
+      </p>
+        <a href="#" class="btn ruja-btn-primary">
+            <span>Read More</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+        </a>
+    </div>
+  </div>
+</div>
+</div>
+ </section>
+<!-- ======About Us End====== -->
 
 
 
@@ -796,7 +774,63 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 </script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const swiperEl = document.querySelector('.rujaHeroSwiper');
+        if (!swiperEl || typeof Swiper === 'undefined') return;
 
+        function syncSlideVideos(swiperInstance) {
+            swiperInstance.slides.forEach((slide) => {
+                const video = slide.querySelector('video.ruja-hero-video');
+                if (!video) return;
+                video.pause();
+            });
+
+            const activeSlide = swiperInstance.slides[swiperInstance.activeIndex];
+            if (!activeSlide) return;
+
+            const activeVideo = activeSlide.querySelector('video.ruja-hero-video');
+            if (activeVideo) {
+                activeVideo.currentTime = 0;
+                const playPromise = activeVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        // Autoplay blocked by browser policy; poster remains visible
+                    });
+                }
+            }
+        }
+
+        const heroSwiper = new Swiper('.rujaHeroSwiper', {
+            loop: true,
+            speed: 700,
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true,
+            },
+            autoplay: {
+                delay: 7000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.ruja-swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            on: {
+                init: function () {
+                    syncSlideVideos(this);
+                },
+                slideChangeTransitionStart: function () {
+                    syncSlideVideos(this);
+                },
+            },
+        });
+    });
+</script>
 
 
 </main>
