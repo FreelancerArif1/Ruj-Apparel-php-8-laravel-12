@@ -36,14 +36,19 @@
                                 class="site_logo_image mt-1 border" alt="">
                         </div>
                     </div>
-                    <div class="form-group  row">
-                        <label for="" class="col-sm-3 col-form-label">Favicon</label>
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label">Favicon</label>
                         <div class="col-sm-9 backend_favicon">
                             <input type="file" class="form-control"
                                 onchange="previewFile('settingForm #favicon', 'settingForm .favicon_image')"
-                                name="favicon" id="favicon">
-                            <img src="{{ Helper::getSettings('favicon') }}"
-                                 class="favicon_image mt-1 border" alt="">
+                                name="site_favicon" id="favicon">
+
+                            <img src="{{ Helper::getSettings('site_favicon')
+                                ? asset(Helper::getSettings('site_favicon'))
+                                : asset('assets/img/no-img.jpg') }}"
+                                class="favicon_image mt-1 border"
+                                alt="Favicon"
+                                style="width: 64px; height: 64px; object-fit: contain;">
                         </div>
                     </div>
                     <div class="form-group row">

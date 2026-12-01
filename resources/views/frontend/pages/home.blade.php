@@ -163,7 +163,32 @@
 </section>
 
 
+@php
+    $capabilities = $capabilities ?? [
+        'Ensure Compliance & Safety Team',
+        'Design & Product Development',
+        'Merchandising Team',
+        'QC, QA Team',
+        'Shipping & Logistics',
+        'Lab Testing',
+        'Inspection',
+    ];
+@endphp
 
+<section class="capability-ticker-wrapper w-100 overflow-hidden" aria-label="Capabilities">
+    <div class="container-fluid px-0">
+        <div class="swiper capability-ticker-swiper">
+            <div class="swiper-wrapper align-items-center">
+                @foreach (array_merge($capabilities, $capabilities) as $label)
+                    <div class="swiper-slide w-auto d-flex align-items-center">
+                        <span class="capability-dot" aria-hidden="true">&bull;</span>
+                        <span class="capability-label text-uppercase text-white fw-semibold">{{ $label }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
 
 
 
@@ -177,16 +202,16 @@
   <div class="contentLeft">
     <div class="row">
         <div class="imgWrapper">
-            <img src="https://images.unsplash.com/photo-1687579521048-217e24217d53?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcxNzl8&ixlib=rb-4.0.3&q=85" alt="">
+            <img src="/uploads/about/2.png" alt="">
         </div>
         <div class="imgWrapper">
-            <img src="https://images.unsplash.com/photo-1686580546412-80e80519abd7?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcyMDN8&ixlib=rb-4.0.3&q=85" alt="">
+             <img src="/uploads/about/1.png" alt="">
         </div>
         <div class="imgWrapper">
-            <img src="https://images.unsplash.com/photo-1688133338995-a394ce7314e4?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcyMDN8&ixlib=rb-4.0.3&q=85" alt="">
+             <img src="/uploads/about/3.png" alt="">
         </div>
         <div class="imgWrapper">
-            <img src="https://images.unsplash.com/photo-1686354715732-7e4685269a25?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2ODg5ODcyNzN8&ixlib=rb-4.0.3&q=85" alt="">
+             <img src="/uploads/about/4.png" alt="">
         </div>
     </div>
   </div>
@@ -195,7 +220,7 @@
       <h2>About Us</h2>
       <p>
             Ruja Apparels company established by some energetic, enthusiasm group of people who has Textile education background and more than 15 years working experience in factories as well as buying and liaison office.
-                <br>
+             
             We are always ready to take the challenge of meeting buyers demand for all sort of high quality garments as per buyer’s requirement. We welcome customers from all over the world, and in return allow us to prove to you that Ruja Apparels can be your best source of buying. We always keep our promises to keep a good and long term business relationship to our customers all over the world.
       </p>
         <a href="#" class="btn ruja-btn-primary">
@@ -832,6 +857,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 </script>
 
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const tickerEl = document.querySelector('.capability-ticker-swiper');
+    if (!tickerEl || typeof Swiper === 'undefined') return;
+
+    new Swiper(tickerEl, {
+        slidesPerView: 'auto',
+        spaceBetween: 0,
+        loop: true,
+        speed: 5500,
+        allowTouchMove: false,
+        autoplay: {
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+    });
+});
+</script>
 
 </main>
 @endsection
