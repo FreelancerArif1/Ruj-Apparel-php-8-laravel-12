@@ -98,7 +98,7 @@
                 </li> -->
 
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('news') ? 'active' : '' }} fw-medium-changed" href="{{ route('news') }}">
+                    <a class="nav-link {{ request()->routeIs('news') ? 'active' : '' }} fw-medium-changed" href="#">
                         BLOG
                     </a>
                 </li>
