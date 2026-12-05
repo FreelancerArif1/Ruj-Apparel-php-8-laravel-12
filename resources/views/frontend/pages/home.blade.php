@@ -65,7 +65,7 @@
         [
             'video' => asset('/slider/3.mp4'),
             'poster' => asset('/slider/slider2.PNG'),
-            'title' => 'Kinders Collection',
+            'title' => 'Kinder Collections',
             'description' => 'Ruja Apparels are an trading company in Bangladesh. We have good number of associated factory partners, where we produce any kind of garments in Knit, Woven and Sweaters for Men’s, Ladies and Children.',
             'primary_btn_text' => 'PRODUCTS',
             'primary_btn_url' => '#',
