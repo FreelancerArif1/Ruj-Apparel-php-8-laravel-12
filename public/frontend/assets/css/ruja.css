@@ -78,8 +78,8 @@
 
     .ruja-btn-primary:hover,
     .ruja-btn-primary:focus {
-        background-color: #725026;
-        border-color: #725026;
+        background-color: #e97f00;
+        border-color: #e97f00;
         color: #ffffff;
         transform: translateY(-1px);
     }
