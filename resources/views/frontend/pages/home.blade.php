@@ -281,17 +281,17 @@
         'stage_index' => 4, // 0 = Confirmed, 1 = Cutting, 2 = Stitching, 3 = Finishing, 4 = QC Check, 5 = Packing, 6 = Shipped
         'progress_percent' => 65,
         'updated_label' => 'May 22, 2025',
-        'thumbnail' => asset('images/hoodie-thumb.jpg'),
+        'thumbnail' => asset('/uploads/order/1.jpg'),
         'track_url' => '#',
     ];
 
     $sampleFeedImages = collect([
-        (object) ['image' => asset('images/feed-1.jpg'), 'caption' => 'Production feed 1'],
-        (object) ['image' => asset('images/feed-2.jpg'), 'caption' => 'Production feed 2'],
-        (object) ['image' => asset('images/feed-3.jpg'), 'caption' => 'Production feed 3'],
-        (object) ['image' => asset('images/feed-4.jpg'), 'caption' => 'Production feed 4'],
-        (object) ['image' => asset('images/feed-5.jpg'), 'caption' => 'Production feed 5'],
-        (object) ['image' => asset('images/feed-6.jpg'), 'caption' => 'Production feed 6'],
+        (object) ['image' => asset('/uploads/order/7.jpg'), 'caption' => 'Production feed 1'],
+        (object) ['image' => asset('/uploads/order/2.jpg'), 'caption' => 'Production feed 2'],
+        (object) ['image' => asset('/uploads/order/3.jpg'), 'caption' => 'Production feed 3'],
+        (object) ['image' => asset('/uploads/order/4.jpg'), 'caption' => 'Production feed 4'],
+        (object) ['image' => asset('/uploads/order/5.jpg'), 'caption' => 'Production feed 5'],
+        (object) ['image' => asset('/uploads/order/6.jpg'), 'caption' => 'Production feed 6'],
     ]);
 
     $currentOrder = $order ?? $sampleOrder;
@@ -302,34 +302,32 @@
     $progressPercent = $currentOrder->progress_percent ?? 65;
 @endphp
 
-<section class="order-section py-5">
+<section id="order_section" class="order-section section_top_bottom">
     <div class="container">
-        <div class="row g-4 align-items-start">
-
-            {{-- Left Column: Heading & CTA --}}
+        <div class="row align-items-start">
             <div class="col-12 col-lg-4 order-hero">
                 <div class="order-eyebrow">
                     <span class="order-eyebrow-line"></span>
                     <span>LIVE TRACKING</span>
                 </div>
-
                 <h2 class="order-headline">
                     REAL-TIME<br>
                     VISIBILITY.<br>
-                    <span class="order-headline-accent">TOTAL CONTROL.</span>
+                   <i><span class="order-headline-accent">TOTAL CONTROL.</span> </i>
                 </h2>
-
                 <p class="order-description">
                     Track every stage of your order with clear updates, live progress insights, and complete transparency from sampling to shipment.
                 </p>
-
-                <a href="{{ $currentOrder->track_url ?? '#' }}" class="order-cta-btn">
-                    TRACK YOUR ORDER <span aria-hidden="true">&#8599;</span>
+                <a href="#" class="btn ruja-btn-primary">
+                    <span>TRACK YOUR ORDER</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
                 </a>
             </div>
 
-            {{-- Middle Column: Order Status Card --}}
-            <div class="col-12 col-lg-5">
+            <div class="col-12 col-lg-4">
                 <div class="order-card">
                     <div class="order-card-header d-flex justify-content-between align-items-start gap-3">
                         <div>
@@ -339,7 +337,6 @@
                                 {{ $currentOrder->status }}
                             </span>
                         </div>
-
                         <img src="{{ $currentOrder->thumbnail }}"
                              alt="{{ $currentOrder->product }}"
                              class="order-product-thumb">
@@ -391,8 +388,7 @@
                 </div>
             </div>
 
-            {{-- Right Column: Live Production Feed --}}
-            <div class="col-12 col-lg-3 order-feed">
+            <div class="col-12 col-lg-4 order-feed">
                 <div class="order-feed-header d-flex justify-content-between align-items-center mb-3">
                     <h4 class="order-feed-title m-0">LIVE PRODUCTION FEED</h4>
                     <a href="#" class="order-feed-link">
@@ -411,6 +407,8 @@
                 </div>
             </div>
 
+
+            
         </div>
     </div>
 </section>

@@ -651,27 +651,6 @@ justify-content: flex-start;
     margin-bottom: 1.75rem;
 }
 
-.order-cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #7c6236;
-    color: #ffffff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 0.85rem 1.45rem;
-    border-radius: 6px;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.order-cta-btn:hover {
-    background-color: #654f2a;
-    color: #ffffff;
-    transform: translateY(-1px);
-}
 
 /* Middle Order Card */
 .order-card {

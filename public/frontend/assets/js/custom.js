@@ -70,3 +70,5 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'ArrowLeft') move(-1);
     });
 });
+
+
