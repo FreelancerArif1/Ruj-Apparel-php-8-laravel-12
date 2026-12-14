@@ -171,12 +171,13 @@ color: #414e57;
 .solution-item {
   background: #fff;
   border-radius: 0.75rem;
-  padding: 1.75rem 1.25rem;
+padding: 10px 15px;
   text-align: center;
   height: 100%;
   transition: all 0.25s ease;
   border: 1px solid transparent;
   box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  /* border-color: rgb(227 28 35 / 7%); */
 }
 
 .solution-item:hover {
@@ -199,10 +200,11 @@ color: #414e57;
 }
 
 .solution-item h6 {
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin: 0;
-  line-height: 1.35;
+    font-weight: 600;
+      text-transform: uppercase;
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.35;
 }
 
 

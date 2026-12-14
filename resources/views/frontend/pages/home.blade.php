@@ -175,7 +175,7 @@
   </div>
   <div class="contentRight">
     <div class="content about_us_content">
-      <h2>About Us</h2>
+      <h2 class="all_title">About Us</h2>
       <p>
             Ruja Apparels company established by some energetic, enthusiasm group of people who has Textile education background and more than 15 years working experience in factories as well as buying and liaison office.
              
@@ -201,10 +201,10 @@
 
 
 <!-- ========== Our Services Start========== -->
-  <section id="services" class="py-5 bg-light">
-    <div class="container py-4">
-      <div class="text-center mb-5">
-        <h2 class="display-5 fw-bold mb-3">Our Services </h2>
+  <section id="services" class="section_top_bottom bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="all_title mb-3">Our Services </h2>
         <p class="text-muted col-lg-5 mx-auto">
          From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.
         </p>
@@ -223,9 +223,204 @@
       </div>
       @endforeach
       </div>
+
+        <div class="row g-4" id="solutionsGrid3">  
+        @foreach($services as $service)
+            <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
+            <div class="service_single2" style="cursor: pointer;">
+                <img src="{{ $service->image }}" alt="{{ $service->title }}">
+                <span class="service_title">{{ $service->title }}</span>
+            </div>
+            </div>
+        @endforeach
+        </div>
+
+        <!-- Popup Slider Modal (Include once on the page) -->
+        <div class="img-slider-modal-overlay" id="imgSliderModal">
+        <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
+        <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
+
+        <div class="row popuprow">
+            <div class="col-md-8">
+                <div class="img-slider-modal-content">
+                    <img id="imgSliderActiveImg" src="" alt="Popup Image">
+                    <div class="img-slider-caption" id="imgSliderCaption"></div>
+                    <div class="img-slider-counter" id="imgSliderCounter">1 / 1</div>
+                </div>
+            </div>
+            <div class="col-md-4 popup_text">
+                <h4>Ensure Compliance & Safety Team</h4>
+                <p>From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.</p>
+            </div>
+        </div>
+        <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
+        </div>
+
+
+
+
     </div>
   </section>
 <!-- ========== Our Services End========== -->
+
+
+
+
+
+
+<!-- ========== Order Start========== -->
+@php
+    $sampleOrder = (object) [
+        'code' => '21045',
+        'status' => 'In Production',
+        'product' => 'Hoodie (Fleece)',
+        'fabric' => '100% Cotton Fleece',
+        'color' => 'Black',
+        'size' => 'S, M, L, XL, XXL',
+        'delivery_date' => 'May 22, 2026',
+        'stage_index' => 4, // 0 = Confirmed, 1 = Cutting, 2 = Stitching, 3 = Finishing, 4 = QC Check, 5 = Packing, 6 = Shipped
+        'progress_percent' => 65,
+        'updated_label' => 'May 22, 2025',
+        'thumbnail' => asset('images/hoodie-thumb.jpg'),
+        'track_url' => '#',
+    ];
+
+    $sampleFeedImages = collect([
+        (object) ['image' => asset('images/feed-1.jpg'), 'caption' => 'Production feed 1'],
+        (object) ['image' => asset('images/feed-2.jpg'), 'caption' => 'Production feed 2'],
+        (object) ['image' => asset('images/feed-3.jpg'), 'caption' => 'Production feed 3'],
+        (object) ['image' => asset('images/feed-4.jpg'), 'caption' => 'Production feed 4'],
+        (object) ['image' => asset('images/feed-5.jpg'), 'caption' => 'Production feed 5'],
+        (object) ['image' => asset('images/feed-6.jpg'), 'caption' => 'Production feed 6'],
+    ]);
+
+    $currentOrder = $order ?? $sampleOrder;
+    $currentFeed = $feedImages ?? $sampleFeedImages;
+
+    $stages = ['Confirmed', 'Cutting', 'Stitching', 'Finishing', 'QC Check', 'Packing', 'Shipped'];
+    $currentStageIndex = $currentOrder->stage_index ?? 4;
+    $progressPercent = $currentOrder->progress_percent ?? 65;
+@endphp
+
+<section class="order-section py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+
+            {{-- Left Column: Heading & CTA --}}
+            <div class="col-12 col-lg-4 order-hero">
+                <div class="order-eyebrow">
+                    <span class="order-eyebrow-line"></span>
+                    <span>LIVE TRACKING</span>
+                </div>
+
+                <h2 class="order-headline">
+                    REAL-TIME<br>
+                    VISIBILITY.<br>
+                    <span class="order-headline-accent">TOTAL CONTROL.</span>
+                </h2>
+
+                <p class="order-description">
+                    Track every stage of your order with clear updates, live progress insights, and complete transparency from sampling to shipment.
+                </p>
+
+                <a href="{{ $currentOrder->track_url ?? '#' }}" class="order-cta-btn">
+                    TRACK YOUR ORDER <span aria-hidden="true">&#8599;</span>
+                </a>
+            </div>
+
+            {{-- Middle Column: Order Status Card --}}
+            <div class="col-12 col-lg-5">
+                <div class="order-card">
+                    <div class="order-card-header d-flex justify-content-between align-items-start gap-3">
+                        <div>
+                            <h3 class="order-number">ORDER #{{ $currentOrder->code }}</h3>
+                            <span class="order-status-badge">
+                                <span class="order-status-dot"></span>
+                                {{ $currentOrder->status }}
+                            </span>
+                        </div>
+
+                        <img src="{{ $currentOrder->thumbnail }}"
+                             alt="{{ $currentOrder->product }}"
+                             class="order-product-thumb">
+                    </div>
+
+                    <div class="order-meta-list mt-4">
+                        <div class="order-meta-row">
+                            <span class="order-meta-label">Product</span>
+                            <span class="order-meta-value">{{ $currentOrder->product }}</span>
+                        </div>
+                        <div class="order-meta-row">
+                            <span class="order-meta-label">Fabric</span>
+                            <span class="order-meta-value">{{ $currentOrder->fabric }}</span>
+                        </div>
+                        <div class="order-meta-row">
+                            <span class="order-meta-label">Color</span>
+                            <span class="order-meta-value">{{ $currentOrder->color }}</span>
+                        </div>
+                        <div class="order-meta-row">
+                            <span class="order-meta-label">Size</span>
+                            <span class="order-meta-value">{{ $currentOrder->size }}</span>
+                        </div>
+                        <div class="order-meta-row">
+                            <span class="order-meta-label">Delivery</span>
+                            <span class="order-meta-value">{{ $currentOrder->delivery_date }}</span>
+                        </div>
+                    </div>
+
+                    {{-- Stage Stepper & Progress Bar --}}
+                    <div class="order-progress-wrap mt-4">
+                        <div class="order-stages">
+                            @foreach($stages as $index => $stage)
+                                <div class="order-stage {{ $index <= $currentStageIndex ? 'is-done' : '' }} {{ $index === $currentStageIndex ? 'is-current' : '' }}">
+                                    <span class="order-stage-label">{{ $stage }}</span>
+                                    <span class="order-stage-dot"></span>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="order-progress-track">
+                            <div class="order-progress-fill" style="width: {{ $progressPercent }}%;"></div>
+                        </div>
+
+                        <div class="order-progress-footer d-flex justify-content-between align-items-center mt-2">
+                            <span class="order-percent-text">{{ $progressPercent }}% Completed</span>
+                            <span class="order-updated-text">Updated: {{ $currentOrder->updated_label }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Right Column: Live Production Feed --}}
+            <div class="col-12 col-lg-3 order-feed">
+                <div class="order-feed-header d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="order-feed-title m-0">LIVE PRODUCTION FEED</h4>
+                    <a href="#" class="order-feed-link">
+                        View All <span aria-hidden="true">&#8599;</span>
+                    </a>
+                </div>
+
+                <div class="row g-2">
+                    @foreach($currentFeed as $feed)
+                        <div class="col-4">
+                            <div class="order-feed-item">
+                                <img src="{{ $feed->image }}" alt="{{ $feed->caption }}">
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ========== Order End========== -->
+
+
+
+
+
+
 
 
 
@@ -355,8 +550,8 @@
             </div>
         </div>
     </div>
-</section> -->
-<!-- <div class="img-slider-modal-overlay" id="imgSliderModal">
+</section>
+<div class="img-slider-modal-overlay" id="imgSliderModal">
     <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
     
     <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
@@ -565,160 +760,9 @@
 
 
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // Remove active class from all buttons
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            // Add active class to clicked button
-            button.classList.add('active');
-
-            const selectedFilter = button.getAttribute('data-filter');
-
-            galleryItems.forEach(item => {
-                const itemCategory = item.getAttribute('data-category');
-
-                if (selectedFilter === 'all' || selectedFilter === itemCategory) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        });
-    });
-});
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
-    // Dynamic Modal Elements
-    const modal = document.getElementById('imgSliderModal');
-    const modalImg = document.getElementById('imgSliderActiveImg');
-    const modalCaption = document.getElementById('imgSliderCaption');
-    const modalCounter = document.getElementById('imgSliderCounter');
-    const btnClose = document.getElementById('imgSliderClose');
-    const btnPrev = document.getElementById('imgSliderPrev');
-    const btnNext = document.getElementById('imgSliderNext');
-
-    let visibleItems = [];
-    let currentIndex = 0;
-
-    // Helper: Refresh list of currently visible gallery items (handles category filtering automatically)
-    function updateVisibleGallery() {
-        visibleItems = Array.from(document.querySelectorAll('.gallery-item'))
-            .filter(item => item.style.display !== 'none');
-    }
-
-    // Function to render the popup content at current index
-    function showImage(index) {
-        if (visibleItems.length === 0) return;
-
-        // Wrap around limits
-        if (index < 0) currentIndex = visibleItems.length - 1;
-        else if (index >= visibleItems.length) currentIndex = 0;
-        else currentIndex = index;
-
-        const currentItem = visibleItems[currentIndex];
-        const imgEl = currentItem.querySelector('.img-popup-target');
-        const titleEl = currentItem.querySelector('.img-popup-title');
-
-        modalImg.src = imgEl ? imgEl.src : '';
-        modalCaption.textContent = titleEl ? titleEl.textContent : '';
-        modalCounter.textContent = `${currentIndex + 1} / ${visibleItems.length}`;
-    }
-
-    // Open Modal Function
-    function openModal(itemElement) {
-        updateVisibleGallery();
-        currentIndex = visibleItems.indexOf(itemElement);
-        if (currentIndex === -1) currentIndex = 0;
-
-        showImage(currentIndex);
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Prevent page scroll
-    }
-
-    // Close Modal Function
-    function closeModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    // Bind Click Listener on Gallery Items
-    document.querySelectorAll('.gallery-item').forEach(item => {
-        const trigger = item.querySelector('.img-popup-trigger');
-        if (trigger) {
-            trigger.addEventListener('click', () => openModal(item));
-        }
-    });
-
-    // Control Event Listeners
-    btnClose.addEventListener('click', closeModal);
-    btnNext.addEventListener('click', () => showImage(currentIndex + 1));
-    btnPrev.addEventListener('click', () => showImage(currentIndex - 1));
-
-    // Close Modal when clicking background overlay
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-    });
-
-    // Keyboard Navigation (Esc, Left Arrow, Right Arrow)
-    document.addEventListener('keydown', (e) => {
-        if (!modal.classList.contains('active')) return;
-        if (e.key === 'Escape') closeModal();
-        if (e.key === 'ArrowRight') showImage(currentIndex + 1);
-        if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
-    });
-
-    // Category Filtering Logic
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-
-    filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filter = btn.getAttribute('data-filter');
-
-            galleryItems.forEach(item => {
-                const category = item.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
-                    item.style.display = '';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-
-            // Update visible list for popup slider
-            updateVisibleGallery();
-        });
-    });
-});
-</script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const swiperEl = document.querySelector('.rujaHeroSwiper');

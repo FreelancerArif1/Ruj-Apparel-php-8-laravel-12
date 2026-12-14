@@ -1,0 +1,12 @@
+.all_title {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.02em;
+    font-size: 40px;
+    color: #414e57;
+}
+@media (min-width: 1200px) {
+    .service_single {
+        width: 14%;
+        padding: 0px 5px;
+    }
+}
