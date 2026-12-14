@@ -2,6 +2,23 @@
    .footer_about_us{
     text-align: justify;
    }
+.ruja-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.ruja-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+   
    .ruja-hero-section {
         height: 90vh;
         /* min-height: 560px;

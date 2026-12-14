@@ -4,46 +4,7 @@
 <main id="homepage" style="background-image: url(/frontend/assets/img/footer/footer-bg-larged.jpg)">
 
   
-
-
- <!-- ========== HERO SECTION ========== -->
-  <!-- <section id="home" class="hero-section">
-    <div class="container">
-      <div class="row align-items-center min-vh-75">
-        <div class="col-lg-10">
-          <h1 class="hero-title display-2 fw-bold mb-3">
-            <span class="text-dark-changed"> 
-              {!! Helper::getSettings('homepageheadline') !!}
-            </span>
-          </h1>
-          <p class="hero-subtitle lead text-muted mb-4 col-lg-10">
-          Shanghai Welly International Trading Ltd. is a professional international sourcing and trading company headquartered in Shanghai, China, conveniently located near Hongqiao Airport and Railway Station. We care about what our clients actually need and help them solve the issues, instead of just selling what we have.    
-         
-        </p>
-          <div class="d-flex flex-wrap gap-3 home_banner_button">
-            <a href="#services" class="btn btn-danger btn-lg px-4"> Solutions</a>
-            <a href="/contact-us" class="btn btn-danger btn-lg px-4">Contact Us</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  
-<section class="hero-section-2">
-  <div class="container">
-        <div class="hero-social d-none d-lg-flex">
-      <div class="social_bar">
-        <a href="{{ Helper::getSettings('facebook_link') ?: '#' }}" class="text-muted me-3"> <i class="fa fa-facebook" aria-hidden="true"></i></i> Facebook</a>
-        <a href="{{ Helper::getSettings('linkedin_link') ?: '#' }}" class="text-muted me-3"> <i class="fa fa-linkedin" aria-hidden="true"></i> Linkedin </a>
-        <a href="{{ Helper::getSettings('twitter_link') ?: '#' }}" class="text-muted me-3"> <i class="fa fa-twitter" aria-hidden="true"></i> Twitter</a>
-        <a href="{{ Helper::getSettings('youtube_link') ?: '#' }}" class="text-muted me-3"> <i class="fa fa-youtube-play" aria-hidden="true"></i> Youtube</a>
-      </div>
-    </div>
-  </div>
-</section> -->
-
-
+<!-- ======Slider Start====== -->
 @php
     $slides = $slides ?? [
         [
@@ -80,28 +41,23 @@
         ],
     ];
 @endphp
-
 <section class="ruja-hero-section position-relative overflow-hidden">
     <div class="swiper rujaHeroSwiper h-100">
         <div class="swiper-wrapper">
             @foreach($slides as $index => $slide)
                 <div class="swiper-slide ruja-hero-slide position-relative">
-                    {{-- Background Video --}}
-                    <video
-                        class="ruja-hero-video"
-                        muted
-                        loop
-                        playsinline
-                        preload="{{ $index === 0 ? 'auto' : 'metadata' }}"
-                        poster="{{ $slide['poster'] ?? '' }}"
-                    >
-                        <source src="{{ $slide['video'] }}" type="video/mp4">
-                    </video>
 
-                    {{-- Soft Light Overlay for Readability --}}
+                    {{-- Background Image --}}
+                    <img
+                        src="{{ $slide['poster'] ?? '' }}"
+                        class="ruja-hero-image"
+                        alt="{{ $slide['title'] ?? 'Ruja Apparels' }}"
+                        loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
+                        fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}"
+                    >
+
                     <div class="ruja-hero-overlay"></div>
 
-                    {{-- Slide Content --}}
                     <div class="container h-100 position-relative z-2 d-flex flex-column justify-content-between py-5">
                         <div class="row my-auto pt-3">
                             <div class="col-12 col-lg-7 col-xl-6">
@@ -148,21 +104,25 @@
                 </div>
             @endforeach
         </div>
-    <div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
-            <path d="M18 3L4 18L18 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-    </div>
 
-    <div class="swiper-button-next ruja-swiper-nav" aria-label="Next slide">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
-            <path d="M4 3L18 18L4 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-    </div>
+        <div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+                <path d="M18 3L4 18L18 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <div class="swiper-button-next ruja-swiper-nav" aria-label="Next slide">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+                <path d="M4 3L18 18L4 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
     </div>
 </section>
+<!-- ======Slider End====== -->
 
 
+
+<!-- ======Mini Slider Start====== -->
 @php
     $capabilities = $capabilities ?? [
         'Ensure Compliance & Safety Team',
@@ -174,7 +134,6 @@
         'Inspection',
     ];
 @endphp
-
 <section class="capability-ticker-wrapper w-100 overflow-hidden" aria-label="Capabilities">
     <div class="container-fluid px-0">
         <div class="swiper capability-ticker-swiper">
@@ -189,14 +148,13 @@
         </div>
     </div>
 </section>
-
+<!-- ======Mini Slider End====== -->
 
 
 
 
 <!-- ======About Us Start====== -->
- <section id="about_us_ruja">
-    
+<section id="about_us_ruja">
 <div class="container">
     <div class="about_us_container"> 
   <div class="contentLeft">
@@ -242,43 +200,18 @@
 
 
 
-
-
-
-
-
-
-
-    <!-- ========== Company Introduction ========== -->
-  <!-- <section id="about-us" class="bg-light">
-    <div class="about_overlay">
+<!-- ========== Our Services Start========== -->
+  <section id="services" class="py-5 bg-light">
     <div class="container py-4">
       <div class="text-center mb-5">
-        <h2 class="display-5 fw-bold mb-3"> Company <br> Introduction</h2>
-        <p class="text-muted col-lg-10 mx-auto company_introduction">
-        {{ Helper::getSettings('application_toll_free') ?: '#' }}</p>
-      </div>
-    </div>
-    </div>
-  </section> -->
-
-
-
-  <!-- ========== CORE SOLUTIONS ========== -->
-  <!-- <section id="services" class="py-5 bg-light">
-    <div class="container py-4">
-      <div class="text-center mb-5">
-        <h2 class="display-5 fw-bold mb-3"> Our Specialities</h2>
-        <p class="text-muted col-lg-8 mx-auto">
-          Choose a partner that covers the full stack—fixtures, dispensing, and MRO—so you spend less time coordinating vendors and more time hitting yield, takt, and budget. We standardize what should be standard, and custom-engineer what must be bespoke.
+        <h2 class="display-5 fw-bold mb-3">Our Services </h2>
+        <p class="text-muted col-lg-5 mx-auto">
+         From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.
         </p>
       </div>
-
-      <div class="row g-4" id="solutionsGrid2">
-              
+      <div class="row g-4" id="solutionsGrid2">  
       @foreach($services as $service)
       <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
-       
       <a href="/service/{{ $service->slug }}">
         <div class="solution-item">
           <div class="icon-wrap">
@@ -287,16 +220,12 @@
           <h6>{{ $service->title }}</h6>
         </div>
         </a>
-
-
       </div>
       @endforeach
-
-
       </div>
     </div>
-  </section> -->
-
+  </section>
+<!-- ========== Our Services End========== -->
 
 
 
@@ -372,7 +301,7 @@
 
 
 
- <!-- ========== GALLERY ========== -->
+ <!-- ========== GALLERY Start========== -->
 <!-- <section id="introduction" class="py-5 bg-light">
     <div class="container py-4">
         <div class="text-center mb-5">
@@ -427,8 +356,6 @@
         </div>
     </div>
 </section> -->
-
-<!-- Unique Popup Slider Modal -->
 <!-- <div class="img-slider-modal-overlay" id="imgSliderModal">
     <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
     
@@ -442,13 +369,13 @@
 
     <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
 </div> -->
+<!-- ========== GALLERY End========== -->
 
 
 
 
-
-    <!-- ========== Our team ========== -->
-    <!-- <section class="our-team-section">
+<!-- ========== Our team ========== -->
+<!-- <section class="our-team-section">
         <div class="container">
 
           <div class="row">
@@ -564,13 +491,6 @@
             </div>
         </div>
     </section> -->
-
-
-
-
-
-
-
 
 
 
@@ -856,8 +776,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 </script>
-
-
 <script>
     document.addEventListener('DOMContentLoaded', function () {
     const tickerEl = document.querySelector('.capability-ticker-swiper');
@@ -877,7 +795,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 </script>
-
 </main>
 @endsection
 
