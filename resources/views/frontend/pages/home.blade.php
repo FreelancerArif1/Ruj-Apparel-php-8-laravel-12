@@ -225,40 +225,36 @@
       </div>
 
         <div class="row g-4" id="solutionsGrid3">  
-        @foreach($services as $service)
-            <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
-            <div class="service_single2" style="cursor: pointer;">
-                <img src="{{ $service->image }}" alt="{{ $service->title }}">
-                <span class="service_title">{{ $service->title }}</span>
-            </div>
-            </div>
-        @endforeach
+            @foreach($services as $service)
+                <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
+                <div class="service_single2" style="cursor: pointer;">
+                    <img src="{{ $service->image }}" alt="{{ $service->title }}">
+                    <span class="service_title">{{ $service->title }}</span>
+                </div>
+                </div>
+            @endforeach
         </div>
 
         <!-- Popup Slider Modal (Include once on the page) -->
         <div class="img-slider-modal-overlay" id="imgSliderModal">
-        <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
-        <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
+            <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
+            <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
 
-        <div class="row popuprow">
-            <div class="col-md-8">
-                <div class="img-slider-modal-content">
-                    <img id="imgSliderActiveImg" src="" alt="Popup Image">
-                    <div class="img-slider-caption" id="imgSliderCaption"></div>
-                    <div class="img-slider-counter" id="imgSliderCounter">1 / 1</div>
+            <div class="row popuprow">
+                <div class="col-md-8">
+                    <div class="img-slider-modal-content">
+                        <img id="imgSliderActiveImg" src="" alt="Popup Image">
+                        <div class="img-slider-caption" id="imgSliderCaption"></div>
+                        <div class="img-slider-counter" id="imgSliderCounter">1 / 1</div>
+                    </div>
+                </div>
+                <div class="col-md-4 popup_text">
+                    <h4>Ensure Compliance & Safety Team</h4>
+                    <p>From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.</p>
                 </div>
             </div>
-            <div class="col-md-4 popup_text">
-                <h4>Ensure Compliance & Safety Team</h4>
-                <p>From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.</p>
-            </div>
+            <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
         </div>
-        <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
-        </div>
-
-
-
-
     </div>
   </section>
 <!-- ========== Our Services End========== -->
@@ -388,24 +384,29 @@
                 </div>
             </div>
 
-            <div class="col-12 col-lg-4 order-feed">
-                <div class="order-feed-header d-flex justify-content-between align-items-center mb-3">
-                    <h4 class="order-feed-title m-0">LIVE PRODUCTION FEED</h4>
-                    <a href="#" class="order-feed-link">
-                        View All <span aria-hidden="true">&#8599;</span>
-                    </a>
-                </div>
-
-                <div class="row g-2">
-                    @foreach($currentFeed as $feed)
-                        <div class="col-4">
-                            <div class="order-feed-item">
-                                <img src="{{ $feed->image }}" alt="{{ $feed->caption }}">
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+        <div class="col-12 col-lg-4 order-feed">
+            <div class="order-feed-header d-flex justify-content-between align-items-center mb-3">
+                <h4 class="order-feed-title m-0">LIVE PRODUCTION FEED</h4>
+                <a href="#" class="order-feed-link">
+                    View All <span aria-hidden="true">&#8599;</span>
+                </a>
             </div>
+
+            <div class="row g-2">
+                @foreach($currentFeed as $feed)
+                    <div class="col-4">
+                        <div class="order-feed-item">
+                            <img
+                                src="{{ $feed->image }}"
+                                alt="{{ $feed->caption }}"
+                                class="feed-popup-trigger"
+                                style="cursor: pointer;"
+                            >
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
 
 
             
