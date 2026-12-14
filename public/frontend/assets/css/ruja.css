@@ -600,16 +600,26 @@ justify-content: flex-start;
     height: 100%;
     padding: 40px;
 }
-
+.popup_image img{
+    max-height: 400px;
+    object-fit: contain;
+    background: #f9f9f9;
+}
 
 
 /**Order Start**/
+.order-feed-item img {
+   transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.order-feed-item img:hover {
+    transform: scale(1.05);
+    /* filter: blur(1px); */
+}
 .order-section {
     background-color: #ffffff;
     color: #1f2421;
 }
-
-/* Left Column */
 .order-eyebrow {
     display: flex;
     align-items: center;
@@ -629,16 +639,9 @@ justify-content: flex-start;
     background-color: #7a6238;
 }
 
-.order-headline {
-    font-size: clamp(2rem, 3.2vw, 2.85rem);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    color: #161817;
-    margin-bottom: 1.25rem;
-}
 
-.order-headline-accent {
+
+.all_title-accent {
     color: #8a6d3b;
     font-weight: 700;
 }
@@ -650,9 +653,6 @@ justify-content: flex-start;
     max-width: 340px;
     margin-bottom: 1.75rem;
 }
-
-
-/* Middle Order Card */
 .order-card {
     background-color: #ffffff;
     border: 1px solid #eceeed;
@@ -696,7 +696,6 @@ justify-content: flex-start;
     border: 1px solid #eceeed;
 }
 
-/* Order Metadata Rows */
 .order-meta-list {
     display: flex;
     flex-direction: column;
@@ -721,7 +720,6 @@ justify-content: flex-start;
     text-align: right;
 }
 
-/* Stage Stepper & Progress Bar */
 .order-stages {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -789,7 +787,6 @@ justify-content: flex-start;
     color: #a5aaa6;
 }
 
-/* Right Column: Live Production Feed */
 .order-feed-title {
     font-size: 0.72rem;
     font-weight: 700;
@@ -834,3 +831,39 @@ justify-content: flex-start;
 }
 
 /**Order End**/
+
+
+
+
+
+
+
+
+
+#servicesCarousel .carousel-control-prev,
+#servicesCarousel .carousel-control-next {
+    width: 40px;
+    height: 40px;
+    background: #222;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.8;
+}
+
+#servicesCarousel .carousel-control-prev {
+    left: 5px;
+}
+
+#servicesCarousel .carousel-control-next {
+    right: 5px;
+}
+
+#servicesCarousel .popup_image img {
+    height: 350px;
+    object-fit: cover;
+}
+
+#servicesCarousel .carousel-item {
+    min-height: 350px;
+}

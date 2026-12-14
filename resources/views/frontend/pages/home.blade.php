@@ -6,423 +6,408 @@
   
 <!-- ======Slider Start====== -->
 @php
-    $slides = $slides ?? [
-        [
-            'video' => asset('/slider/1.mp4'),
-            'poster' => asset('/slider/slider1.PNG'),
-            'title' => 'Ruja Apparels',
-            'description' => 'Ruja Apparels are an trading company in Bangladesh.',
-            'primary_btn_text' => 'PRODUCTS',
-            'primary_btn_url' => '#',
-            'secondary_btn_text' => 'SERVICES',
-            'secondary_btn_url' => '#',
-            'stats' => [
-                ['value' => '6+', 'label' => 'YEARS OF EXPERIENCE'],
-                ['value' => '6+', 'label' => 'COUNTRIES SERVED'],
-                ['value' => '36M+', 'label' => 'GARMENTS DELIVERED'],
-                ['value' => '163+', 'label' => 'GLOBAL PARTNERS'],
-            ],
-        ],
-        [
-            'video' => asset('/slider/3.mp4'),
-            'poster' => asset('/slider/slider2.PNG'),
-            'title' => 'Kinder Collections',
-            'description' => 'Ruja Apparels are an trading company in Bangladesh',
-            'primary_btn_text' => 'PRODUCTS',
-            'primary_btn_url' => '#',
-            'secondary_btn_text' => 'SERVICES',
-            'secondary_btn_url' => '#',
-            'stats' => [
-                ['value' => '100%', 'label' => 'COMPLIANT FACILITIES'],
-                ['value' => '250+', 'label' => 'SKILLED ARTISANS'],
-                ['value' => '45+', 'label' => 'FABRIC INNOVATIONS'],
-                ['value' => '24/7', 'label' => 'BUYER SUPPORT'],
-            ],
-        ],
-    ];
+$slides = $slides ?? [
+[
+'video' => asset('/slider/1.mp4'),
+'poster' => asset('/slider/slider1.PNG'),
+'title' => 'Ruja Apparels',
+'description' => 'Ruja Apparels are an trading company in Bangladesh.',
+'primary_btn_text' => 'PRODUCTS',
+'primary_btn_url' => '#',
+'secondary_btn_text' => 'SERVICES',
+'secondary_btn_url' => '#',
+'stats' => [
+['value' => '6+', 'label' => 'YEARS OF EXPERIENCE'],
+['value' => '6+', 'label' => 'COUNTRIES SERVED'],
+['value' => '36M+', 'label' => 'GARMENTS DELIVERED'],
+['value' => '163+', 'label' => 'GLOBAL PARTNERS'],
+],
+],
+[
+'video' => asset('/slider/3.mp4'),
+'poster' => asset('/slider/slider2.PNG'),
+'title' => 'Kinder Collections',
+'description' => 'Ruja Apparels are an trading company in Bangladesh',
+'primary_btn_text' => 'PRODUCTS',
+'primary_btn_url' => '#',
+'secondary_btn_text' => 'SERVICES',
+'secondary_btn_url' => '#',
+'stats' => [
+['value' => '100%', 'label' => 'COMPLIANT FACILITIES'],
+['value' => '250+', 'label' => 'SKILLED ARTISANS'],
+['value' => '45+', 'label' => 'FABRIC INNOVATIONS'],
+['value' => '24/7', 'label' => 'BUYER SUPPORT'],
+],
+],
+];
 @endphp
 <section class="ruja-hero-section position-relative overflow-hidden">
-    <div class="swiper rujaHeroSwiper h-100">
-        <div class="swiper-wrapper">
-            @foreach($slides as $index => $slide)
-                <div class="swiper-slide ruja-hero-slide position-relative">
+  <div class="swiper rujaHeroSwiper h-100">
+    <div class="swiper-wrapper">
+      @foreach($slides as $index => $slide)
+      <div class="swiper-slide ruja-hero-slide position-relative">
 
-                    {{-- Background Image --}}
-                    <img
-                        src="{{ $slide['poster'] ?? '' }}"
-                        class="ruja-hero-image"
-                        alt="{{ $slide['title'] ?? 'Ruja Apparels' }}"
-                        loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
-                        fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}"
-                    >
+        {{-- Background Image --}}
+        <img src="{{ $slide['poster'] ?? '' }}" class="ruja-hero-image" alt="{{ $slide['title'] ?? 'Ruja Apparels' }}" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}">
 
-                    <div class="ruja-hero-overlay"></div>
+        <div class="ruja-hero-overlay"></div>
 
-                    <div class="container h-100 position-relative z-2 d-flex flex-column justify-content-between py-5">
-                        <div class="row my-auto pt-3">
-                            <div class="col-12 col-lg-7 col-xl-6">
-                                <h1 class="ruja-hero-title mb-3">
-                                    {{ $slide['title'] }}
-                                </h1>
+        <div class="container h-100 position-relative z-2 d-flex flex-column justify-content-between py-5">
+          <div class="row my-auto pt-3">
+            <div class="col-12 col-lg-7 col-xl-6">
+              <h1 class="ruja-hero-title mb-3">
+                {{ $slide['title'] }}
+              </h1>
 
-                                <p class="ruja-hero-desc mb-4">
-                                    {{ $slide['description'] }}
-                                </p>
+              <p class="ruja-hero-desc mb-4">
+                {{ $slide['description'] }}
+              </p>
 
-                                <div class="d-flex flex-wrap align-items-center gap-3">
-                                    @if(!empty($slide['primary_btn_text']))
-                                        <a href="{{ $slide['primary_btn_url'] ?? '#' }}" class="btn ruja-btn-primary">
-                                            <span>{{ $slide['primary_btn_text'] }}</span>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                                <polyline points="7 7 17 7 17 17"></polyline>
-                                            </svg>
-                                        </a>
-                                    @endif
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                @if(!empty($slide['primary_btn_text']))
+                <a href="{{ $slide['primary_btn_url'] ?? '#' }}" class="btn ruja-btn-primary">
+                  <span>{{ $slide['primary_btn_text'] }}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                @endif
 
-                                    @if(!empty($slide['secondary_btn_text']))
-                                        <a href="{{ $slide['secondary_btn_url'] ?? '#' }}" class="btn ruja-btn-outline">
-                                            {{ $slide['secondary_btn_text'] }}
-                                        </a>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
+                @if(!empty($slide['secondary_btn_text']))
+                <a href="{{ $slide['secondary_btn_url'] ?? '#' }}" class="btn ruja-btn-outline">
+                  {{ $slide['secondary_btn_text'] }}
+                </a>
+                @endif
+              </div>
+            </div>
+          </div>
 
-                        {{-- Bottom Stats Row --}}
-                        @if(!empty($slide['stats']))
-                            <div class="row g-4 pt-4 mt-2 border-top border-dark border-opacity-10">
-                                @foreach($slide['stats'] as $stat)
-                                    <div class="col-2 col-md-2">
-                                        <div class="ruja-stat-number">{{ $stat['value'] }}</div>
-                                        <div class="ruja-stat-label">{{ $stat['label'] }}</div>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                </div>
+          {{-- Bottom Stats Row --}}
+          @if(!empty($slide['stats']))
+          <div class="row g-4 pt-4 mt-2 border-top border-dark border-opacity-10">
+            @foreach($slide['stats'] as $stat)
+            <div class="col-2 col-md-2">
+              <div class="ruja-stat-number">{{ $stat['value'] }}</div>
+              <div class="ruja-stat-label">{{ $stat['label'] }}</div>
+            </div>
             @endforeach
+          </div>
+          @endif
         </div>
-
-        <div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
-                <path d="M18 3L4 18L18 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </div>
-
-        <div class="swiper-button-next ruja-swiper-nav" aria-label="Next slide">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
-                <path d="M4 3L18 18L4 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </div>
+      </div>
+      @endforeach
     </div>
+
+    <div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+        <path d="M18 3L4 18L18 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="swiper-button-next ruja-swiper-nav" aria-label="Next slide">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="36" viewBox="0 0 22 36" fill="none" aria-hidden="true">
+        <path d="M4 3L18 18L4 33" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
 </section>
 <!-- ======Slider End====== -->
 
-
-
 <!-- ======Mini Slider Start====== -->
 @php
-    $capabilities = $capabilities ?? [
-        'Ensure Compliance & Safety Team',
-        'Design & Product Development',
-        'Merchandising Team',
-        'QC, QA Team',
-        'Shipping & Logistics',
-        'Lab Testing',
-        'Inspection',
-    ];
+$capabilities = $capabilities ?? [
+'Ensure Compliance & Safety Team',
+'Design & Product Development',
+'Merchandising Team',
+'QC, QA Team',
+'Shipping & Logistics',
+'Lab Testing',
+'Inspection',
+];
 @endphp
 <section class="capability-ticker-wrapper w-100 overflow-hidden" aria-label="Capabilities">
-    <div class="container-fluid px-0">
-        <div class="swiper capability-ticker-swiper">
-            <div class="swiper-wrapper align-items-center">
-                @foreach (array_merge($capabilities, $capabilities) as $label)
-                    <div class="swiper-slide w-auto d-flex align-items-center">
-                        <span class="capability-dot" aria-hidden="true">&bull;</span>
-                        <span class="capability-label text-uppercase text-white fw-semibold">{{ $label }}</span>
-                    </div>
-                @endforeach
-            </div>
+  <div class="container-fluid px-0">
+    <div class="swiper capability-ticker-swiper">
+      <div class="swiper-wrapper align-items-center">
+        @foreach (array_merge($capabilities, $capabilities) as $label)
+        <div class="swiper-slide w-auto d-flex align-items-center">
+          <span class="capability-dot" aria-hidden="true">&bull;</span>
+          <span class="capability-label text-uppercase text-white fw-semibold">{{ $label }}</span>
         </div>
+        @endforeach
+      </div>
     </div>
+  </div>
 </section>
 <!-- ======Mini Slider End====== -->
 
-
-
-
 <!-- ======About Us Start====== -->
 <section id="about_us_ruja">
-<div class="container">
-    <div class="about_us_container"> 
-  <div class="contentLeft">
-    <div class="row">
-        <div class="imgWrapper">
+  <div class="container">
+    <div class="about_us_container">
+      <div class="contentLeft">
+        <div class="row">
+          <div class="imgWrapper">
             <img src="/uploads/about/2.png" alt="">
+          </div>
+          <div class="imgWrapper">
+            <img src="/uploads/about/1.png" alt="">
+          </div>
+          <div class="imgWrapper">
+            <img src="/uploads/about/3.png" alt="">
+          </div>
+          <div class="imgWrapper">
+            <img src="/uploads/about/4.png" alt="">
+          </div>
         </div>
-        <div class="imgWrapper">
-             <img src="/uploads/about/1.png" alt="">
-        </div>
-        <div class="imgWrapper">
-             <img src="/uploads/about/3.png" alt="">
-        </div>
-        <div class="imgWrapper">
-             <img src="/uploads/about/4.png" alt="">
-        </div>
-    </div>
-  </div>
-  <div class="contentRight">
-    <div class="content about_us_content">
-      <h2 class="all_title">About Us</h2>
-      <p>
+      </div>
+      <div class="contentRight">
+        <div class="content about_us_content">
+          <h2 class="all_title">About Us</h2>
+          <p>
             Ruja Apparels company established by some energetic, enthusiasm group of people who has Textile education background and more than 15 years working experience in factories as well as buying and liaison office.
-             
+
             We are always ready to take the challenge of meeting buyers demand for all sort of high quality garments as per buyer’s requirement. We welcome customers from all over the world, and in return allow us to prove to you that Ruja Apparels can be your best source of buying. We always keep our promises to keep a good and long term business relationship to our customers all over the world.
-      </p>
-        <a href="#" class="btn ruja-btn-primary">
+          </p>
+          <a href="#" class="btn ruja-btn-primary">
             <span>Read More</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
-        </a>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
-</div>
-</div>
- </section>
+</section>
 <!-- ======About Us End====== -->
 
-
-
-
-
-
 <!-- ========== Our Services Start========== -->
-  <section id="services" class="section_top_bottom bg-light">
-    <div class="container">
-      <div class="text-center mb-4">
-        <h2 class="all_title mb-3">Our Services </h2>
-        <p class="text-muted col-lg-5 mx-auto">
-         From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.
-        </p>
-      </div>
-      <div class="row g-4" id="solutionsGrid2">  
+<section id="services" class="section_top_bottom bg-light">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="all_title mb-3">Our Services </h2>
+      <p class="text-muted col-lg-5 mx-auto">
+        From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.
+      </p>
+    </div>
+    <div class="row g-4" id="solutionsGrid2">
       @foreach($services as $service)
       <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
-      <a href="/service/{{ $service->slug }}">
-        <div class="solution-item">
-          <div class="icon-wrap">
-           {!! $service->icon !!}
+        <a href="/service/{{ $service->slug }}">
+          <div class="solution-item">
+            <div class="icon-wrap">
+              {!! $service->icon !!}
+            </div>
+            <h6>{{ $service->title }}</h6>
           </div>
-          <h6>{{ $service->title }}</h6>
-        </div>
         </a>
       </div>
       @endforeach
-      </div>
-
-        <div class="row g-4" id="solutionsGrid3">  
-            @foreach($services as $service)
-                <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
-                <div class="service_single2" data-popup-title="{{ $service->title }}" data-popup-description="{{ $service->description }}">
-                    <img src="{{ $service->image }}" alt="{{ $service->title }}">
-                    <span class="service_title" >{{ $service->title }}</span>
-                </div>
-                </div>
-            @endforeach
-        </div>
-
-        <!-- Popup Slider Modal (Include once on the page) -->
-        <div class="img-slider-modal-overlay" id="imgSliderModal">
-
-            <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
-            <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
-
-            <div class="row popuprow">
-
-                <div class="col-md-8">
-                    <div class="img-slider-modal-content">
-                        <img id="imgSliderActiveImg" src="" alt="Popup Image">
-                        <div class="img-slider-caption" id="imgSliderCaption"></div>
-                        <div class="img-slider-counter" id="imgSliderCounter">1 / 1</div>
-                    </div>
-                </div>
-                <div class="col-md-4 popup_text">
-                    <h4 id="imgSliderTitle"></h4>
-                    <p id="imgSliderDescription"></p>
-                </div>
-            </div>
-            <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
-
-        </div>
-
-
-
-
     </div>
-  </section>
+
+    <div class="row g-4" id="solutionsGrid3">
+      @foreach($services as $service)
+      <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
+        <div class="service_single2" data-bs-toggle="modal" data-bs-target="#serviceModal{{ $service->id }}" style="cursor: pointer;">
+          <img src="{{ $service->image }}" alt="{{ $service->title }}">
+          <span class="service_title">{{ $service->title }}</span>
+        </div>
+      </div>
+      <!-- Dynamic Bootstrap Modal start-->
+      <div class="modal fade" id="serviceModal{{ $service->id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-md-7 popup_image">
+                  <img src="{{ $service->image }}" alt="{{ $service->title }}" class="img-fluid w-100 rounded">
+                </div>
+                <div class="col-md-5">
+                  <h4>{{ $service->title }}</h4>
+                  <p>{!! $service->description !!}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Dynamic Bootstrap Modal End-->
+      @endforeach
+    </div>
+
+  </div>
+</section>
 <!-- ========== Our Services End========== -->
-
-
-
-
-
 
 <!-- ========== Order Start========== -->
 @php
-    $sampleOrder = (object) [
-        'code' => '21045',
-        'status' => 'In Production',
-        'product' => 'Hoodie (Fleece)',
-        'fabric' => '100% Cotton Fleece',
-        'color' => 'Black',
-        'size' => 'S, M, L, XL, XXL',
-        'delivery_date' => 'May 22, 2026',
-        'stage_index' => 4, // 0 = Confirmed, 1 = Cutting, 2 = Stitching, 3 = Finishing, 4 = QC Check, 5 = Packing, 6 = Shipped
-        'progress_percent' => 65,
-        'updated_label' => 'May 22, 2025',
-        'thumbnail' => asset('/uploads/order/1.jpg'),
-        'track_url' => '#',
-    ];
+$sampleOrder = (object) [
+'code' => '21045',
+'status' => 'In Production',
+'product' => 'Hoodie (Fleece)',
+'fabric' => '100% Cotton Fleece',
+'color' => 'Black',
+'size' => 'S, M, L, XL, XXL',
+'delivery_date' => 'May 22, 2026',
+'stage_index' => 4, // 0 = Confirmed, 1 = Cutting, 2 = Stitching, 3 = Finishing, 4 = QC Check, 5 = Packing, 6 = Shipped
+'progress_percent' => 65,
+'updated_label' => 'May 22, 2025',
+'thumbnail' => asset('/uploads/order/1.jpg'),
+'track_url' => '#',
+];
 
-    $sampleFeedImages = collect([
-        (object) ['image' => asset('/uploads/order/7.jpg'), 'caption' => 'Production feed 1', 'description' => 'description description description A'],
-        (object) ['image' => asset('/uploads/order/2.jpg'), 'caption' => 'Production feed 2', 'description' => 'description description description B'],
-        (object) ['image' => asset('/uploads/order/3.jpg'), 'caption' => 'Production feed 3', 'description' => 'description description description C'],
-        (object) ['image' => asset('/uploads/order/4.jpg'), 'caption' => 'Production feed 4', 'description' => 'description description description D'],
-        (object) ['image' => asset('/uploads/order/5.jpg'), 'caption' => 'Production feed 5', 'description' => 'description description description E'],
-        (object) ['image' => asset('/uploads/order/6.jpg'), 'caption' => 'Production feed 6', 'description' => 'description description description F'],
-    ]);
+$sampleFeedImages = collect([
+(object) ['id'=> '1', 'image' => asset('/uploads/order/7.jpg'), 'caption' => 'Production feed 1', 'description' => 'description description description A'],
+(object) ['id'=> '2', 'image' => asset('/uploads/order/2.jpg'), 'caption' => 'Production feed 2', 'description' => 'description description description B'],
+(object) ['id'=> '3', 'image' => asset('/uploads/order/3.jpg'), 'caption' => 'Production feed 3', 'description' => 'description description description C'],
+(object) ['id'=> '4', 'image' => asset('/uploads/order/4.jpg'), 'caption' => 'Production feed 4', 'description' => 'description description description D'],
+(object) ['id'=> '5', 'image' => asset('/uploads/order/5.jpg'), 'caption' => 'Production feed 5', 'description' => 'description description description E'],
+(object) ['id'=> '6', 'image' => asset('/uploads/order/6.jpg'), 'caption' => 'Production feed 6', 'description' => 'description description description F'],
+]);
 
-    $currentOrder = $order ?? $sampleOrder;
-    $currentFeed = $feedImages ?? $sampleFeedImages;
+$currentOrder = $order ?? $sampleOrder;
+$currentFeed = $feedImages ?? $sampleFeedImages;
 
-    $stages = ['Confirmed', 'Cutting', 'Stitching', 'Finishing', 'QC Check', 'Packing', 'Shipped'];
-    $currentStageIndex = $currentOrder->stage_index ?? 4;
-    $progressPercent = $currentOrder->progress_percent ?? 65;
+$stages = ['Confirmed', 'Cutting', 'Stitching', 'Finishing', 'QC Check', 'Packing', 'Shipped'];
+$currentStageIndex = $currentOrder->stage_index ?? 4;
+$progressPercent = $currentOrder->progress_percent ?? 65;
 @endphp
 
 <section id="order_section" class="order-section section_top_bottom">
-    <div class="container">
-        <div class="row align-items-start">
-            <div class="col-12 col-lg-4 order-hero">
-                <div class="order-eyebrow">
-                    <span class="order-eyebrow-line"></span>
-                    <span>LIVE TRACKING</span>
-                </div>
-                <h2 class="order-headline">
-                    REAL-TIME<br>
-                    VISIBILITY.<br>
-                   <i><span class="order-headline-accent">TOTAL CONTROL.</span> </i>
-                </h2>
-                <p class="order-description">
-                    Track every stage of your order with clear updates, live progress insights, and complete transparency from sampling to shipment.
-                </p>
-                <a href="#" class="btn ruja-btn-primary">
-                    <span>TRACK YOUR ORDER</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                </a>
+  <div class="container">
+    <div class="row align-items-start">
+      <div class="col-12 col-lg-4 order-hero">
+        <div class="order-eyebrow">
+          <span class="order-eyebrow-line"></span>
+          <span>LIVE TRACKING</span>
+        </div>
+        <h2 class="all_title">
+          REAL-TIME<br>
+          VISIBILITY.<br>
+          <i><span class="all_title-accent">TOTAL CONTROL.</span> </i>
+        </h2>
+        <p class="order-description">
+          Track every stage of your order with clear updates, live progress insights, and complete transparency from sampling to shipment.
+        </p>
+        <a href="#" class="btn ruja-btn-primary">
+          <span>TRACK YOUR ORDER</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="order-card">
+          <div class="order-card-header d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <h3 class="order-number">ORDER #{{ $currentOrder->code }}</h3>
+              <span class="order-status-badge">
+                <span class="order-status-dot"></span>
+                {{ $currentOrder->status }}
+              </span>
+            </div>
+            <img src="{{ $currentOrder->thumbnail }}" alt="{{ $currentOrder->product }}" class="order-product-thumb">
+          </div>
+
+          <div class="order-meta-list mt-4">
+            <div class="order-meta-row">
+              <span class="order-meta-label">Product</span>
+              <span class="order-meta-value">{{ $currentOrder->product }}</span>
+            </div>
+            <div class="order-meta-row">
+              <span class="order-meta-label">Fabric</span>
+              <span class="order-meta-value">{{ $currentOrder->fabric }}</span>
+            </div>
+            <div class="order-meta-row">
+              <span class="order-meta-label">Color</span>
+              <span class="order-meta-value">{{ $currentOrder->color }}</span>
+            </div>
+            <div class="order-meta-row">
+              <span class="order-meta-label">Size</span>
+              <span class="order-meta-value">{{ $currentOrder->size }}</span>
+            </div>
+            <div class="order-meta-row">
+              <span class="order-meta-label">Delivery</span>
+              <span class="order-meta-value">{{ $currentOrder->delivery_date }}</span>
+            </div>
+          </div>
+
+          {{-- Stage Stepper & Progress Bar --}}
+          <div class="order-progress-wrap mt-4">
+            <div class="order-stages">
+              @foreach($stages as $index => $stage)
+              <div class="order-stage {{ $index <= $currentStageIndex ? 'is-done' : '' }} {{ $index === $currentStageIndex ? 'is-current' : '' }}">
+                <span class="order-stage-label">{{ $stage }}</span>
+                <span class="order-stage-dot"></span>
+              </div>
+              @endforeach
             </div>
 
-            <div class="col-12 col-lg-4">
-                <div class="order-card">
-                    <div class="order-card-header d-flex justify-content-between align-items-start gap-3">
-                        <div>
-                            <h3 class="order-number">ORDER #{{ $currentOrder->code }}</h3>
-                            <span class="order-status-badge">
-                                <span class="order-status-dot"></span>
-                                {{ $currentOrder->status }}
-                            </span>
-                        </div>
-                        <img src="{{ $currentOrder->thumbnail }}"
-                             alt="{{ $currentOrder->product }}"
-                             class="order-product-thumb">
-                    </div>
-
-                    <div class="order-meta-list mt-4">
-                        <div class="order-meta-row">
-                            <span class="order-meta-label">Product</span>
-                            <span class="order-meta-value">{{ $currentOrder->product }}</span>
-                        </div>
-                        <div class="order-meta-row">
-                            <span class="order-meta-label">Fabric</span>
-                            <span class="order-meta-value">{{ $currentOrder->fabric }}</span>
-                        </div>
-                        <div class="order-meta-row">
-                            <span class="order-meta-label">Color</span>
-                            <span class="order-meta-value">{{ $currentOrder->color }}</span>
-                        </div>
-                        <div class="order-meta-row">
-                            <span class="order-meta-label">Size</span>
-                            <span class="order-meta-value">{{ $currentOrder->size }}</span>
-                        </div>
-                        <div class="order-meta-row">
-                            <span class="order-meta-label">Delivery</span>
-                            <span class="order-meta-value">{{ $currentOrder->delivery_date }}</span>
-                        </div>
-                    </div>
-
-                    {{-- Stage Stepper & Progress Bar --}}
-                    <div class="order-progress-wrap mt-4">
-                        <div class="order-stages">
-                            @foreach($stages as $index => $stage)
-                                <div class="order-stage {{ $index <= $currentStageIndex ? 'is-done' : '' }} {{ $index === $currentStageIndex ? 'is-current' : '' }}">
-                                    <span class="order-stage-label">{{ $stage }}</span>
-                                    <span class="order-stage-dot"></span>
-                                </div>
-                            @endforeach
-                        </div>
-
-                        <div class="order-progress-track">
-                            <div class="order-progress-fill" style="width: {{ $progressPercent }}%;"></div>
-                        </div>
-
-                        <div class="order-progress-footer d-flex justify-content-between align-items-center mt-2">
-                            <span class="order-percent-text">{{ $progressPercent }}% Completed</span>
-                            <span class="order-updated-text">Updated: {{ $currentOrder->updated_label }}</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="order-progress-track">
+              <div class="order-progress-fill" style="width: {{ $progressPercent }}%;"></div>
             </div>
 
-        <div class="col-12 col-lg-4 order-feed">
-            <div class="order-feed-header d-flex justify-content-between align-items-center mb-3">
-                <h4 class="order-feed-title m-0">LIVE PRODUCTION FEED</h4>
-                <a href="#" class="order-feed-link">
-                    View All <span aria-hidden="true">&#8599;</span>
-                </a>
+            <div class="order-progress-footer d-flex justify-content-between align-items-center mt-2">
+              <span class="order-percent-text">{{ $progressPercent }}% Completed</span>
+              <span class="order-updated-text">Updated: {{ $currentOrder->updated_label }}</span>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="row g-2">
-                @foreach($currentFeed as $feed)
-                    <div class="col-4">
-                        <div class="order-feed-item"
-                            data-popup-title="{{ $feed->caption }}"
-                            data-popup-description="{{ $feed->description ?? '' }}">
-
-                            <img
-                                src="{{ $feed->image }}"
-                                alt="{{ $feed->caption }}"
-                                class="feed-popup-trigger"
-                                style="cursor: pointer;"
-                            >
-
-                        </div>
-                    </div>
-                @endforeach
-            </div>
+      <div class="col-12 col-lg-4 order-feed">
+        <div class="order-feed-header d-flex justify-content-between align-items-center mb-3">
+          <h4 class="order-feed-title m-0">LIVE PRODUCTION FEED</h4>
+          <a href="#" class="order-feed-link">
+            View All <span aria-hidden="true">&#8599;</span>
+          </a>
         </div>
 
+        <div class="row g-2">
+          @foreach($currentFeed as $feed)
+          <div class="col-4">
+            <div class="order-feed-item" data-bs-toggle="modal" data-bs-target="#feedModal{{ $feed->id }}" style="cursor: pointer;">
 
-            
+              <img src="{{ $feed->image }}" alt="{{ $feed->caption }}">
+            </div>
+          </div>
+          <!-- Dynamic Bootstrap Modal Start -->
+          <div class="modal fade" id="feedModal{{ $feed->id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <div class="row">
+                    <div class="col-md-7 popup_image">
+                      <img src="{{ $feed->image }}" alt="{{ $feed->caption }}" class="img-fluid w-100 rounded">
+                    </div>
+                    <div class="col-md-5">
+                      <h4>{{ $feed->caption }}</h4>
+                      <p>{!! $feed->description ?? '' !!}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Dynamic Bootstrap Modal End -->
+          @endforeach
         </div>
+
+      </div>
     </div>
+  </div>
 </section>
 <!-- ========== Order End========== -->
 

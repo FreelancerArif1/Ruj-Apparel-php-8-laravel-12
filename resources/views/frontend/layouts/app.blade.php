@@ -223,7 +223,7 @@
     <!-- all js -->
     <script src="/frontend/assets/js/vendor.js" defer></script>
     <script src="/frontend/assets/js/main.js" defer></script>
-    <script src="/frontend/assets/js/custom.js"></script>
+    <!-- <script src="/frontend/assets/js/custom.js"></script> -->
     
 </body>
 
