@@ -11,7 +11,7 @@
             'video' => asset('/slider/1.mp4'),
             'poster' => asset('/slider/slider1.PNG'),
             'title' => 'Ruja Apparels',
-            'description' => 'Ruja Apparels are an trading company in Bangladesh. We have good number of associated factory partners, where we produce any kind of garments in Knit, Woven and Sweaters for Men’s, Ladies and Children.',
+            'description' => 'Ruja Apparels are an trading company in Bangladesh.',
             'primary_btn_text' => 'PRODUCTS',
             'primary_btn_url' => '#',
             'secondary_btn_text' => 'SERVICES',
@@ -27,7 +27,7 @@
             'video' => asset('/slider/3.mp4'),
             'poster' => asset('/slider/slider2.PNG'),
             'title' => 'Kinder Collections',
-            'description' => 'Ruja Apparels are an trading company in Bangladesh. We have good number of associated factory partners, where we produce any kind of garments in Knit, Woven and Sweaters for Men’s, Ladies and Children.',
+            'description' => 'Ruja Apparels are an trading company in Bangladesh',
             'primary_btn_text' => 'PRODUCTS',
             'primary_btn_url' => '#',
             'secondary_btn_text' => 'SERVICES',
@@ -227,9 +227,9 @@
         <div class="row g-4" id="solutionsGrid3">  
             @foreach($services as $service)
                 <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
-                <div class="service_single2" style="cursor: pointer;">
+                <div class="service_single2" data-popup-title="{{ $service->title }}" data-popup-description="{{ $service->description }}">
                     <img src="{{ $service->image }}" alt="{{ $service->title }}">
-                    <span class="service_title">{{ $service->title }}</span>
+                    <span class="service_title" >{{ $service->title }}</span>
                 </div>
                 </div>
             @endforeach
@@ -237,10 +237,12 @@
 
         <!-- Popup Slider Modal (Include once on the page) -->
         <div class="img-slider-modal-overlay" id="imgSliderModal">
+
             <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
             <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
 
             <div class="row popuprow">
+
                 <div class="col-md-8">
                     <div class="img-slider-modal-content">
                         <img id="imgSliderActiveImg" src="" alt="Popup Image">
@@ -249,12 +251,17 @@
                     </div>
                 </div>
                 <div class="col-md-4 popup_text">
-                    <h4>Ensure Compliance & Safety Team</h4>
-                    <p>From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.</p>
+                    <h4 id="imgSliderTitle"></h4>
+                    <p id="imgSliderDescription"></p>
                 </div>
             </div>
             <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
+
         </div>
+
+
+
+
     </div>
   </section>
 <!-- ========== Our Services End========== -->
@@ -282,12 +289,12 @@
     ];
 
     $sampleFeedImages = collect([
-        (object) ['image' => asset('/uploads/order/7.jpg'), 'caption' => 'Production feed 1'],
-        (object) ['image' => asset('/uploads/order/2.jpg'), 'caption' => 'Production feed 2'],
-        (object) ['image' => asset('/uploads/order/3.jpg'), 'caption' => 'Production feed 3'],
-        (object) ['image' => asset('/uploads/order/4.jpg'), 'caption' => 'Production feed 4'],
-        (object) ['image' => asset('/uploads/order/5.jpg'), 'caption' => 'Production feed 5'],
-        (object) ['image' => asset('/uploads/order/6.jpg'), 'caption' => 'Production feed 6'],
+        (object) ['image' => asset('/uploads/order/7.jpg'), 'caption' => 'Production feed 1', 'description' => 'description description description A'],
+        (object) ['image' => asset('/uploads/order/2.jpg'), 'caption' => 'Production feed 2', 'description' => 'description description description B'],
+        (object) ['image' => asset('/uploads/order/3.jpg'), 'caption' => 'Production feed 3', 'description' => 'description description description C'],
+        (object) ['image' => asset('/uploads/order/4.jpg'), 'caption' => 'Production feed 4', 'description' => 'description description description D'],
+        (object) ['image' => asset('/uploads/order/5.jpg'), 'caption' => 'Production feed 5', 'description' => 'description description description E'],
+        (object) ['image' => asset('/uploads/order/6.jpg'), 'caption' => 'Production feed 6', 'description' => 'description description description F'],
     ]);
 
     $currentOrder = $order ?? $sampleOrder;
@@ -395,13 +402,17 @@
             <div class="row g-2">
                 @foreach($currentFeed as $feed)
                     <div class="col-4">
-                        <div class="order-feed-item">
+                        <div class="order-feed-item"
+                            data-popup-title="{{ $feed->caption }}"
+                            data-popup-description="{{ $feed->description ?? '' }}">
+
                             <img
                                 src="{{ $feed->image }}"
                                 alt="{{ $feed->caption }}"
                                 class="feed-popup-trigger"
                                 style="cursor: pointer;"
                             >
+
                         </div>
                     </div>
                 @endforeach
