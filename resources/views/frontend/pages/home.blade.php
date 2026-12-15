@@ -691,7 +691,7 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
     $extraItems = $items->slice(5);
 @endphp
 
-<section class="product-section py-5">
+<section class="product-section section_top_bottom">
     <div class="container">
         <div class="row g-4 align-items-center">
 
@@ -835,7 +835,276 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 
 
 
+<!-- ========== Sample Development Start ========== -->
+@php
+    $sampleSection = (object) [
+        'eyebrow' => 'SAMPLE DEVELOPMENT',
+        'title_start' => 'From Concept',
+        'title_connector' => 'to',
+        'title_accent' => 'Confidence.',
+        'description' => 'Our in-house sample room transforms ideas into real, production-ready samples with precision, speed, and craftsmanship.',
+        'cta_text' => 'EXPLORE SAMPLE DEVELOPMENT',
+        'cta_url' => '#sample-development',
+    ];
 
+    $sampleSlides = collect([
+        (object) [
+            'icon' => 'fa-scissors',
+            'title' => 'Crafted for Production',
+            'subtitle' => 'Sample-to-bulk consistency',
+            'image' => asset('/uploads/sample/101.jpg'),
+        ],
+        (object) [
+            'icon' => 'fa-cutlery',
+            'title' => 'Precision Pattern & Fit',
+            'subtitle' => 'Accurate measurements across every size',
+            'image' => asset('/uploads/sample/102.jpg'),
+        ],
+        (object) [
+            'icon' => 'fa-check-circle-o',
+            'title' => 'Rapid Approval Cycles',
+            'subtitle' => 'Fast revisions from proto to PP sample',
+            'image' => asset('/uploads/sample/101.jpg'),
+        ],
+    ]);
+
+    $sampleSideCards = collect([
+        (object) [
+            'title' => 'Pattern & Prototype',
+            'subtitle' => 'Turning ideas into perfect fits.',
+            'image' => asset('/uploads/sample/104.jpg'),
+            'url' => '#pattern-prototype',
+        ],
+        (object) [
+            'title' => 'Detail. Refined.',
+            'subtitle' => 'Craftsmanship in every detail.',
+            'image' => asset('/uploads/sample/103.jpg'),
+            'url' => '#detail-refined',
+        ],
+    ]);
+
+    $sampleMetrics = (object) [
+        'turnaround_label' => 'TURNAROUND TIME',
+        'turnaround_value' => '3–7 Days',
+        'turnaround_sub' => 'Fast, reliable sampling to keep your timeline on track.',
+        'approval_label' => 'FIRST SAMPLE APPROVAL',
+        'approval_value' => '96%+',
+        'approval_sub' => 'High first-time approval rate built on precision & expertise.',
+        'categories_label' => 'SAMPLE CATEGORIES',
+        'categories' => [
+            ['Fit Samples', 'Proto Samples'],
+            ['PP Samples', 'Size Sets'],
+            ['TOP Samples', 'Pre-Production'],
+        ],
+    ];
+
+    $sectionData = $sampleSection ?? $sampleSection;
+    $slides = collect($sampleSlidesData ?? $sampleSlides);
+    $sideCards = collect($sampleSideCardsData ?? $sampleSideCards);
+    $metrics = $sampleMetricsData ?? $sampleMetrics;
+@endphp
+@php
+    $sampleFeatures = collect([
+        (object) [
+            'icon' => 'fa-bolt',
+            'title' => 'FAST TURNAROUND',
+            'description' => '3–7 day sampling to keep your development agile.',
+        ],
+        (object) [
+            'icon' => 'fa-shield',
+            'title' => 'QUALITY ASSURED',
+            'description' => 'Meticulous craftsmanship and multi-point inspection.',
+        ],
+        (object) [
+            'icon' => 'fa-shopping-bag',
+            'title' => 'PRODUCTION READY',
+            'description' => 'Samples built to match real production standards.',
+        ],
+    ]);
+
+    $sampleProcess = (object) [
+        'label' => 'OUR SAMPLE PROCESS',
+        'steps' => [
+            (object) ['number' => '01', 'title' => "Concept\n& Brief"],
+            (object) ['number' => '02', 'title' => "Develop\n& Refine"],
+            (object) ['number' => '03', 'title' => "Approve\n& Produce"],
+        ],
+    ];
+
+    $features = collect($sampleFeaturesData ?? $sampleFeatures);
+    $process = $sampleProcessData ?? $sampleProcess;
+@endphp
+<section class="sample-section section_top_bottom bg-light">
+    <div class="container">
+        <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-lg-3">
+                <div class="sample-intro-card h-100">
+                    <div class="sample-eyebrow">
+                        <span>{{ $sectionData->eyebrow }}</span>
+                        <span class="sample-eyebrow-line" aria-hidden="true"></span>
+                    </div>
+
+                    <h2 class="sample-heading">
+                        {{ $sectionData->title_start }}<br>
+                        <span class="sample-heading-light">{{ $sectionData->title_connector }}</span>
+                        <span class="sample-heading-italic">{{ $sectionData->title_accent }}</span>
+                    </h2>
+
+                    <p class="sample-description">
+                        {{ $sectionData->description }}
+                    </p>
+
+                    <a href="{{ $sectionData->cta_url }}" class="sample-cta-btn">
+                        <span>{{ $sectionData->cta_text }}</span>
+                        <span aria-hidden="true">&#8599;</span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="sample-slider-box h-100">
+                    <div class="swiper sample-swiper h-100" id="sampleSwiper">
+                        <div class="swiper-wrapper">
+                            @foreach($slides as $slide)
+                                <div class="swiper-slide sample-slide">
+                                    <img src="{{ $slide->image }}" alt="{{ $slide->title }}" class="sample-slide-img">
+                                    <div class="sample-slide-scrim"></div>
+
+                                    <div class="sample-slide-caption">
+                                        <span class="sample-slide-icon" aria-hidden="true">
+                                            <i class="fa {{ $slide->icon ?? 'fa-scissors' }}"></i>
+                                        </span>
+                                        <div>
+                                            <h3 class="sample-slide-title">{{ $slide->title }}</h3>
+                                            <p class="sample-slide-subtitle">{{ $slide->subtitle }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        <button type="button" class="sample-nav-btn sample-prev-btn" aria-label="Previous slide">
+                            &#8249;
+                        </button>
+                        <button type="button" class="sample-nav-btn sample-next-btn" aria-label="Next slide">
+                            &#8250;
+                        </button>
+                        <div class="swiper-pagination sample-pagination"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-3">
+                <div class="sample-side-stack h-100">
+                    @foreach($sideCards as $card)
+                        <a href="{{ $card->url ?? '#' }}" class="sample-side-card">
+                            <img src="{{ $card->image }}" alt="{{ $card->title }}" class="sample-side-img">
+                            <div class="sample-side-scrim"></div>
+                            <div class="sample-side-content">
+                                <h3 class="sample-side-title">{{ $card->title }}</h3>
+                                <p class="sample-side-subtitle">{{ $card->subtitle }}</p>
+                            </div>
+                            <span class="sample-side-arrow" aria-hidden="true">&#8599;</span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+
+        </div>
+        <div class="row g-3 mt-1">
+            <div class="col-12 col-md-4">
+                <div class="sample-metric-card h-100">
+                    <div class="sample-metric-label">{{ $metrics->turnaround_label }}</div>
+                    <div class="sample-metric-main">
+                        <span class="sample-metric-icon" aria-hidden="true">
+                            <i class="fa fa-clock-o"></i>
+                        </span>
+                        <span class="sample-metric-value">{{ $metrics->turnaround_value }}</span>
+                    </div>
+                    <p class="sample-metric-sub">{{ $metrics->turnaround_sub }}</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="sample-metric-card h-100">
+                    <div class="sample-metric-label">{{ $metrics->approval_label }}</div>
+                    <div class="sample-metric-main">
+                        <span class="sample-metric-icon" aria-hidden="true">
+                            <i class="fa fa-certificate"></i>
+                        </span>
+                        <span class="sample-metric-value">{{ $metrics->approval_value }}</span>
+                    </div>
+                    <p class="sample-metric-sub">{{ $metrics->approval_sub }}</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="sample-metric-card h-100">
+                    <div class="sample-metric-label">{{ $metrics->categories_label }}</div>
+                    <div class="row g-2 sample-categories-grid">
+                        @foreach($metrics->categories as $pair)
+                            <div class="col-6">
+                                <div class="sample-category-item">
+                                    <span class="sample-category-dot" aria-hidden="true"></span>
+                                    <span>{{ $pair[0] }}</span>
+                                </div>
+                            </div>
+                            @if(isset($pair[1]))
+                                <div class="col-6">
+                                    <div class="sample-category-item">
+                                        <span class="sample-category-dot" aria-hidden="true"></span>
+                                        <span>{{ $pair[1] }}</span>
+                                    </div>
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="sample-strip-panel mt-3">
+            <div class="row g-0 align-items-stretch">
+
+                {{-- First 3 Feature Blocks --}}
+                @foreach($features as $feature)
+                    <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
+                        <div class="sample-feature-box">
+                            <span class="sample-feature-ring" aria-hidden="true">
+                                <i class="fa {{ $feature->icon }}"></i>
+                            </span>
+                            <div class="sample-feature-text">
+                                <h3 class="sample-feature-title">{{ $feature->title }}</h3>
+                                <p class="sample-feature-desc">{{ $feature->description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+
+                {{-- 4th Block: Our Sample Process Stepper --}}
+                <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
+                    <div class="sample-process-box">
+                        <div class="sample-process-heading">{{ $process->label }}</div>
+
+                        <div class="sample-process-steps">
+                            @foreach($process->steps as $index => $step)
+                                <div class="sample-process-step">
+                                    <span class="sample-process-circle">{{ $step->number }}</span>
+                                    <span class="sample-process-caption">{!! nl2br(e($step->title)) !!}</span>
+                                </div>
+
+                                @if(!$loop->last)
+                                    <span class="sample-process-connector" aria-hidden="true"></span>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+</section>
+<!-- ========== Sample Development End ========== -->
 
 
 
@@ -916,75 +1185,7 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 
 
 
- <!-- ========== GALLERY Start========== -->
-<!-- <section id="introduction" class="py-5 bg-light">
-    <div class="container py-4">
-        <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold mb-3">Our Gallery</h2>
-            
-            
-            <div class="row gallery_images">
-                <div class="col-12">
-                    <div class="d-flex flex-wrap justify-content-center gap-2" id="category-filters">
-                        <button type="button" 
-                                class="btn btn-outline-primary active filter-btn" 
-                                data-filter="all">
-                            All
-                        </button>
 
-                        @foreach($categories as $category)
-                            <button type="button" 
-                                    class="btn btn-outline-primary filter-btn" 
-                                    data-filter="{{ Str::slug($category->id) }}">
-                                {{ $category->title }}
-                            </button>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4" id="gallery">
-                @forelse($images as $image)
-                    <div class="col-4 col-sm-6 col-md-4 col-lg-3 gallery-item" 
-                         data-category="{{ Str::slug($image->slier_for) }}">
-                        <div class="card h-100 border-0 shadow-sm overflow-hidden img-popup-card">
-                            <div class="ratio ratio-4x3 img-popup-trigger" style="cursor: pointer;">
-                                <img src="{{ $image->image }}" 
-                                     class="card-img-top object-fit-cover img-popup-target" 
-                                     alt="{{ $image->title }}"
-                                     loading="lazy">
-                                <div class="img-popup-overlay">
-                                    <span class="img-popup-zoom-icon">&#128065;</span>
-                                </div>
-                            </div>
-                            <div class="card-body text-start">
-                                <h6 class="card-title mb-1 img-popup-title">{{ $image->title }}</h6>
-                            </div>
-                        </div>
-                    </div>
-                @empty
-                    <div class="col-12 text-center py-5">
-                        <p class="text-muted">No images found.</p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </div>
-</section>
-<div class="img-slider-modal-overlay" id="imgSliderModal">
-    <button type="button" class="img-slider-btn img-slider-close" id="imgSliderClose">&times;</button>
-    
-    <button type="button" class="img-slider-btn img-slider-prev" id="imgSliderPrev">&#10094;</button>
-    
-    <div class="img-slider-modal-content">
-        <img id="imgSliderActiveImg" src="" alt="Popup Image">
-        <div class="img-slider-caption" id="imgSliderCaption"></div>
-        <div class="img-slider-counter" id="imgSliderCounter">1 / 1</div>
-    </div>
-
-    <button type="button" class="img-slider-btn img-slider-next" id="imgSliderNext">&#10095;</button>
-</div> -->
-<!-- ========== GALLERY End========== -->
 
 
 
@@ -1109,81 +1310,10 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 
 
 
-  <!-- ========== CONTACT / CTA ========== -->
-  <!-- <section id="contact" class="py-5 bg-danger text-white bg-welly2">
-    <div class="container py-5 text-center">
-       <h2 class="display-4 fw-bold mb-3">Get in touch!</h2>
-      <p class="lead mb-4 col-lg-6 mx-auto opacity-90">
-        Ready to improve your production line? Reach out for a consultation or request a quote today.
-      </p>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to={{ Helper::getSettings('application_email') }}"
-   target="_blank"
-   class="btn btn-light btn-lg px-5 me-2 mb-2">
-    Email Us
-</a>
-      <a href="#contact-form" class="btn btn-outline-light btn-lg px-5 mb-2" data-bs-toggle="collapse" data-bs-target="#contactForm">Send Message</a>
-      
-      <div class="collapse mt-5" id="contactForm">
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <form action="{{ route('contact.submit') }}" method="POST" id="contactFormEl" class="text-start bg-white text-dark p-4 p-md-5 rounded-3 shadow">
-              @csrf  
-            <div class="row g-3">
-                <div class="col-md-6">
-                  <label for="name" class="form-label">Your Name</label>
-                  <input type="text" class="form-control" id="name" name="name" required placeholder="Your Name">
-                </div>
-                <div class="col-md-6">
-                  <label for="name" class="form-label">Your Phone</label>
-                  <input type="text" class="form-control" id="name" name="phone" required placeholder="Your Name">
-                </div>
-
-
-                <div class="col-md-6">
-                  <label for="email" class="form-label">Email Address</label>
-                  <input type="email" class="form-control" id="email" name="email" required placeholder="Your Email">
-                </div>
-                <div class="col-6">
-                  <label for="subject" class="form-label">Subject</label>
-                  <input type="text" class="form-control" id="subject" name="subject" required placeholder="Subject">
-                </div>
-                <div class="col-12">
-                  <label for="message" class="form-label">Message</label>
-                  <textarea class="form-control" id="message" rows="4"  name="message" required placeholder="Write Message"></textarea>
-                </div>
-                <div class="col-12">
-                  <button type="submit" class="btn btn-danger w-100 py-2">Send Message</button>
-                </div>
-
-
-                <div class="row">
-                    <div class="col-md-12">
-                        @if (Session::has('success'))
-                            <div class="alert alert-success">{{ Session::get('success') }}</div>
-                        @endif
-
-                        @if (Session::has('error'))
-                            <div class="alert alert-danger">{{ Session::get('error') }}</div>
-                        @endif
-                    </div>
-                </div>
-
-
-
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-
 
 
 
 <script>
-
 document.addEventListener('DOMContentLoaded', function () {
 
     const items = @json($strengthsItems);
@@ -1372,6 +1502,28 @@ document.addEventListener('DOMContentLoaded', function () {
             delay: 0,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
+        },
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Swiper === 'undefined') return;
+
+    new Swiper('#sampleSwiper', {
+        loop: true,
+        speed: 600,
+        autoplay: {
+            delay: 4500,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '#sampleSwiper .sample-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '#sampleSwiper .sample-next-btn',
+            prevEl: '#sampleSwiper .sample-prev-btn',
         },
     });
 });
