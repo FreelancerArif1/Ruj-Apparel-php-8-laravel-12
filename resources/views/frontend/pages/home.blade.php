@@ -449,7 +449,7 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 
 <section class="order-highlights-section complete_visibility">
     <div class="container">
-        <div class="order-highlights-divider mb-5"></div>
+        <div class="order-highlights-divider mb-3"></div>
 
         <div class="row g-4 justify-content-center">
             @foreach($currentHighlights as $item)
