@@ -746,7 +746,7 @@ justify-content: flex-start;
 }
 
 .order-stage.is-current .order-stage-label {
-    color: #7c6236;
+    color: #f69520;
     font-weight: 700;
 }
 
@@ -771,7 +771,7 @@ justify-content: flex-start;
 
 .order-progress-fill {
     height: 100%;
-    background-color: #7c6236;
+    background-color: #f69520;
     border-radius: 999px;
     transition: width 0.35s ease;
 }
@@ -1437,7 +1437,7 @@ justify-content: flex-start;
 .strengths-title-italic {
     /* font-style: italic; */
     font-weight: 500;
-    color: #8e6e3e;
+    color: #f69520;
 }
 
 .strengths-description {
@@ -1464,7 +1464,7 @@ justify-content: flex-start;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #7c6236;
+    color: #f69520;
     margin-bottom: 1.15rem;
 }
 
@@ -1472,7 +1472,7 @@ justify-content: flex-start;
     display: inline-block;
     width: 24px;
     height: 1.5px;
-    background-color: #7c6236;
+    background-color: #f69520;
 }
 
 .product-heading {
@@ -1488,7 +1488,7 @@ justify-content: flex-start;
 .product-heading-italic {
     font-style: italic;
     font-weight: 500;
-    color: #8b6d3c;
+    color: #f69520;
 }
 
 .product-divider {
