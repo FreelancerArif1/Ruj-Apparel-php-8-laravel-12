@@ -1327,8 +1327,6 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 
     </div>
 </section>
-
-{{-- Lightbox Modal for Clicking Any Gallery Image --}}
 <div class="gallery-modal-overlay" id="galleryModal" aria-hidden="true">
     <button type="button" class="gallery-modal-btn gallery-modal-close" id="galleryModalClose" aria-label="Close">&times;</button>
     <button type="button" class="gallery-modal-btn gallery-modal-prev" id="galleryModalPrev" aria-label="Previous">&#8249;</button>
@@ -1343,7 +1341,359 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 </div>
 <!-- ================ GALLERY End================ -->
 
+<!-- ================ Sustainability Start================ -->
+ @php
+    $sustainabilityPillars = [
+        [
+            'title' => 'SUSTAINABLE MATERIALS',
+            'description' => 'Eco-friendly fabrics and responsible sources.',
+            'icon' => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'
+        ],
+        [
+            'title' => 'REDUCING IMPACT',
+            'description' => 'Lowering carbon emissions at every step.',
+            'icon' => '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>'
+        ],
+        [
+            'title' => 'ETHICAL WORKPLACES',
+            'description' => 'Safe, fair & inclusive environments.',
+            'icon' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'
+        ],
+        [
+            'title' => 'CIRCULAR INITIATIVES',
+            'description' => 'Recycling, reusing & reducing waste.',
+            'icon' => '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'
+        ]
+    ];
 
+    $certifications = ['BCI', 'GLOBAL RECYCLED STANDARD', 'SEDEX', 'HIGG INDEX'];
+@endphp
+
+<section class="sustainability-section" style="background-image: url('{{ asset('/uploads/background.jpg') }}');">
+    <!-- Soft misty overlay to ensure text readability -->
+    <div class="sustainability-overlay"></div>
+
+    <div class="container sustainability-container position-relative">
+        <div class="row align-items-center gy-5">
+            
+            <!-- Left Column: Eyebrow, Heading, Description & CTA -->
+            <div class="col-lg-4">
+                <div class="sustainability-eyebrow">
+                    <span class="sustainability-eyebrow-line"></span>
+                    <span>SUSTAINABILITY</span>
+                </div>
+
+                <h2 class="sustainability-heading">
+                    For People.<br>
+                    For Planet.<br>
+                    For Tomorrow.
+                </h2>
+
+                <p class="sustainability-description">
+                    We are committed to building a sustainable future through responsible practices and continuous innovation.
+                </p>
+
+                <a href="{{ url('/sustainability') }}" class="sustainability-cta-btn">
+                    <span>OUR SUSTAINABILITY JOURNEY</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Center Column: Circular Video Trigger -->
+            <div class="col-lg-4 d-flex justify-content-center">
+                <div class="sustainability-video-circle" 
+                     role="button" 
+                     tabindex="0"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#sustainabilityVideoModal"
+                     data-video-src="/uploads/video.mp4">
+                    
+                    <img src="{{ asset('/uploads/bg.jpg') }}" 
+                         alt="A Greener Future Together" 
+                         class="sustainability-video-thumb">
+                    
+                    <div class="sustainability-video-tint"></div>
+
+                    <div class="sustainability-video-content">
+                        <h3 class="sustainability-video-title">
+                            A GREENER FUTURE<br>TOGETHER
+                        </h3>
+                        <span class="sustainability-play-btn" aria-label="Play Video">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="6 3 20 12 6 21 6 3"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: 2x2 Feature Cards & Certifications -->
+            <div class="col-lg-4">
+                <div class="row g-3">
+                    @foreach($sustainabilityPillars as $pillar)
+                        <div class="col-sm-6">
+                            <div class="sustainability-card">
+                                <div class="sustainability-card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        {!! $pillar['icon'] !!}
+                                    </svg>
+                                </div>
+                                <h4 class="sustainability-card-title">{{ $pillar['title'] }}</h4>
+                                <p class="sustainability-card-text">{{ $pillar['description'] }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <!-- Certifications Footer -->
+                <div class="sustainability-cert-wrapper mt-4">
+                    <div class="sustainability-cert-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f69520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                        <span>Proud members of global sustainability initiatives</span>
+                    </div>
+                    <div class="sustainability-cert-list">
+                        @foreach($certifications as $cert)
+                            <span class="sustainability-cert-item">{{ $cert }}</span>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Video Popup Modal (Bootstrap 5) -->
+<div class="modal fade sustainability-modal" id="sustainabilityVideoModal" tabindex="-1" aria-labelledby="sustainabilityVideoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content sustainability-modal-content">
+            <button type="button" class="btn-close btn-close-white sustainability-modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-body p-0">
+                <div class="ratio ratio-16x9">
+                    <video id="sustainabilityVideoPlayer" class="w-100 h-100" controls playsinline preload="metadata">
+                        <source id="sustainabilityVideoSource" src="" type="video/mp4">
+                        Your browser does not support the MP4 video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ================ Sustainability End================ -->
+
+
+<!-- ================Certification Start================ -->
+ @php
+    $certificationPillars = [
+        [
+            'title' => 'GLOBAL COMPLIANCE',
+            'description' => 'Aligned with leading international standards.',
+            'icon' => '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'
+        ],
+        [
+            'title' => 'RESPONSIBLE SOURCING',
+            'description' => 'Ethical practices from source to shelf.',
+            'icon' => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'
+        ],
+        [
+            'title' => 'VERIFIED PARTNER NETWORK',
+            'description' => 'Rigorous audits and ongoing monitoring.',
+            'icon' => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'
+        ]
+    ];
+@endphp
+
+<section id="certification" class="section_top_bottom bg-light">
+<section class="certification_text-section">
+    <div class="container certification_text-container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="certification_text-eyebrow">
+                    <span class="certification_text-eyebrow-line"></span>
+                    <span>CERTIFICATIONS &amp; COMPLIANCE</span>
+                </div>
+
+                <h2 class="certification_text-heading">
+                    Certified Standards.<br>
+                    Trusted <span class="certification_text-heading-italic">Partnerships.</span>
+                </h2>
+
+                <p class="certification_text-subtitle">
+                    Our manufacturing partners are compliant with international standards and code of conduct.
+                </p>
+
+                <!-- <a href="{{ url('/standards') }}" class="certification_text-btn">
+                    <span>EXPLORE OUR STANDARDS</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                    </svg>
+                </a> -->
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4 text-center">
+                    @foreach($certificationPillars as $pillar)
+                        <div class="col-sm-4">
+                            <div class="certification_text-pillar">
+                                <div class="certification_text-icon-ring">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                        {!! $pillar['icon'] !!}
+                                    </svg>
+                                </div>
+                                <h3 class="certification_text-pillar-title">{{ $pillar['title'] }}</h3>
+                                <p class="certification_text-pillar-desc">{{ $pillar['description'] }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@php
+    $certificationsList = [
+        [
+            'title' => 'OEKO-TEX® STANDARD 100',
+            'description' => 'Tested for harmful substances.',
+            'image' => '/uploads/partner/1.jpg',
+            'badge_label' => 'OEKO-TEX STANDARD 100'
+        ],
+        [
+            'title' => 'HIGG INDEX',
+            'description' => 'Driving transparency and sustainability.',
+            'image' => '/uploads/partner/2.jpg',
+            'badge_label' => 'Higg Index'
+        ],
+        [
+            'title' => 'OEKO-TEX® MADE IN GREEN',
+            'description' => 'Responsibly produced and traceable.',
+            'image' => '/uploads/partner/3.jpg',
+            'badge_label' => 'OEKO-TEX MADE IN GREEN'
+        ],
+        [
+            'title' => 'GOTS',
+            'description' => 'Organic textiles with strict social criteria.',
+            'image' => '/uploads/partner/4.jpg',
+            'badge_label' => 'GOTS'
+        ],
+        [
+            'title' => 'ISO 9001:2015',
+            'description' => 'Quality management you can trust.',
+            'image' => '/uploads/partner/5.jpg',
+            'badge_label' => 'ISO 9001:2015'
+        ],
+        [
+            'title' => 'GLOBAL RECYCLED STANDARD',
+            'description' => 'Supporting a circular future.',
+            'image' => '/uploads/partner/6.jpg',
+            'badge_label' => 'Global Recycled Standard'
+        ],
+        [
+            'title' => 'BSCI',
+            'description' => 'Business social compliance initiative.',
+            'image' => '/uploads/partner/3.jpg',
+            'badge_label' => 'BSCI'
+        ],
+        [
+            'title' => 'HIGG INDEX',
+            'description' => 'Driving transparency and sustainability.',
+            'image' => '/uploads/partner/2.jpg',
+            'badge_label' => 'Higg Index'
+        ],
+        [
+            'title' => 'OEKO-TEX® MADE IN GREEN',
+            'description' => 'Responsibly produced and traceable.',
+            'image' => '/uploads/partner/3.jpg',
+            'badge_label' => 'OEKO-TEX MADE IN GREEN'
+        ],
+        [
+            'title' => 'GOTS',
+            'description' => 'Organic textiles with strict social criteria.',
+            'image' => '/uploads/partner/4.jpg',
+            'badge_label' => 'GOTS'
+        ],
+    ];
+@endphp
+
+<section class="certification_slider-section">
+    <div class="container certification_slider-container">
+        <div class="certification_slider-box">
+            <button type="button" class="certification_slider-nav certification_slider-prev" aria-label="Previous certification">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6"/>
+                </svg>
+            </button>
+
+            <button type="button" class="certification_slider-nav certification_slider-next" aria-label="Next certification">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+            <div class="swiper certification_slider-swiper">
+                <div class="swiper-wrapper">
+                    @foreach($certificationsList as $cert)
+                        <div class="swiper-slide certification_slider-slide">
+                            <div class="certification_slider-item">
+                                <div class="certification_slider-thumb">
+                                    <img src="{{ asset($cert['image']) }}"
+                                         alt="{{ $cert['badge_label'] }}"
+                                         class="certification_slider-img"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="certification_slider-fallback" style="display: none;">
+                                        <span>{{ $cert['badge_label'] }}</span>
+                                    </div>
+                                </div>
+
+                                <h3 class="certification_slider-title">{{ $cert['title'] }}</h3>
+                                <span class="certification_slider-divider"></span>
+                                <p class="certification_slider-desc">{{ $cert['description'] }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="certification_slider-pagination"></div>
+            </div>
+        </div>
+        <div class="certification_slider-banner">
+            <div class="row align-items-center gy-3">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="certification_slider-shield">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="certification_slider-banner-title">
+                                Every partner. Every process. Every product.
+                            </div>
+                            <p class="certification_slider-banner-sub">
+                                Built on integrity, verified by globally recognised standards.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url('/approach') }}" class="certification_slider-banner-link">
+                        <span>LEARN MORE ABOUT OUR APPROACH</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+</section>
+<!-- ================Certification End================ -->
 
 
 
@@ -1752,7 +2102,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
-
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const galleryItemsData = @json($photos->values());
@@ -1911,6 +2260,78 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     renderLocation(defaultLocation);
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const videoModal = document.getElementById('sustainabilityVideoModal');
+    const videoPlayer = document.getElementById('sustainabilityVideoPlayer');
+    const videoSource = document.getElementById('sustainabilityVideoSource');
+    const trigger = document.querySelector('.sustainability-video-circle');
+
+    if (videoModal && videoPlayer && videoSource && trigger) {
+        videoModal.addEventListener('show.bs.modal', function () {
+            const videoSrc = trigger.getAttribute('data-video-src');
+            videoSource.setAttribute('src', videoSrc);
+            videoPlayer.load();
+            videoPlayer.play().catch(function () {
+                // Fallback if browser blocks autoplay; user can click play controls
+            });
+        });
+
+        videoModal.addEventListener('hidden.bs.modal', function () {
+            videoPlayer.pause();
+            videoPlayer.currentTime = 0;
+            videoSource.setAttribute('src', '');
+            videoPlayer.load();
+        });
+
+        trigger.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const modalInstance = bootstrap.Modal.getOrCreateInstance(videoModal);
+                modalInstance.show();
+            }
+        });
+    }
+});
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const sliderEl = document.querySelector('.certification_slider-swiper');
+
+    if (sliderEl && typeof Swiper !== 'undefined') {
+        new Swiper(sliderEl, {
+            slidesPerView: 2,
+            spaceBetween: 16,
+            loop: true,
+            grabCursor: true,
+            navigation: {
+                nextEl: '.certification_slider-next',
+                prevEl: '.certification_slider-prev',
+            },
+            pagination: {
+                el: '.certification_slider-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                576: {
+                    slidesPerView: 3,
+                    spaceBetween: 16,
+                },
+                768: {
+                    slidesPerView: 5,
+                    spaceBetween: 16,
+                },
+                1200: {
+                    slidesPerView: 7,
+                    spaceBetween: 16,
+                }
+            }
+        });
+    }
 });
 </script>
 </main>
