@@ -1,6 +1,6 @@
    .section_top_bottom{
-    padding-top: 70px !important;
-    padding-bottom: 70px !important;
+    padding-top: 90px !important;
+    padding-bottom: 90px !important;
    }
    .footer_about_us{
     text-align: justify;
@@ -829,7 +829,69 @@ justify-content: flex-start;
         padding: 1.25rem;
     }
 }
+.order-highlights-section {
+    background-color: #ffffff;
+}
 
+.order-highlights-divider {
+    height: 1px;
+    background-color: #e9ecef;
+    width: 100%;
+}
+
+/* 5 equal columns on large/desktop viewports */
+@media (min-width: 992px) {
+    .order-highlights-col {
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+}
+
+.order-highlights-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+}
+
+.order-highlights-icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #f3efe6;
+    color: #967b4d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.order-highlights-item:hover .order-highlights-icon-wrap {
+    transform: translateY(-2px);
+    background-color: #ebe4d5;
+}
+
+.order-highlights-title {
+    font-size: 0.60rem;
+    font-weight: 600;
+    /* letter-spacing: 0.06em; */
+    text-transform: uppercase;
+    color: #212529;
+    margin-bottom: 0.4rem;
+}
+
+.order-highlights-subtitle {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #8c959e;
+    max-width: 210px;
+    margin: 0;
+}
+.complete_visibility{
+    padding-top: 90px;
+}
 /**Order End**/
 
 
@@ -840,30 +902,3 @@ justify-content: flex-start;
 
 
 
-#servicesCarousel .carousel-control-prev,
-#servicesCarousel .carousel-control-next {
-    width: 40px;
-    height: 40px;
-    background: #222;
-    border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0.8;
-}
-
-#servicesCarousel .carousel-control-prev {
-    left: 5px;
-}
-
-#servicesCarousel .carousel-control-next {
-    right: 5px;
-}
-
-#servicesCarousel .popup_image img {
-    height: 350px;
-    object-fit: cover;
-}
-
-#servicesCarousel .carousel-item {
-    min-height: 350px;
-}

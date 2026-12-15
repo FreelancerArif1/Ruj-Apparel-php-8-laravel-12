@@ -278,6 +278,38 @@ $stages = ['Confirmed', 'Cutting', 'Stitching', 'Finishing', 'QC Check', 'Packin
 $currentStageIndex = $currentOrder->stage_index ?? 4;
 $progressPercent = $currentOrder->progress_percent ?? 65;
 @endphp
+@php
+    $sampleHighlights = collect([
+        (object) [
+            'icon' => 'fa-eye',
+            'title' => 'COMPLETE VISIBILITY',
+            'subtitle' => 'Real-time updates, complete transparency.',
+        ],
+        (object) [
+            'icon' => 'fa-shield',
+            'title' => 'TOTAL TRANSPARENCY',
+            'subtitle' => 'No surprises, just trusted partnerships.',
+        ],
+        (object) [
+            'icon' => 'fa-clock-o',
+            'title' => 'ON-TIME DELIVERY',
+            'subtitle' => 'Reliable timelines, every time.',
+        ],
+        (object) [
+            'icon' => 'fa-lock',
+            'title' => 'DATA SECURITY',
+            'subtitle' => 'Your data is safe with us.',
+        ],
+        (object) [
+            'icon' => 'fa-bolt',
+            'title' => 'SMART INTEGRATION',
+            'subtitle' => 'Seamless systems, smarter business.',
+        ],
+    ]);
+
+    $currentHighlights = $highlights ?? $sampleHighlights;
+@endphp
+
 
 <section id="order_section" class="order-section section_top_bottom">
   <div class="container">
@@ -408,7 +440,35 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
       </div>
     </div>
   </div>
+
+<section class="order-highlights-section complete_visibility">
+    <div class="container">
+        <div class="order-highlights-divider mb-5"></div>
+
+        <div class="row g-4 justify-content-center">
+            @foreach($currentHighlights as $item)
+                <div class="col-12 col-sm-6 col-md-4 order-highlights-col">
+                    <div class="order-highlights-item text-center">
+                        <div class="order-highlights-icon-wrap" aria-hidden="true">
+                            <i class="fa {{ $item->icon }}"></i>
+                        </div>
+                        <h3 class="order-highlights-title">{{ $item->title }}</h3>
+                        <p class="order-highlights-subtitle">{{ $item->subtitle }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
 </section>
+
+
+
+</section>
+
+
+
+
+
 <!-- ========== Order End========== -->
 
 
