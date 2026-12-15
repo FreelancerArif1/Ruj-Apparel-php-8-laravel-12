@@ -1619,8 +1619,8 @@ justify-content: flex-start;
 }
 
 .product-card:hover .product-card-arrow {
-    background-color: #7c6236;
-    border-color: #7c6236;
+    background-color: #f69520;
+    border-color: #f69520;
     transform: translate(2px, -2px);
 }
 
