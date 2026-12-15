@@ -186,22 +186,22 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
- 
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
 
 
     <link rel="stylesheet" href="/frontend/assets/css/vendor.css">
-    <link rel="stylesheet" href="/frontend/assets/css/style.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="/frontend/assets/css/custom.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/custom.css">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700" rel="stylesheet">
       
-     <link rel="stylesheet" href="/frontend/assets/css/theme.css?v=<?php echo time(); ?>">
-     <link rel="stylesheet" href="/frontend/assets/css/ruja.css?v=<?php echo time(); ?>">
-     <link rel="stylesheet" href="/frontend/assets/css/responsive.css?v=<?php echo time(); ?>">
+     <link rel="stylesheet" href="/frontend/assets/css/theme.css">
+     <link rel="stylesheet" href="/frontend/assets/css/ruja.css">
+     <link rel="stylesheet" href="/frontend/assets/css/responsive.css">
      
     <title>
         @hasSection('title')

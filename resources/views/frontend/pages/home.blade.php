@@ -114,6 +114,8 @@ $slides = $slides ?? [
 </section>
 <!-- ======Slider End====== -->
 
+
+
 <!-- ======Mini Slider Start====== -->
 @php
 $capabilities = $capabilities ?? [
@@ -141,6 +143,8 @@ $capabilities = $capabilities ?? [
   </div>
 </section>
 <!-- ======Mini Slider End====== -->
+
+
 
 <!-- ======About Us Start====== -->
 <section id="about_us_ruja">
@@ -183,6 +187,8 @@ $capabilities = $capabilities ?? [
   </div>
 </section>
 <!-- ======About Us End====== -->
+
+
 
 <!-- ========== Our Services Start========== -->
 <section id="services" class="section_top_bottom bg-light">
@@ -244,6 +250,8 @@ $capabilities = $capabilities ?? [
   </div>
 </section>
 <!-- ========== Our Services End========== -->
+
+
 
 <!-- ========== Order Start========== -->
 @php
@@ -309,8 +317,6 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 
     $currentHighlights = $highlights ?? $sampleHighlights;
 @endphp
-
-
 <section id="order_section" class="order-section section_top_bottom">
   <div class="container">
     <div class="row align-items-start">
@@ -460,16 +466,177 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
         </div>
     </div>
 </section>
-
-
-
 </section>
-
-
-
-
-
 <!-- ========== Order End========== -->
+
+
+
+
+
+
+
+
+<!-- ========== Strengths Start========== -->
+@php
+    $strengthsItems = [
+        [
+            'title' => 'Quality',
+            'subtitle' => 'OUR STRENGTHS',
+            'description' => 'Precision in every stitch, from pattern to production. We maintain high standards throughout every stage of manufacturing.',
+            'image' => asset('/uploads/strengths/1.jpg'),
+            'icon' => 'bi-patch-check',
+            'button' => 'LEARN MORE',
+            'link' => '#quality',
+        ],
+        [
+            'title' => 'Innovation',
+            'subtitle' => 'OUR STRENGTHS',
+            'description' => 'We constantly explore new fabrics, washes, and techniques through our multi-sourcing network. By placing our Design and Graphics teams in Dhaka, we stay close to production—pushing innovation in real-time. Our customers especially value our expertise in denim.',
+            'image' => asset('/uploads/strengths/2.jpg'),
+            'icon' => 'bi-lightbulb',
+            'button' => 'LEARN MORE',
+            'link' => '#innovation',
+        ],
+        [
+            'title' => 'Compliance',
+            'subtitle' => 'OUR STRENGTHS',
+            'description' => 'Upholding ethical practices and global standards to protect people and build lasting trust. We ensure responsible manufacturing across our supply chain.',
+            'image' => asset('/uploads/strengths/3.jpg'),
+            'icon' => 'bi-shield-check',
+            'button' => 'LEARN MORE',
+            'link' => '#compliance',
+        ],
+        [
+            'title' => 'Sustainability',
+            'subtitle' => 'OUR STRENGTHS',
+            'description' => 'We believe in responsible production, sustainable materials, and building a better future for the apparel industry.',
+            'image' => asset('/uploads/strengths/11.jpg'),
+            'icon' => 'bi-globe',
+            'button' => 'LEARN MORE',
+            'link' => '#sustainability',
+        ],
+    ];
+@endphp
+
+@php
+    $sampleStrengthHeader = (object) [
+        'eyebrow' => 'OUR STRENGTHS',
+        'title_start' => 'Quality.',
+        'title_highlight' => 'Innovation.',
+        'title_end' => 'Compliance.',
+        'description' => 'At DSL, our strengths are built on a commitment to dependable quality, continuous innovation, and responsible compliance. From precise product development to ethical sourcing and global production standards, we ensure every garment is created with care, consistency, and confidence.',
+    ];
+
+    $headerData = $strengthHeader ?? $sampleStrengthHeader;
+@endphp
+<section class="strengths-section section_top_bottom bg-light">
+
+    <div class="container">
+      <div class="row">
+          <div class="row strengths-header-section">
+              <div class="col-12 col-lg-10 col-xl-9">
+                  <div class="strengths-eyebrow">
+                      <span class="strengths-eyebrow-line" aria-hidden="true"></span>
+                      <span>{{ $headerData->eyebrow }}</span>
+                  </div>
+
+                  <h2 class="strengths-title">
+                      {{ $headerData->title_start }}
+                      <span class="strengths-title-italic">{{ $headerData->title_highlight }}</span>
+                      {{ $headerData->title_end }}
+                  </h2>
+
+                  <p class="strengths-description mb-5">
+                      {{ $headerData->description }}
+                  </p>
+              </div>
+          </div>
+      </div>
+
+      <div class="row"> 
+        <div class="strengths-layout">
+            {{-- LEFT CARD --}}
+            <div class="strengths-peek" data-position="left">
+                <img src="" alt="">
+                <div class="strengths-peek-overlay"></div>
+                <div class="strengths-peek-content">
+                    <h4></h4>
+                    <p></p>
+                    <a href="#" class="strengths-peek-link">
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            {{-- CENTER CARD --}}
+            <div class="strengths-feature">
+
+                <div class="strengths-feature-image">
+                    <img id="strengths-image" src="" alt="">
+                </div>
+
+                <div class="strengths-feature-content">
+
+                    <div class="strengths-icon">
+                        <i id="strengths-icon"></i>
+                    </div>
+
+                    <span class="strengths-subtitle">OUR STRENGTHS</span>
+
+                    <h2 id="strengths-title"></h2>
+
+                    <div class="strengths-line"></div>
+
+                    <p id="strengths-description"></p>
+
+                    <a id="strengths-link" href="#" class="strengths-button">
+                        LEARN MORE
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            {{-- RIGHT CARD --}}
+            <div class="strengths-peek" data-position="right">
+                <img src="" alt="">
+                <div class="strengths-peek-overlay"></div>
+                <div class="strengths-peek-content">
+                    <h4></h4>
+                    <p></p>
+                    <a href="#" class="strengths-peek-link">
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="strengths-controls">
+
+            <button type="button" class="strengths-prev">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="strengths-pagination"></div>
+
+            <button type="button" class="strengths-next">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+        </div>
+      </div>
+
+    </div>
+</section>
+<!-- ========== Strengths End========== -->
+
+
+
+
+
+
+
+
 
 
 
@@ -817,7 +984,124 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 
 
 
+<script>
 
+document.addEventListener('DOMContentLoaded', function () {
+
+    const items = @json($strengthsItems);
+
+    let currentIndex = 1;
+
+    const centerImage = document.getElementById('strengths-image');
+    const centerTitle = document.getElementById('strengths-title');
+    const centerDescription = document.getElementById('strengths-description');
+    const centerIcon = document.getElementById('strengths-icon');
+    const centerLink = document.getElementById('strengths-link');
+
+    const leftCard = document.querySelector(
+        '.strengths-peek[data-position="left"]'
+    );
+
+    const rightCard = document.querySelector(
+        '.strengths-peek[data-position="right"]'
+    );
+
+    const pagination = document.querySelector('.strengths-pagination');
+
+    // Create pagination
+    items.forEach((item, index) => {
+
+        const bullet = document.createElement('span');
+
+        bullet.className = 'swiper-pagination-bullet';
+
+        bullet.addEventListener('click', function () {
+            currentIndex = index;
+            updateStrengths();
+        });
+
+        pagination.appendChild(bullet);
+
+    });
+
+    const bullets = pagination.querySelectorAll(
+        '.swiper-pagination-bullet'
+    );
+
+    // Update side cards
+    function updateSideCard(card, item) {
+
+        card.querySelector('img').src = item.image;
+        card.querySelector('img').alt = item.title;
+
+        card.querySelector('h4').textContent = item.title;
+        card.querySelector('p').textContent = item.description;
+        card.querySelector('a').href = item.link;
+
+    }
+
+    // Update all three cards
+    function updateStrengths() {
+
+        const total = items.length;
+
+        const leftIndex = (currentIndex - 1 + total) % total;
+        const rightIndex = (currentIndex + 1) % total;
+
+        const centerItem = items[currentIndex];
+
+        // Center card
+        centerImage.style.opacity = '0';
+
+        setTimeout(() => {
+            centerImage.src = centerItem.image;
+            centerImage.alt = centerItem.title;
+            centerImage.style.opacity = '1';
+        }, 150);
+
+        centerTitle.textContent = centerItem.title;
+        centerDescription.textContent = centerItem.description;
+        centerIcon.className = 'bi ' + centerItem.icon;
+        centerLink.href = centerItem.link;
+
+        // Left and right cards
+        updateSideCard(leftCard, items[leftIndex]);
+        updateSideCard(rightCard, items[rightIndex]);
+
+        // Pagination
+        bullets.forEach((bullet, index) => {
+            bullet.classList.toggle(
+                'swiper-pagination-bullet-active',
+                index === currentIndex
+            );
+        });
+
+    }
+
+    // Next
+    document.querySelector('.strengths-next').addEventListener('click', function () {
+
+        currentIndex = (currentIndex + 1) % items.length;
+
+        updateStrengths();
+
+    });
+
+    // Previous
+    document.querySelector('.strengths-prev').addEventListener('click', function () {
+
+        currentIndex = (currentIndex - 1 + items.length) % items.length;
+
+        updateStrengths();
+
+    });
+
+    // Initial rendering
+    updateStrengths();
+
+});
+
+</script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const swiperEl = document.querySelector('.rujaHeroSwiper');
