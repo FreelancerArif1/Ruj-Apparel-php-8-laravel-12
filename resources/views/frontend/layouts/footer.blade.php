@@ -12,7 +12,7 @@
                     alt="logo-image">
             </a>
             <p class="mt-2 footer_about_us">
-                <small  class="poland_office">Ruja Apparels are an trading company in Bangladesh. </small>
+                <small  class="poland_office">Ruja Apparels company established by some energetic, enthusiasm group of </small>
                 <!-- {{ Str::words(Helper::getSettings('application_toll_free'), 30, '...') }} -->
             </p>
                       
