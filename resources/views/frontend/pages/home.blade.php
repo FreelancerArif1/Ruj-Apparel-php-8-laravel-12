@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section('title', 'Home | ' . Helper::getSettings('application_name') ?? 'Ruja Apparels')
 @section('content')
-<main id="homepage" style="background-image: url(/frontend/assets/img/footer/footer-bg-larged.jpg)">
+<main id="homepage">
 
   
 <!-- ======Slider Start====== -->
