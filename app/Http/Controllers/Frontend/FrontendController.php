@@ -40,7 +40,11 @@ class FrontendController extends Controller
         $categories = Gallerycategory::where('status', 1)->orderBy('serial', 'asc')->get();
         $images = Gallery::where('status', 1)->orderBy('serial', 'asc')->get();
         $services = Service::where('status', 1)->orderBy('serial', 'asc')->get();
-        return view('frontend.pages.home', compact('companies', 'categories', 'images','services'));
+
+
+
+        $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
+        return view('frontend.pages.home', compact('sliders', 'companies', 'categories', 'images','services'));
     }
 
     public function singleService($slug)

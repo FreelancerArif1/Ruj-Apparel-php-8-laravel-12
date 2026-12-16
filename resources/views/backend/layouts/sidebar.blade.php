@@ -203,6 +203,36 @@
                     </li>
                 @endif
 
+                <!-- homepage start -->
+                @if (Helper::hasRight('homepageslider.view'))
+                    
+                    <li class="nav-item">
+                        <a data-bs-toggle="collapse" href="#homepage">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Home Page') }}</p>
+                            <span class="caret"></span>
+                        </a>
+                        <div class="collapse @if (
+
+                        Route::is('slider.index') || 
+                        Route::is('partner.index')
+
+                        ) show @endif" id="homepage">
+                            <ul class="nav nav-collapse">
+                                @if (Helper::hasRight('homepageslider.view'))
+                                    <li class="{{ Route::is('slider.index') ? 'active' : '' }}">
+                                        <a href="{{ route('slider.index') }}">
+                                            <span class="sub-item">{{ trans('Home page Slider') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                
+
+                            </ul>
+                        </div>
+                    </li>
+                @endif
+                <!-- homepage end -->
 
 
                 @if (Helper::hasRight('setting.view'))

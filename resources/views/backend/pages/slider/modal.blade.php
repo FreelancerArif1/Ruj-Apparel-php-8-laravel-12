@@ -25,7 +25,7 @@
                                 <textarea class="form-control tinymceText" name="description" placeholder="Enter Description" rows="3"></textarea>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <!-- <div class="col-md-12">
                             <div class="form-group">
                                 <label>Right Title 1</label>
                                 <input type="text" class="form-control" name="right_title_1"
@@ -64,14 +64,14 @@
                                 <input type="text" class="form-control" name="youtube_video"
                                     placeholder="Enter YouTube Video Link">
                             </div>
-                        </div>
+                        </div> -->
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Image (H:1920px W:1000px)</label>
                                 <input type="file" class="form-control" name="image">
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <!-- <div class="col-md-6">
                             <div class="form-group">
                                 <label>Company Logo</label>
                                 <input type="file" class="form-control" name="company_logo">
@@ -95,7 +95,7 @@
                                     @endif
                                 </select>
                             </div>
-                        </div>
+                        </div> -->
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Serial</label>

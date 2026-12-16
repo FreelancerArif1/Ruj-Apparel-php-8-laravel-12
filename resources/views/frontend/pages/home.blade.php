@@ -6,49 +6,21 @@
   
 <!-- ======Slider Start====== -->
 @php
-$slides = $slides ?? [
-[
-'video' => asset('/slider/1.mp4'),
-'poster' => asset('/slider/slider1.PNG'),
-'title' => 'Ruja Apparels',
-'description' => 'Ruja Apparels are an trading company in Bangladesh.',
-'primary_btn_text' => 'PRODUCTS',
-'primary_btn_url' => '#',
-'secondary_btn_text' => 'SERVICES',
-'secondary_btn_url' => '#',
-'stats' => [
-['value' => '6+', 'label' => 'YEARS OF EXPERIENCE'],
-['value' => '6+', 'label' => 'COUNTRIES SERVED'],
-['value' => '36M+', 'label' => 'GARMENTS DELIVERED'],
-['value' => '163+', 'label' => 'GLOBAL PARTNERS'],
-],
-],
-[
-'video' => asset('/slider/3.mp4'),
-'poster' => asset('/slider/slider2.PNG'),
-'title' => 'Kinder Collections',
-'description' => 'Ruja Apparels are an trading company in Bangladesh',
-'primary_btn_text' => 'PRODUCTS',
-'primary_btn_url' => '#',
-'secondary_btn_text' => 'SERVICES',
-'secondary_btn_url' => '#',
-'stats' => [
-['value' => '100%', 'label' => 'COMPLIANT FACILITIES'],
-['value' => '250+', 'label' => 'SKILLED ARTISANS'],
-['value' => '45+', 'label' => 'FABRIC INNOVATIONS'],
-['value' => '24/7', 'label' => 'BUYER SUPPORT'],
-],
-],
+$states = $stats ?? [
+        ['value' => '100%', 'label' => 'COMPLIANT FACILITIES'],
+        ['value' => '250+', 'label' => 'SKILLED ARTISANS'],
+        ['value' => '45+', 'label' => 'FABRIC INNOVATIONS'],
+        ['value' => '24/7', 'label' => 'BUYER SUPPORT'],
 ];
 @endphp
 <section class="ruja-hero-section position-relative overflow-hidden">
-  <div class="swiper rujaHeroSwiper h-100">
+ <div class="swiper rujaHeroSwiper h-100">
     <div class="swiper-wrapper">
-      @foreach($slides as $index => $slide)
+      @foreach($sliders as $index => $slider)
       <div class="swiper-slide ruja-hero-slide position-relative">
 
         {{-- Background Image --}}
-        <img src="{{ $slide['poster'] ?? '' }}" class="ruja-hero-image" alt="{{ $slide['title'] ?? 'Ruja Apparels' }}" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}">
+        <img src="{{ $slider->image }}" class="ruja-hero-image" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" fetchpriority="{{ $index === 0 ? 'high' : 'auto' }}">
 
         <div class="ruja-hero-overlay"></div>
 
@@ -56,44 +28,36 @@ $slides = $slides ?? [
           <div class="row my-auto pt-3">
             <div class="col-12 col-lg-7 col-xl-6">
               <h1 class="ruja-hero-title mb-3">
-                {{ $slide['title'] }}
+                {{ $slider->title }}
               </h1>
 
               <p class="ruja-hero-desc mb-4">
-                {{ $slide['description'] }}
+                {!! $slider->description !!}
               </p>
 
               <div class="d-flex flex-wrap align-items-center gap-3">
-                @if(!empty($slide['primary_btn_text']))
-                <a href="{{ $slide['primary_btn_url'] ?? '#' }}" class="btn ruja-btn-primary">
-                  <span>{{ $slide['primary_btn_text'] }}</span>
+                <a href="#" class="btn ruja-btn-primary">
+                  <span>Products</span>
                   <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
                     <polyline points="7 7 17 7 17 17"></polyline>
                   </svg>
                 </a>
-                @endif
-
-                @if(!empty($slide['secondary_btn_text']))
-                <a href="{{ $slide['secondary_btn_url'] ?? '#' }}" class="btn ruja-btn-outline">
-                  {{ $slide['secondary_btn_text'] }}
+                <a href="#" class="btn ruja-btn-outline">
+                 Services
                 </a>
-                @endif
               </div>
             </div>
           </div>
 
-          {{-- Bottom Stats Row --}}
-          @if(!empty($slide['stats']))
           <div class="row g-4 pt-4 mt-2 border-top border-dark border-opacity-10">
-            @foreach($slide['stats'] as $stat)
+            @foreach($states as $stat)
             <div class="col-2 col-md-2">
               <div class="ruja-stat-number">{{ $stat['value'] }}</div>
               <div class="ruja-stat-label">{{ $stat['label'] }}</div>
             </div>
             @endforeach
           </div>
-          @endif
         </div>
       </div>
       @endforeach

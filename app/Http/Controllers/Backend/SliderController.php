@@ -46,11 +46,11 @@ class SliderController extends Controller
             })
             ->addColumn('action', function ($row) {
                 $btn = '';
-                if (Helper::hasRight('slider.edit')) {
+                if (Helper::hasRight('homepageslider.edit')) {
                     $btn = $btn . '<a title="Edit this item." data-url="/admin/slider/' . $row->id . '/edit" class="edit_modal_show btn btn-sm btn-primary "><i class="fa-solid fa-pencil"></i></a>';
                 }
 
-                if (Helper::hasRight('slider.delete')) {
+                if (Helper::hasRight('homepageslider.delete')) {
                     $btn = $btn . '<a title="Delete this item." class="ml-2 deleteBtn btn btn-sm btn-danger ms-1" data-url="/admin/slider/' . $row->id . '"><i class="fa fa-trash" aria-hidden="true"></i></a>';
                 }
                 return $btn;
@@ -194,7 +194,7 @@ class SliderController extends Controller
             'video' => 'nullable|mimes:mp4,mov,avi,webm,mkv|max:200000',
             'image' => 'nullable|mimes:jpg,jpeg,png,webp|max:2048',
             'youtube_video'  => 'nullable|url',
-            'slier_for'      => 'required|integer',
+            // 'slier_for'      => 'required|integer',
             'serial'         => 'required|integer',
         ]);
         return $validator;

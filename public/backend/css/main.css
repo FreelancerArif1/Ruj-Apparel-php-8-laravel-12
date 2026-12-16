@@ -10720,7 +10720,10 @@ body[data-background-color=dark] .jvm-zoom-btn {
    height: auto
 }
 
+.sidebar .nav.nav-secondary>.nav-item .nav-collapse li.active {
+   background: #f69520 !important
+}
 .sidebar .nav.nav-secondary>.nav-item .nav-collapse li.active>a {
    font-weight: 400;
-   color: #53b737 !important
+   color: #fff !important
 }

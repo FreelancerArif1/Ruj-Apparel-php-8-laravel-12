@@ -139,30 +139,28 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/blog-list', [BlogController::class, 'list'])->name('admin.blog.list');
     Route::resource('blogcategory', BlogcategoryController::class);
     Route::get('/blogcategory-list', [BlogcategoryController::class, 'list'])->name('admin.blogcategory.list');
-    
     Route::post('/empty-a-table-column',  [SustainabilityController::class, 'emptyATableColumn']);
     Route::resource('sustainability', SustainabilityController::class);
     Route::get('/sustainability-list', [SustainabilityController::class, 'list'])->name('admin.sustainability.list');
     Route::resource('careerpage', CareerpageController::class);
     Route::get('/careerpage-list', [CareerpageController::class, 'list'])->name('admin.careerpage.list');
-    
     Route::resource('careerapply', JobAppliedController::class);
     Route::get('/careerapply-list', [JobAppliedController::class, 'list'])->name('admin.careerapply.list');
-    
 
     Route::resource('circular', JobCircularController::class);
     Route::get('/circular-list', [JobCircularController::class, 'list'])->name('admin.circular.list');
 });
 Route::get('admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
 
+
+
+
 //public routes
 Route::get('/', [FrontendController::class, 'home'])->name('home');
 Route::get('/about-us', [FrontendController::class, 'about'])->name('about');
 Route::get('/contact-us', [FrontendController::class, 'contact'])->name('contact');
-
 Route::get('/team', [FrontendController::class, 'team'])->name('team');
 Route::get('/career', [FrontendController::class, 'career'])->name('career');
-
 Route::post('/contact-submit', [FrontendController::class, 'contactsubmit'])->name('contact.submit');
 Route::get('/company/{slug}', [FrontendController::class, 'singleCompany'])->name('single.company');
 Route::get('/news', [FrontendController::class, 'news'])->name('news');
@@ -172,5 +170,4 @@ Route::get('/companies', [FrontendController::class, 'companies'])->name('compan
 Route::get('/careers', [FrontendController::class, 'careers'])->name('careers');
 Route::get('/careers/{slug}', [FrontendController::class, 'careerSingle'])->name('career.single');
 Route::post('/career-submit', [FrontendController::class, 'careerSubmit'])->name('career.submit');
-
 Route::get('/service/{slug}', [FrontendController::class, 'singleService'])->name('single.service');
