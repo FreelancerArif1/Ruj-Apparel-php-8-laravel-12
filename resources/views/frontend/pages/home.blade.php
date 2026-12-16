@@ -1695,6 +1695,169 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
 </section>
 <!-- ================Certification End================ -->
 
+<!-- ========== TRUSTED BY Start============ -->
+@php
+    $baseRowOne = [
+        ['name' => 'LPP', 'image' => '/uploads/trustedby/1.jpg'],
+        ['name' => 'ASOS', 'image' => '/uploads/trustedby/2.jpg'],
+        ['name' => 'MATALAN', 'image' => '/uploads/trustedby/3.jpg'],
+        ['name' => 'KAPORAL', 'image' => '/uploads/trustedby/4.jpg'],
+        ['name' => 'babyshop', 'image' => '/uploads/trustedby/5.jpg'],
+        ['name' => 'Bonmarché', 'image' => '/uploads/trustedby/6.jpg'],
+        ['name' => 'ZARA', 'image' => '/uploads/trustedby/7.jpg'],
+    ];
+
+    $baseRowTwo = [
+        ['name' => 'Biedronka', 'image' => '/uploads/trustedby/3.jpg'],
+        ['name' => 'MLSE', 'image' => '/uploads/trustedby/6.jpg'],
+        ['name' => 'SixLabel', 'image' => '/uploads/trustedby/4.jpg'],
+        ['name' => 'next', 'image' => '/uploads/trustedby/1.jpg'],
+        ['name' => 'INDITEX', 'image' => '/uploads/trustedby/7.jpg'],
+        ['name' => 'JOHN LEWIS & PARTNERS', 'image' => '/uploads/trustedby/5.jpg'],
+        ['name' => 'LPP', 'image' => '/uploads/trustedby/2.jpg'],
+    ];
+
+    $trustedByRowOne = array_merge($baseRowOne, $baseRowOne);
+    $trustedByRowTwo = array_merge($baseRowTwo, $baseRowTwo);
+@endphp
+
+<section class="trusted_by-section">
+    <div class="container trusted_by-container">
+
+        <!-- Header -->
+        <div class="trusted_by-header">
+            <div class="trusted_by-eyebrow">
+                <span class="trusted_by-eyebrow-line"></span>
+                <span>TRUSTED BY</span>
+            </div>
+            <h2 class="trusted_by-heading">GLOBAL GIANTS</h2>
+        </div>
+
+        <!-- Slider 1: Moves Left -->
+        <div class="swiper trusted_by-swiper trusted_by-swiper-left">
+            <div class="swiper-wrapper trusted_by-wrapper">
+                @foreach($trustedByRowOne as $brand)
+                    <div class="swiper-slide trusted_by-slide">
+                        <div class="trusted_by-logo-box" title="{{ $brand['name'] }}">
+                            <img src="{{ asset($brand['image']) }}"
+                                 alt="{{ $brand['name'] }}"
+                                 class="trusted_by-logo-img"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                            <span class="trusted_by-logo-fallback" style="display: none;">{{ $brand['name'] }}</span>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Slider 2: Moves Right -->
+        <div class="swiper trusted_by-swiper trusted_by-swiper-right mt-4">
+            <div class="swiper-wrapper trusted_by-wrapper">
+                @foreach($trustedByRowTwo as $brand)
+                    <div class="swiper-slide trusted_by-slide">
+                        <div class="trusted_by-logo-box" title="{{ $brand['name'] }}">
+                            <img src="{{ asset($brand['image']) }}"
+                                 alt="{{ $brand['name'] }}"
+                                 class="trusted_by-logo-img"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                            <span class="trusted_by-logo-fallback" style="display: none;">{{ $brand['name'] }}</span>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- ========== TRUSTED BY End============ -->
+
+<!-- ========== partner's  Start============ -->
+ @php
+    $quoteData = [
+        'quote' => "Customer's and business partner's satisfaction is one of the central aspects of our organizational culture.",
+        'author' => 'MOHAMMAD MOFAZZAL HOSEN PABEL, CEO & MANAGING DIRECTOR',
+        'company' => 'DSL',
+    ];
+
+    $partnerMetrics = [
+        [
+            'value' => 95,
+            'decimals' => 0,
+            'prefix' => '',
+            'suffix' => '%',
+            'label' => 'ON-TIME DELIVERY',
+        ],
+        [
+            'value' => 99.93,
+            'decimals' => 2,
+            'prefix' => '',
+            'suffix' => '%',
+            'label' => 'QUALITY ACCEPTANCE',
+        ],
+        [
+            'value' => 163,
+            'decimals' => 0,
+            'prefix' => '',
+            'suffix' => '+',
+            'label' => 'HAPPY PARTNERS',
+        ],
+        [
+            'value' => 36,
+            'decimals' => 0,
+            'prefix' => '',
+            'suffix' => 'M+',
+            'label' => 'GARMENTS DELIVERED',
+        ],
+    ];
+@endphp
+
+<section class="partner_stats-section">
+    <div class="container partner_stats-container">
+        <div class="row align-items-center gy-5">
+
+            <!-- Left Column: Quote & Attribution -->
+            <div class="col-lg-6">
+                <div class="partner_stats-quote-wrap">
+                    <span class="partner_stats-accent-bar"></span>
+
+                    <blockquote class="partner_stats-quote">
+                        &ldquo;{{ $quoteData['quote'] }}&rdquo;
+                    </blockquote>
+
+                    <div class="partner_stats-attribution">
+                        &minus; {{ $quoteData['author'] }} &minus;
+                        <strong class="partner_stats-company">{{ $quoteData['company'] }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: 2x2 Metrics Grid -->
+            <div class="col-lg-6">
+                <div class="row g-5 text-center">
+                    @foreach($partnerMetrics as $metric)
+                        <div class="col-6">
+                            <div class="partner_stats-metric">
+                                <span class="partner_stats-metric-bar"></span>
+                                <div class="partner_stats-metric-value"
+                                     data-target="{{ $metric['value'] }}"
+                                     data-decimals="{{ $metric['decimals'] }}"
+                                     data-prefix="{{ $metric['prefix'] }}"
+                                     data-suffix="{{ $metric['suffix'] }}">
+                                    {{ $metric['prefix'] }}{{ number_format($metric['value'], $metric['decimals']) }}{{ $metric['suffix'] }}
+                                </div>
+                                <div class="partner_stats-metric-label">
+                                    {{ $metric['label'] }}
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ========== partner's  End============ -->
 
 
 
@@ -2331,6 +2494,129 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         });
+    }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Swiper === 'undefined') {
+        console.warn('trusted_by: Swiper is not loaded. Include swiper-bundle.min.js before trusted-by.js.');
+        return;
+    }
+
+    const baseOptions = {
+        slidesPerView: 2,
+        slidesPerGroup: 1,
+        spaceBetween: 20,
+        loop: true,
+        speed: 1200,
+        grabCursor: true,
+        breakpoints: {
+            480: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+            },
+            768: {
+                slidesPerView: 4,
+                spaceBetween: 32,
+            },
+            1024: {
+                slidesPerView: 6,
+                spaceBetween: 40,
+            },
+            1280: {
+                slidesPerView: 7,
+                spaceBetween: 48,
+            }
+        }
+    };
+
+    const leftEl = document.querySelector('.trusted_by-swiper-left');
+    if (leftEl) {
+        new Swiper(leftEl, {
+            ...baseOptions,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+                reverseDirection: false,
+            },
+        });
+    }
+
+    const rightEl = document.querySelector('.trusted_by-swiper-right');
+    if (rightEl) {
+        new Swiper(rightEl, {
+            ...baseOptions,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+                reverseDirection: true,
+            },
+        });
+    }
+});
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const counters = document.querySelectorAll('.partner_stats-metric-value');
+    const section = document.querySelector('.partner_stats-section');
+
+    if (!counters.length || !section) return;
+
+    function formatNumber(num, decimals) {
+        return num.toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+        });
+    }
+
+    function animateCounter(el) {
+        const target = parseFloat(el.getAttribute('data-target'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+
+        if (isNaN(target)) return;
+
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic for a smooth finish
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentValue = target * eased;
+
+            el.textContent = prefix + formatNumber(currentValue, decimals) + suffix;
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            } else {
+                el.textContent = prefix + formatNumber(target, decimals) + suffix;
+            }
+        }
+
+        requestAnimationFrame(update);
+    }
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    counters.forEach(animateCounter);
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.25 });
+
+        observer.observe(section);
+    } else {
+        counters.forEach(animateCounter);
     }
 });
 </script>

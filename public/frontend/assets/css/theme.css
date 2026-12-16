@@ -568,14 +568,13 @@ html {
     color: #f69520 !important;
 }
 .bg-welly {
-  background-image: url('../img/bg-slim.jpg');
+  background: #1c2430;
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  background-color: #0a1630; /* fallback */
   color: #fff;
   position: relative;
-  border-top: 1px solid #ffffff1c;
+  /* border-top: 1px solid #ffffff1c; */
 }
 #home{
     background-image: url('../img/bg-slim.jpg');

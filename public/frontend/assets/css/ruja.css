@@ -3125,3 +3125,273 @@ justify-content: flex-start;
     }
 }
 /* ============================== Certification Start======================= */
+
+
+/* ==============================Trusted by Start======================= */
+.trusted_by-section {
+    background-color: #ffffff;
+    padding: 72px 0;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+
+/* Header */
+.trusted_by-header {
+    margin-bottom: 44px;
+}
+
+.trusted_by-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #f69520;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.trusted_by-eyebrow-line {
+    display: inline-block;
+    width: 22px;
+    height: 1.5px;
+    background-color: #f69520;
+}
+
+.trusted_by-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #0f212d;
+    text-transform: uppercase;
+    margin-bottom: 0;
+}
+
+/* Smooth Linear Marquee Effect for Swiper */
+.trusted_by-swiper .swiper-wrapper {
+    transition-timing-function: linear !important;
+}
+
+.trusted_by-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 76px;
+}
+
+/* Logo Box: Black & White Initially -> Full Color on Hover */
+.trusted_by-logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.trusted_by-logo-img {
+    max-height: 46px;
+    max-width: 145px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.55;
+    transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.trusted_by-logo-box:hover .trusted_by-logo-img {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+/* Fallback text if image file is missing */
+.trusted_by-logo-fallback {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #9ca3af;
+    filter: grayscale(100%);
+    transition: color 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+
+.trusted_by-logo-box:hover .trusted_by-logo-fallback {
+    color: #0f212d;
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+
+.trusted_by-swiper-left .swiper-wrapper,
+.trusted_by-swiper-right .swiper-wrapper {
+    transition-timing-function: linear !important;
+}
+
+.trusted_by-swiper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.trusted_by-swiper .swiper-wrapper {
+    transition-timing-function: linear !important;
+}
+
+.trusted_by-slide {
+    height: auto;
+}
+
+.trusted_by-logo-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==============================Trusted by End======================= */
+
+/* ==============================Partner Start======================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&display=swap');
+
+.partner_stats-section {
+    position: relative;
+    background-color: #1F2937;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding: 86px 0;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.partner_stats-container {
+    max-width: 1280px;
+}
+
+/* Left Column: Quote */
+.partner_stats-quote-wrap {
+    max-width: 540px;
+}
+
+.partner_stats-accent-bar {
+    display: block;
+    width: 34px;
+    height: 1.5px;
+    background-color: #f69520;
+    margin-bottom: 24px;
+}
+
+.partner_stats-quote {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+    line-height: 1.38;
+    color: #f8fafc;
+    margin-bottom: 26px;
+}
+
+.partner_stats-attribution {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9aa7b4;
+}
+
+.partner_stats-company {
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+/* Right Column: Metrics */
+.partner_stats-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 12px;
+}
+
+.partner_stats-metric-bar {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background-color: #f69520;
+    margin-bottom: 18px;
+}
+
+.partner_stats-metric-value {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 3.2vw, 2.85rem);
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.partner_stats-metric-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #8f9ca8;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .partner_stats-section {
+        padding: 68px 0;
+    }
+
+    .partner_stats-quote-wrap {
+        max-width: 100%;
+    }
+}
+
+blockquote:before {
+    content: url(../img/icons/icon-quote-orange.svg);
+    min-width: var(--icon-size);
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.office_headline{
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 0.55px;
+    color: #f69520;
+}
+
+.poland_office{
+   font-size: 13px !important;
+}
+.quicklink{
+    width: 15% !important;
+}
+.poland_office i{
+    float: left !important;
+    color: #f696207a !important;
+    
+}
+.quicklink h6{
+    color: #fff !important;
+}
+.social_bar .fa {
+    font-size: 11px;
+}
+.single_media {
+    height: 20px;
+    width: 20px;
+    padding: 4px;
+    font-size: 11px;
+}
+.list-unstyled .mb2{
+    margin-bottom: 5px;
+}
+/* ==============================Partner End======================= */
