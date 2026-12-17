@@ -113,7 +113,7 @@
                 </li>
             </ul>
 
-            <a href="{{ route('news') }}" class="btn btn-danger px-4 rounded-1">Contact Us</a>
+            <a href="#" class="btn btn-danger px-4 rounded-1">Contact Us</a>
         </div>
     </div>
 </nav>
