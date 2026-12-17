@@ -42,6 +42,10 @@ class About extends Model
         'leadership_background',
         'leadership_video',
         'four_image',
+        'about_homepage_image_1',
+        'about_homepage_image_2',
+        'about_homepage_image_3',
+        'about_homepage_image_4',
 
         'status',
     ];

@@ -135,7 +135,7 @@ class AboutController extends Controller
         $about = About::findOrFail($id);
 
         // Prepare data
-        $data = $request->except(['baner_image', 'story_image', 'mission_image', 'vision_image', 'values_image', 'leadership_image']);
+        $data = $request->except(['about_homepage_image_1', 'about_homepage_image_2', 'about_homepage_image_3', 'about_homepage_image_4', 'baner_image', 'story_image', 'mission_image', 'vision_image', 'values_image', 'leadership_image']);
         if ($request->hasFile('baner_image')) {
             $data['baner_image'] = $this->fileUpload($request, 'baner_image', '/uploads/about/');
         }
@@ -154,7 +154,18 @@ class AboutController extends Controller
         if ($request->hasFile('leadership_image')) {
             $data['leadership_image'] = $this->fileUpload($request, 'leadership_image', '/uploads/about/');
         }
-
+        if ($request->hasFile('about_homepage_image_1')) {
+            $data['about_homepage_image_1'] = $this->fileUpload($request, 'about_homepage_image_1', '/uploads/about/');
+        }
+        if ($request->hasFile('about_homepage_image_2')) {
+            $data['about_homepage_image_2'] = $this->fileUpload($request, 'about_homepage_image_2', '/uploads/about/');
+        }
+        if ($request->hasFile('about_homepage_image_3')) {
+            $data['about_homepage_image_3'] = $this->fileUpload($request, 'about_homepage_image_3', '/uploads/about/');
+        }
+        if ($request->hasFile('about_homepage_image_4')) {
+            $data['about_homepage_image_4'] = $this->fileUpload($request, 'about_homepage_image_4', '/uploads/about/');
+        }
 
         // Update the about
         $about->update($data);

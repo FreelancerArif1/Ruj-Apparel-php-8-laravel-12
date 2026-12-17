@@ -17,7 +17,7 @@
             <!-- ===== Banner ===== -->
             <div class="col-md-12">
                 <div class="form-group">
-                    <label>Banner Title</label>
+                    <label>Homepage About Title</label>
                     <input type="text" class="form-control" name="baner_title" value="{{ $about->baner_title }}"
                         placeholder="Enter banner title">
                 </div>
@@ -25,10 +25,50 @@
 
             <div class="col-md-12">
                 <div class="form-group">
-                    <label>Banner Description</label>
+                    <label>Homepage About Description</label>
                     <textarea class="form-control tinymceText" name="baner_description" placeholder="Enter description" rows="3">{!! $about->baner_description !!}</textarea>
                 </div>
             </div>
+
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>Homepage About Image 1</label>
+                    <input type="file" class="form-control" name="about_homepage_image_1">
+                    @if ($about->about_homepage_image_1)
+                        <img class="about_homepage_image_1" src="{{ asset($about->about_homepage_image_1) }}" width="120" class="mt-2">
+                    @endif
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>Homepage About Image 2</label>
+                    <input type="file" class="form-control" name="about_homepage_image_2">
+                    @if ($about->about_homepage_image_2)
+                        <img class="about_homepage_image_1" src="{{ asset($about->about_homepage_image_2) }}" width="120" class="mt-2">
+                    @endif
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>Homepage About Image 3 </label>
+                    <input type="file" class="form-control" name="about_homepage_image_3">
+                    @if ($about->about_homepage_image_3)
+                        <img class="about_homepage_image_1" src="{{ asset($about->about_homepage_image_3) }}" width="120" class="mt-2">
+                    @endif
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>Homepage About Image 4 </label>
+                    <input type="file" class="form-control" name="about_homepage_image_4">
+                    @if ($about->about_homepage_image_4)
+                        <img class="about_homepage_image_1" src="{{ asset($about->about_homepage_image_4) }}" width="120" class="mt-2">
+                    @endif
+                </div>
+            </div>
+
+
 
             <div class="col-md-6">
                 <div class="form-group">
@@ -184,3 +224,12 @@
         <button type="submit" id="EditFormSubmitBtn" class="btn btn-sm btn-primary">Update</button>
     </div>
 </form>
+
+
+<style>
+    .about_homepage_image_1{
+        height: 100px;
+        object-fit: contain;
+        background: #ebebeb;
+    }
+</style>

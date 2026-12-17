@@ -28,6 +28,7 @@ use App\Models\Gallerycategory;
 use App\Models\Gallery;
 use App\Models\Service;
 use App\Models\Statistics;
+use App\Models\Textslider;
 
 use Intervention\Image\Laravel\Facades\Image;
 use Illuminate\Support\Str;
@@ -42,11 +43,13 @@ class FrontendController extends Controller
         $images = Gallery::where('status', 1)->orderBy('serial', 'asc')->get();
         $services = Service::where('status', 1)->orderBy('serial', 'asc')->get();
         $statistics = Statistics::where('status', 1)->orderBy('serial', 'asc')->get();
+        $textsliders = Textslider::where('status', 1)->orderBy('serial', 'asc')->get();
+        $abouts = About::where('id', 1)->first();
 
 
 
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
-        return view('frontend.pages.home', compact('sliders', 'companies', 'categories', 'images','services', 'statistics'));
+        return view('frontend.pages.home', compact('textsliders', 'abouts', 'sliders', 'companies', 'categories', 'images','services', 'statistics'));
     }
 
     public function singleService($slug)

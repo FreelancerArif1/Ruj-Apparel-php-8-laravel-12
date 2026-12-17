@@ -75,25 +75,14 @@
 
 
 <!-- ======Mini Slider Start====== -->
-@php
-$capabilities = $capabilities ?? [
-'Ensure Compliance & Safety Team',
-'Design & Product Development',
-'Merchandising Team',
-'QC, QA Team',
-'Shipping & Logistics',
-'Lab Testing',
-'Inspection',
-];
-@endphp
 <section class="capability-ticker-wrapper w-100 overflow-hidden" aria-label="Capabilities">
   <div class="container-fluid px-0">
     <div class="swiper capability-ticker-swiper">
       <div class="swiper-wrapper align-items-center">
-        @foreach (array_merge($capabilities, $capabilities) as $label)
+        @foreach ($textsliders as $textslider)
         <div class="swiper-slide w-auto d-flex align-items-center">
           <span class="capability-dot" aria-hidden="true">&bull;</span>
-          <span class="capability-label text-uppercase text-white fw-semibold">{{ $label }}</span>
+          <span class="capability-label text-uppercase text-white fw-semibold">{{ $textslider->title }}</span>
         </div>
         @endforeach
       </div>
@@ -111,27 +100,25 @@ $capabilities = $capabilities ?? [
       <div class="contentLeft">
         <div class="row">
           <div class="imgWrapper">
-            <img src="/uploads/about/2.png" alt="">
+            <img src="{{ $abouts? $abouts->about_homepage_image_1 : '/uploads/about/2.png' }}" alt="">
           </div>
           <div class="imgWrapper">
-            <img src="/uploads/about/1.png" alt="">
+            <img src="{{ $abouts? $abouts->about_homepage_image_2 : '/uploads/about/1.png' }}" alt="">
           </div>
           <div class="imgWrapper">
-            <img src="/uploads/about/3.png" alt="">
+            <img src="{{ $abouts? $abouts->about_homepage_image_3 : '/uploads/about/3.png' }}" alt="">
           </div>
           <div class="imgWrapper">
-            <img src="/uploads/about/4.png" alt="">
+            <img src="{{ $abouts? $abouts->about_homepage_image_4 : '/uploads/about/4.png' }}" alt="">
           </div>
         </div>
       </div>
       <div class="contentRight">
         <div class="content about_us_content">
-          <h2 class="all_title">About Us</h2>
-          <p>
-            Ruja Apparels company established by some energetic, enthusiasm group of people who has Textile education background and more than 15 years working experience in factories as well as buying and liaison office.
-
-            We are always ready to take the challenge of meeting buyers demand for all sort of high quality garments as per buyer’s requirement. We welcome customers from all over the world, and in return allow us to prove to you that Ruja Apparels can be your best source of buying. We always keep our promises to keep a good and long term business relationship to our customers all over the world.
-          </p>
+          <h2 class="all_title">{{ $abouts? $abouts->baner_title : 'About Us' }} </h2>
+            <p>
+                {!!  $abouts? $abouts->baner_description : 'description' !!}
+            </p>
           <a href="#" class="btn ruja-btn-primary">
             <span>Read More</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

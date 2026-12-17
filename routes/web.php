@@ -29,7 +29,7 @@ use App\Http\Controllers\Backend\CareerpageController;
 use App\Http\Controllers\Backend\JobAppliedController;
 use App\Http\Controllers\Backend\JobCircularController;
 use App\Http\Controllers\Backend\StatisticsController;
-
+use App\Http\Controllers\Backend\TextsliderController;
 
 
 
@@ -152,11 +152,15 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/careerapply-list', [JobAppliedController::class, 'list'])->name('admin.careerapply.list');
     Route::resource('circular', JobCircularController::class);
     Route::get('/circular-list', [JobCircularController::class, 'list'])->name('admin.circular.list');
-
-
     Route::resource('statistics', StatisticsController::class);
-    Route::get('/statistics-list', [StatisticsController::class, 'list'])
-    ->name('admin.statistics.list');
+    Route::get('/statistics-list', [StatisticsController::class, 'list'])->name('admin.statistics.list');
+
+
+    Route::resource('textslider', TextsliderController::class);
+    Route::get('/textslider-list', [TextsliderController::class, 'list'])->name('admin.textslider.list');
+
+
+
 });
 Route::get('admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
 

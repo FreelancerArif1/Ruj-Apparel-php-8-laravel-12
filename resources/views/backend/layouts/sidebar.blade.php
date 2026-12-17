@@ -215,24 +215,33 @@
                         <div class="collapse @if (
 
                         Route::is('slider.index') || 
-                        Route::is('statistics.index')
+                        Route::is('statistics.index') || 
+                        Route::is('textslider.index') 
 
                         ) show @endif" id="homepage">
                             <ul class="nav nav-collapse">
                                 @if (Helper::hasRight('homepageslider.view'))
                                     <li class="{{ Route::is('slider.index') ? 'active' : '' }}">
                                         <a href="{{ route('slider.index') }}">
-                                            <span class="sub-item">{{ trans('Home page Slider') }}</span>
+                                            <span class="sub-item">1 {{ trans('Home page Slider') }}</span>
                                         </a>
                                     </li>
                                 @endif
                                 @if (Helper::hasRight('statistics.view'))
                                     <li class="{{ Route::is('statistics.index') ? 'active' : '' }}">
                                         <a href="{{ route('statistics.index') }}">
-                                            <span class="sub-item">{{ trans('Slider Statistics') }}</span>
+                                            <span class="sub-item">2 {{ trans('Slider Statistics') }}</span>
                                         </a>
                                     </li>
                                 @endif
+                                @if (Helper::hasRight('textslider.view'))
+                                    <li class="{{ Route::is('textslider.index') ? 'active' : '' }}">
+                                        <a href="{{ route('textslider.index') }}">
+                                            <span class="sub-item">3 {{ trans('Homepage Text Slider') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+
 
                             </ul>
                         </div>

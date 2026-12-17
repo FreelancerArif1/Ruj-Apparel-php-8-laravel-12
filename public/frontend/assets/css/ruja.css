@@ -3254,7 +3254,6 @@ justify-content: flex-start;
 /* ==============================Trusted by End======================= */
 
 /* ==============================Partner Start======================= */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&display=swap');
 
 .partner_stats-section {
     position: relative;
@@ -3395,3 +3394,625 @@ blockquote:before {
     margin-bottom: 5px;
 }
 /* ==============================Partner End======================= */
+
+
+
+
+
+
+
+
+
+/* ==============================About Page Start======================= */
+.about_page_banner_content p{
+    text-align: justify !important;
+}
+.about_page_banner_section {
+    --apb-navy: #142238;
+    --apb-olive-brown: #7c673b;
+    --apb-olive-brown-hover: #65532e;
+    --apb-warm-cream: #f4ece4;
+    --apb-text-muted: #5c5752;
+    --apb-border-tan: #cfc2b2;
+
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    background-color: var(--apb-warm-cream);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.about_page_banner_bg_media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 18%; /* Keeps subjects & architecture framed cleanly on the right */
+    z-index: 1;
+}
+
+/* Smooth cream fade on the left so dark text stays crisp over photography */
+.about_page_banner_overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        90deg,
+        rgba(245, 237, 229, 0.96) 0%,
+        rgba(245, 237, 229, 0.88) 38%,
+        rgba(245, 237, 229, 0.42) 58%,
+        rgba(245, 237, 229, 0.06) 100%
+    );
+}
+
+.about_page_banner_container {
+    z-index: 3;
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.about_page_banner_row {
+    min-height: 410px;
+}
+
+.about_page_banner_content {
+    max-width: 540px;
+}
+
+.about_page_banner_eyebrow_wrap {
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.about_page_banner_line {
+    display: inline-block;
+    width: 28px;
+    height: 1.5px;
+    background-color: var(--apb-olive-brown);
+    flex-shrink: 0;
+}
+
+.about_page_banner_eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--apb-olive-brown);
+    line-height: 1.4;
+}
+
+.about_page_banner_title {
+    margin: 0 0 18px 0;
+    line-height: 1.06;
+}
+
+.about_page_banner_title_bold {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+    color: var(--apb-navy);
+    letter-spacing: -0.02em;
+}
+
+.about_page_banner_title_italic {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2.5rem, 4.7vw, 3.95rem);
+    color: var(--apb-olive-brown);
+    line-height: 1.04;
+    margin-top: 2px;
+}
+
+.about_page_banner_description {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--apb-text-muted);
+    max-width: 440px;
+    margin-bottom: 28px;
+}
+
+.about_page_banner_actions {
+    gap: 12px;
+}
+
+.about_page_banner_btn {
+    border-radius: 2px;
+    padding: 11px 22px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+.about_page_banner_btn_primary {
+    background-color: var(--apb-olive-brown);
+    border: 1px solid var(--apb-olive-brown);
+    color: #ffffff;
+}
+
+.about_page_banner_btn_primary:hover,
+.about_page_banner_btn_primary:focus {
+    background-color: var(--apb-olive-brown-hover);
+    border-color: var(--apb-olive-brown-hover);
+    color: #ffffff;
+}
+
+.about_page_banner_btn_outline {
+    background-color: rgba(248, 243, 237, 0.72);
+    border: 1px solid var(--apb-border-tan);
+    color: var(--apb-olive-brown);
+}
+
+.about_page_banner_btn_outline:hover,
+.about_page_banner_btn_outline:focus {
+    background-color: var(--apb-warm-cream);
+    border-color: var(--apb-olive-brown);
+    color: var(--apb-navy);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .about_page_banner_section {
+        min-height: 480px;
+    }
+
+    .about_page_banner_bg_media {
+        object-position: 68% center;
+    }
+
+    .about_page_banner_overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(245, 237, 229, 0.96) 0%,
+            rgba(245, 237, 229, 0.85) 55%,
+            rgba(245, 237, 229, 0.35) 100%
+        );
+    }
+}
+
+@media (max-width: 767.98px) {
+    .about_page_banner_section {
+        min-height: 440px;
+    }
+
+    .about_page_banner_bg_media {
+        object-position: 75% top;
+    }
+
+    .about_page_banner_overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(245, 237, 229, 0.94) 0%,
+            rgba(245, 237, 229, 0.88) 70%,
+            rgba(245, 237, 229, 0.65) 100%
+        );
+    }
+
+    .about_page_banner_container {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .about_page_banner_btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.aboutpage_gallery_slider_wrapper {
+    /* padding: 40px; */
+}
+
+/* Main Large Slider */
+.aboutpage_gallery_slider_main {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f3f3f3;
+}
+
+.aboutpage_gallery_slider_main_slide {
+    width: 100%;
+        max-height: 300px;
+}
+
+.aboutpage_gallery_slider_main_img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Bottom-Right Pill Counter (e.g. 5/5) */
+.aboutpage_gallery_slider_counter {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    z-index: 10;
+    background: rgba(34, 34, 34, 0.72);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: none;
+}
+.about_page_banner_row{
+    text-align: justify;
+}
+/* Thumbnail Strip */
+.aboutpage_gallery_slider_thumbs {
+    width: 100%;
+    padding: 2px 0;
+}
+
+.aboutpage_gallery_slider_thumb_slide {
+    cursor: pointer;
+    height: 68px;
+}
+
+.aboutpage_gallery_slider_thumb_box {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    opacity: 0.45;
+    transition: all 0.25s ease;
+    background-color: #f3f3f3;
+}
+
+.aboutpage_gallery_slider_thumb_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.aboutpage_gallery_slider_thumb_slide:hover .aboutpage_gallery_slider_thumb_box {
+    opacity: 0.8;
+}
+
+/* Active Thumbnail State */
+.aboutpage_gallery_slider_thumbs .swiper-slide-thumb-active .aboutpage_gallery_slider_thumb_box {
+    opacity: 1;
+    border-color: #8c6d46;
+}
+
+/* Responsive Heights */
+@media (max-width: 991.98px) {
+    .aboutpage_gallery_slider_main_slide {
+        height: 360px;
+    }
+
+    .aboutpage_gallery_slider_thumb_slide {
+        height: 58px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .aboutpage_gallery_slider_main {
+        border-radius: 12px;
+    }
+
+    .aboutpage_gallery_slider_main_slide {
+        height: 260px;
+    }
+
+    .aboutpage_gallery_slider_counter {
+        right: 12px;
+        bottom: 12px;
+        font-size: 12px;
+        padding: 6px 11px;
+    }
+
+    .aboutpage_gallery_slider_thumb_slide {
+        height: 50px;
+    }
+}
+
+
+.about_page_approch_section {
+    --apa-bg-cream: #f7f2e7;
+    --apa-card-bg: #ffffff;
+    --apa-icon-circle-bg: #efe7d8;
+    --apa-icon-circle-border: #d8c8ae;
+    --apa-gold-accent: #8b7242;
+    --apa-navy-heading: #162336;
+    --apa-title-dark: #1f242c;
+    --apa-text-muted: #8a8f98;
+    --apa-card-border: #ece8e1;
+
+    background-color: #f6952012;
+    padding: 72px 0 80px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.about_page_approch_header {
+    margin-bottom: 44px;
+}
+
+.about_page_approch_eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--apa-gold-accent);
+    margin-bottom: 12px;
+}
+
+.about_page_approch_heading {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 35px;
+    line-height: 1.15;
+    color: var(--apa-navy-heading);
+    margin: 0 auto 18px;
+    letter-spacing: -0.01em;
+}
+
+.about_page_approch_divider {
+    display: block;
+    width: 34px;
+    height: 1.5px;
+    background-color: var(--apa-gold-accent);
+    margin: 0 auto;
+}
+
+.about_page_approch_card {
+    background-color: var(--apa-card-bg);
+    border: 1px solid var(--apa-card-border);
+    border-radius: 10px;
+    padding: 28px 20px 26px;
+    box-shadow: 0 2px 10px rgba(22, 35, 54, 0.025);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.about_page_approch_card:hover {
+    transform: translateY(-3px);
+    border-color: var(--apa-icon-circle-border);
+    box-shadow: 0 10px 24px rgba(22, 35, 54, 0.06);
+}
+
+.about_page_approch_icon_circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: var(--apa-icon-circle-bg);
+    border: 1px solid var(--apa-icon-circle-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    color: var(--apa-gold-accent);
+}
+
+.about_page_approch_icon {
+    width: 22px;
+    height: 22px;
+}
+
+.about_page_approch_title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--apa-title-dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.about_page_approch_desc {
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--apa-text-muted);
+    max-width: 220px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 991.98px) {
+    .about_page_approch_section {
+        padding: 56px 0 64px;
+    }
+
+    .about_page_approch_header {
+        margin-bottom: 34px;
+    }
+}
+.about_page_product_description{
+    max-width: 100% !important;
+    text-align: justify;
+}
+.numbering{
+    line-height: 30px;
+    font-size: 16px;
+    color: #f69520;
+}
+#about_page_what_we_do .product-eyebrow{
+    font-size: 0.6rem;
+    margin-bottom: 0.5rem;
+}
+#about_page_what_we_do  .product-heading {
+    font-size: 30px;
+    margin-bottom: 0;
+}
+#about_page_what_we_do  .product-card-compact {
+    height: 200px;
+}
+
+
+.about_page_countdown_section {
+    --apc-bg: #ffffff;
+    --apc-icon-border: #dfd3be;
+    --apc-icon-color: #9e8453;
+    --apc-number-color: #162336;
+    --apc-label-color: #8b9099;
+
+    background-color: var(--apc-bg);
+    padding: 52px 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        border-top: 1px solid #ebebeb;
+
+        
+}
+
+.about_page_countdown_item {
+    padding: 8px 10px;
+}
+
+.about_page_countdown_icon_wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #f69520;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--apc-icon-color);
+    margin-bottom: 18px;
+}
+
+.about_page_countdown_icon {
+    width: 20px;
+    height: 20px;
+    color: #f69520;
+}
+
+.about_page_countdown_number {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 25px;
+    line-height: 1.08;
+    color: var(--apc-number-color);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+}
+
+.about_page_countdown_label {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--apc-label-color);
+}
+
+@media (max-width: 767.98px) {
+    .about_page_countdown_section {
+        padding: 40px 0;
+    }
+
+    .about_page_countdown_icon_wrap {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 14px;
+    }
+}
+
+.fashion_vision_section {
+    --fv-bg-dark: #202830;
+    --fv-dot-color: rgba(255, 255, 255, 0.045);
+    --fv-gold-accent: #c9ab78;
+    --fv-btn-bg: #866c3e;
+    --fv-btn-bg-hover: #705931;
+    --fv-text-white: #ffffff;
+
+    position: relative;
+    overflow: hidden;
+    background-color: var(--fv-bg-dark);
+    padding: 74px 0 78px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Fine Dot Grid Texture */
+.fashion_vision_pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--fv-dot-color) 1.1px, transparent 1.1px);
+    background-size: 16px 16px;
+}
+
+.fashion_vision_container {
+    z-index: 2;
+}
+
+.fashion_vision_eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--fv-gold-accent);
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.fashion_vision_heading {
+    margin: 0 auto 30px;
+    line-height: 1.18;
+}
+
+.fashion_vision_heading_line1 {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--fv-text-white);
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+}
+
+.fashion_vision_heading_line2 {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 33px;
+    color: var(--fv-gold-accent);
+    line-height: 1.52;
+}
+
+.fashion_vision_btn {
+    background-color: #f69520;
+    border: 1px solid #f69520;
+    border-radius: 3px;
+    color: var(--fv-text-white);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 13px 26px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.fashion_vision_btn:hover,
+.fashion_vision_btn:focus {
+    background-color: var(--fv-btn-bg-hover);
+    border-color: var(--fv-btn-bg-hover);
+    color: var(--fv-text-white);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 767.98px) {
+    .fashion_vision_section {
+        padding: 56px 0 60px;
+    }
+
+    .fashion_vision_heading {
+        margin-bottom: 24px;
+    }
+
+    .fashion_vision_btn {
+        padding: 12px 22px;
+    }
+}
+/* ==============================About Page End======================= */

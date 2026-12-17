@@ -45,7 +45,12 @@
         @endif
     </title>
     @include('backend.layouts.styles')
-
+    <style>
+        ul li{
+            list-style-type: none;
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
