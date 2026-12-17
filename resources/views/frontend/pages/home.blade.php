@@ -5,14 +5,6 @@
 
   
 <!-- ======Slider Start====== -->
-@php
-$states = $stats ?? [
-        ['value' => '100%', 'label' => 'COMPLIANT FACILITIES'],
-        ['value' => '250+', 'label' => 'SKILLED ARTISANS'],
-        ['value' => '45+', 'label' => 'FABRIC INNOVATIONS'],
-        ['value' => '24/7', 'label' => 'BUYER SUPPORT'],
-];
-@endphp
 <section class="ruja-hero-section position-relative overflow-hidden">
  <div class="swiper rujaHeroSwiper h-100">
     <div class="swiper-wrapper">
@@ -51,12 +43,14 @@ $states = $stats ?? [
           </div>
 
           <div class="row g-4 pt-4 mt-2 border-top border-dark border-opacity-10">
-            @foreach($states as $stat)
+            @if ($statistics)
+            @foreach($statistics as $index => $statistic)
             <div class="col-2 col-md-2">
-              <div class="ruja-stat-number">{{ $stat['value'] }}</div>
-              <div class="ruja-stat-label">{{ $stat['label'] }}</div>
+              <div class="ruja-stat-number">{{ $statistic->counting }}</div>
+              <div class="ruja-stat-label">{{ $statistic->title }}</div>
             </div>
             @endforeach
+            @endif
           </div>
         </div>
       </div>

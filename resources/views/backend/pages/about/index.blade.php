@@ -13,10 +13,10 @@
                 <div class="col-md-6">
                     <h1 style="margin: 0;padding-top: 5px;    font-size: 18px;">Companies</h1>
                 </div>
-                <div class="col-md-6 text-end">
+                <!-- <div class="col-md-6 text-end">
                     <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#CreateModalOpen">Add
                         New</button>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="user-profile-details">

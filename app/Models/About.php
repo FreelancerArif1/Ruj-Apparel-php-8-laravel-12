@@ -41,6 +41,7 @@ class About extends Model
         'leadership_image',
         'leadership_background',
         'leadership_video',
+        'four_image',
 
         'status',
     ];

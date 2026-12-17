@@ -28,6 +28,10 @@ use App\Http\Controllers\Backend\SustainabilityController;
 use App\Http\Controllers\Backend\CareerpageController;
 use App\Http\Controllers\Backend\JobAppliedController;
 use App\Http\Controllers\Backend\JobCircularController;
+use App\Http\Controllers\Backend\StatisticsController;
+
+
+
 
 
 Route::get('/store-cache', function () {
@@ -146,11 +150,24 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/careerpage-list', [CareerpageController::class, 'list'])->name('admin.careerpage.list');
     Route::resource('careerapply', JobAppliedController::class);
     Route::get('/careerapply-list', [JobAppliedController::class, 'list'])->name('admin.careerapply.list');
-
     Route::resource('circular', JobCircularController::class);
     Route::get('/circular-list', [JobCircularController::class, 'list'])->name('admin.circular.list');
+
+
+    Route::resource('statistics', StatisticsController::class);
+    Route::get('/statistics-list', [StatisticsController::class, 'list'])
+    ->name('admin.statistics.list');
 });
 Route::get('admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
+
+
+
+
+
+
+
+
+
 
 
 

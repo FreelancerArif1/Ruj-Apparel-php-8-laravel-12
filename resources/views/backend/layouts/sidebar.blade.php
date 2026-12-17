@@ -215,7 +215,7 @@
                         <div class="collapse @if (
 
                         Route::is('slider.index') || 
-                        Route::is('partner.index')
+                        Route::is('statistics.index')
 
                         ) show @endif" id="homepage">
                             <ul class="nav nav-collapse">
@@ -226,7 +226,13 @@
                                         </a>
                                     </li>
                                 @endif
-                                
+                                @if (Helper::hasRight('statistics.view'))
+                                    <li class="{{ Route::is('statistics.index') ? 'active' : '' }}">
+                                        <a href="{{ route('statistics.index') }}">
+                                            <span class="sub-item">{{ trans('Slider Statistics') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
 
                             </ul>
                         </div>
