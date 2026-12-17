@@ -33,6 +33,16 @@ class AboutController extends Controller
         $data = About::query();
         $data;
         return Datatables::of($data)
+            ->editColumn('values_title', function ($row) {
+                return $row->values_title;
+            })
+            ->editColumn('story_title', function ($row) {
+                return $row->story_title;
+            })
+            ->editColumn('mission_title', function ($row) {
+                return $row->mission_title;
+            })
+            
             ->addColumn('action', function ($row) {
                 $btn = '';
                 if (Helper::hasRight('user.edit')) {
@@ -44,7 +54,7 @@ class AboutController extends Controller
                 // }
                 return $btn;
             })
-            ->rawColumns(['image', 'status', 'action'])->make(true);
+            ->rawColumns(['image', 'status', 'action', 'values_title', 'story_title', 'mission_title'])->make(true);
     }
 
 

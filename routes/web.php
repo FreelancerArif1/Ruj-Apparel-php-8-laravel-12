@@ -11,27 +11,25 @@ use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Frontend\FrontendController;
-use App\Http\Controllers\Backend\CompanyController;
 use App\Http\Controllers\Backend\PortfolioController;
 use App\Http\Controllers\Backend\ProjectController;
 use App\Http\Controllers\Backend\AboutController;
 use App\Http\Controllers\Backend\PartnerController;
 use App\Http\Controllers\Backend\BlogController;
 use App\Http\Controllers\Backend\BlogcategoryController;
-
 use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\ServicecategoryController;
 use App\Http\Controllers\Backend\GalleryController;
 use App\Http\Controllers\Backend\GallerycategoryController;
-
 use App\Http\Controllers\Backend\SustainabilityController;
 use App\Http\Controllers\Backend\CareerpageController;
 use App\Http\Controllers\Backend\JobAppliedController;
 use App\Http\Controllers\Backend\JobCircularController;
 use App\Http\Controllers\Backend\StatisticsController;
 use App\Http\Controllers\Backend\TextsliderController;
-
-
+use App\Http\Controllers\Backend\StorygalleryController;
+use App\Http\Controllers\Backend\ApproachController;
+use App\Http\Controllers\Backend\WhatwedoController;
 
 
 Route::get('/store-cache', function () {
@@ -112,8 +110,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::resource('slider', SliderController::class);
     Route::get('/slider-list', [SliderController::class, 'list'])->name('admin.slider.list');
 
-    Route::resource('company', CompanyController::class);
-    Route::get('/company-list', [CompanyController::class, 'list'])->name('admin.company.list');
+
     Route::resource('portfolio', PortfolioController::class);
     Route::get('/portfolio-list', [PortfolioController::class, 'list'])->name('admin.portfolio.list');
 
@@ -154,10 +151,14 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/circular-list', [JobCircularController::class, 'list'])->name('admin.circular.list');
     Route::resource('statistics', StatisticsController::class);
     Route::get('/statistics-list', [StatisticsController::class, 'list'])->name('admin.statistics.list');
-
-
     Route::resource('textslider', TextsliderController::class);
     Route::get('/textslider-list', [TextsliderController::class, 'list'])->name('admin.textslider.list');
+    Route::resource('storygallery', StorygalleryController::class);
+    Route::get('/storygallery-list', [StorygalleryController::class, 'list'])->name('admin.storygallery.list');
+    Route::resource('approach', ApproachController::class);
+    Route::get('/approach-list', [ApproachController::class, 'list'])->name('admin.approach.list');
+    Route::resource('whatwedo', WhatwedoController::class);
+    Route::get('/whatwedo-list', [WhatwedoController::class, 'list']) ->name('admin.whatwedo.list');
 
 
 

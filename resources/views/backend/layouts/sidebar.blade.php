@@ -180,7 +180,14 @@
                             <p class="ms-4">{{ trans('About Us') }}</p>
                             <span class="caret"></span>
                         </a>
-                        <div class="collapse @if (Route::is('about.index') || Route::is('partner.index')) show @endif" id="aboutus">
+                        <div class="collapse @if (
+                        Route::is('about.index') || 
+                        Route::is('partner.index') || 
+                        Route::is('approach.index') ||
+                        Route::is('whatwedo.index') ||
+                        Route::is('storygallery.index')
+                        
+                        ) show @endif" id="aboutus">
                             <ul class="nav nav-collapse">
                                 @if (Helper::hasRight('role.view'))
                                     <li class="{{ Route::is('about.index') ? 'active' : '' }}">
@@ -191,13 +198,26 @@
                                 @endif
 
                                 @if (Helper::hasRight('user.view'))
-                                    <li class="{{ Route::is('partner.index') ? 'active' : '' }}">
-                                        <a href="{{ route('partner.index') }}">
-                                            <span class="sub-item">{{ trans('Partners') }}</span>
+                                    <li class="{{ Route::is('storygallery.index') ? 'active' : '' }}">
+                                        <a href="{{ route('storygallery.index') }}">
+                                            <span class="sub-item">{{ trans('About Page Gallery') }}</span>
                                         </a>
                                     </li>
                                 @endif
-
+                                @if (Helper::hasRight('user.view'))
+                                    <li class="{{ Route::is('approach.index') ? 'active' : '' }}">
+                                        <a href="{{ route('approach.index') }}">
+                                            <span class="sub-item">{{ trans('About Page Approach') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                @if (Helper::hasRight('whatwedo.view'))
+                                    <li class="{{ Route::is('whatwedo.index') ? 'active' : '' }}">
+                                        <a href="{{ route('whatwedo.index') }}">
+                                            <span class="sub-item">{{ trans('About Page What we do') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
                             </ul>
                         </div>
                     </li>

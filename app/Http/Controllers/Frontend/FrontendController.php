@@ -29,6 +29,8 @@ use App\Models\Gallery;
 use App\Models\Service;
 use App\Models\Statistics;
 use App\Models\Textslider;
+use App\Models\Storygallery;
+use App\Models\Approach;
 
 use Intervention\Image\Laravel\Facades\Image;
 use Illuminate\Support\Str;
@@ -44,12 +46,12 @@ class FrontendController extends Controller
         $services = Service::where('status', 1)->orderBy('serial', 'asc')->get();
         $statistics = Statistics::where('status', 1)->orderBy('serial', 'asc')->get();
         $textsliders = Textslider::where('status', 1)->orderBy('serial', 'asc')->get();
-        $abouts = About::where('id', 1)->first();
+        $about = About::where('id', 1)->first();
 
 
 
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
-        return view('frontend.pages.home', compact('textsliders', 'abouts', 'sliders', 'companies', 'categories', 'images','services', 'statistics'));
+        return view('frontend.pages.home', compact('textsliders', 'about', 'sliders', 'companies', 'categories', 'images','services', 'statistics'));
     }
 
     public function singleService($slug)
@@ -61,13 +63,16 @@ class FrontendController extends Controller
 
     
     public function about()
-    {
+    {   $storygallerys = Storygallery::where('status', 1)->orderBy('serial', 'asc')->select('image')->get();
+      $storygallery_count = Storygallery::where('status', 1)->orderBy('serial', 'asc')->count();
+      $approachs = Approach::where('status', 1)->orderBy('serial', 'asc')->get();
+
         $about = About::where('id', 1)->first();
         $partners = Partner::where('status', 1)
             ->orderBy('serial', 'asc')
             ->get()
             ->chunk(6);
-        return view('frontend.pages.about', compact('about', 'partners'));
+        return view('frontend.pages.about', compact('about', 'partners', 'storygallerys', 'storygallery_count', 'approachs'));
     }
 
     public function singleCompany($slug)

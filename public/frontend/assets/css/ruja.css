@@ -3485,13 +3485,15 @@ blockquote:before {
 .about_page_banner_title {
     margin: 0 0 18px 0;
     line-height: 1.06;
+        font-weight: 700;
+    font-size: 45px;
 }
 
 .about_page_banner_title_bold {
     display: block;
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+    font-size: 45px;
     color: var(--apb-navy);
     letter-spacing: -0.02em;
 }
@@ -3530,8 +3532,8 @@ blockquote:before {
 }
 
 .about_page_banner_btn_primary {
-    background-color: var(--apb-olive-brown);
-    border: 1px solid var(--apb-olive-brown);
+    background-color: #f69520;
+    border: 1px solid #f69520;
     color: #ffffff;
 }
 
@@ -4013,6 +4015,84 @@ blockquote:before {
 
     .fashion_vision_btn {
         padding: 12px 22px;
+    }
+}
+
+.mission_vision_section {
+    --mv-bg-dark: #18212c;
+    --mv-dot-color: rgba(255, 255, 255, 0.035);
+    --mv-gold-accent: #9c7e47;
+    --mv-title-white: #ffffff;
+    --mv-desc-muted: #8f96a1;
+
+    position: relative;
+    overflow: hidden;
+    background-color: var(--mv-bg-dark);
+    padding: 68px 0 72px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Subtle Dot Matrix Texture */
+.mission_vision_pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--mv-dot-color) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+.mission_vision_container {
+    z-index: 2;
+}
+
+.mission_vision_block {
+    max-width: 540px;
+}
+
+.mission_vision_line {
+    display: block;
+    width: 34px;
+    height: 1.5px;
+    background-color: var(--mv-gold-accent);
+    margin-bottom: 18px;
+}
+
+.mission_vision_eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mv-gold-accent);
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.mission_vision_title {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+    line-height: 1.18;
+    color: var(--mv-title-white);
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+}
+
+.mission_vision_desc {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--mv-desc-muted);
+    max-width: 500px;
+}
+
+@media (max-width: 767.98px) {
+    .mission_vision_section {
+        padding: 52px 0 56px;
+    }
+
+    .mission_vision_line {
+        margin-bottom: 14px;
     }
 }
 /* ==============================About Page End======================= */

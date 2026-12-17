@@ -100,24 +100,24 @@
       <div class="contentLeft">
         <div class="row">
           <div class="imgWrapper">
-            <img src="{{ $abouts? $abouts->about_homepage_image_1 : '/uploads/about/2.png' }}" alt="">
+            <img src="{{ $about? $about->about_homepage_image_1 : '/uploads/about/2.png' }}" alt="">
           </div>
           <div class="imgWrapper">
-            <img src="{{ $abouts? $abouts->about_homepage_image_2 : '/uploads/about/1.png' }}" alt="">
+            <img src="{{ $about? $about->about_homepage_image_2 : '/uploads/about/1.png' }}" alt="">
           </div>
           <div class="imgWrapper">
-            <img src="{{ $abouts? $abouts->about_homepage_image_3 : '/uploads/about/3.png' }}" alt="">
+            <img src="{{ $about? $about->about_homepage_image_3 : '/uploads/about/3.png' }}" alt="">
           </div>
           <div class="imgWrapper">
-            <img src="{{ $abouts? $abouts->about_homepage_image_4 : '/uploads/about/4.png' }}" alt="">
+            <img src="{{ $about? $about->about_homepage_image_4 : '/uploads/about/4.png' }}" alt="">
           </div>
         </div>
       </div>
       <div class="contentRight">
         <div class="content about_us_content">
-          <h2 class="all_title">{{ $abouts? $abouts->baner_title : 'About Us' }} </h2>
+          <h2 class="all_title">{{ $about? $about->baner_title : 'About Us' }} </h2>
             <p>
-                {!!  $abouts? $abouts->baner_description : 'description' !!}
+                {!!  $about? $about->baner_description : 'description' !!}
             </p>
           <a href="#" class="btn ruja-btn-primary">
             <span>Read More</span>

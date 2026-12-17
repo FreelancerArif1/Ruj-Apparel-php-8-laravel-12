@@ -13,13 +13,11 @@
     <div class="modal-body">
         <div class="server_side_error"></div>
         <div class="row">
-
-            <!-- ===== Banner ===== -->
             <div class="col-md-12">
                 <div class="form-group">
                     <label>Homepage About Title</label>
                     <input type="text" class="form-control" name="baner_title" value="{{ $about->baner_title }}"
-                        placeholder="Enter banner title">
+                        placeholder="Enter  title">
                 </div>
             </div>
 
@@ -70,7 +68,65 @@
 
 
 
-            <div class="col-md-6">
+
+
+
+
+            <!-- ===== About Banner Start ===== -->
+            <div class="col-md-12">
+                <div class="form-group">
+                   <label>About Banner Title</label>
+                    <textarea class="form-control tinymceText" placeholder="Enter Title" name="values_title" rows="3">{!! $about->values_title !!}</textarea>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>About Banner Description</label>
+                    <textarea class="form-control tinymceText" placeholder="Enter Description" name="values_description" rows="3">{!! $about->values_description !!}</textarea>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="form-group">
+                    <label>About Banner Image</label>
+                    <input type="file" class="form-control" name="values_image">
+                    @if ($about->values_image)
+                        <img src="{{ asset($about->values_image) }}" width="120" class="mt-2">
+                    @endif
+                </div>
+            </div>
+            <!-- ===== About Banner Start ===== -->
+
+
+
+
+
+
+
+            <!-- ===== Story ===== -->
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>About Page Story Title</label>
+                    <textarea class="form-control tinymceText" name="story_title" rows="3">{!! $about->story_title !!}</textarea>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>About Page Story Description</label>
+                    <textarea class="form-control tinymceText" name="story_description" rows="3">{!! $about->story_description !!}</textarea>
+                </div>
+            </div>
+
+            <!-- <div class="col-md-6">
+                <div class="form-group">
+                    <label>About Page Story Image</label>
+                    <input type="file" class="form-control" name="story_image">
+                    @if ($about->story_image)
+                        <img src="{{ asset($about->story_image) }}" width="120" class="mt-2">
+                    @endif
+                </div>
+            </div> -->
+            <!-- <div class="col-md-6">
                 <div class="form-group">
                     <label>Banner Image (H:520px W:1920px)</label>
                     <input type="file" class="form-control" name="baner_image">
@@ -78,35 +134,30 @@
                         <img src="{{ asset($about->baner_image) }}" width="120" class="mt-2">
                     @endif
                 </div>
-            </div>
-
-            <!-- ===== Story ===== -->
-            <div class="col-md-12">
-                <div class="form-group">
-                    <label>Story Title</label>
-                    <input type="text" class="form-control" name="story_title" value="{{ $about->story_title }}"
-                        placeholder="Enter story title">
-                </div>
-            </div>
-
-            <div class="col-md-12">
-                <div class="form-group">
-                    <label>Story Description</label>
-                    <textarea class="form-control tinymceText" name="story_description" rows="3">{!! $about->story_description !!}</textarea>
-                </div>
-            </div>
-
+            </div> 
             <div class="col-md-6">
                 <div class="form-group">
-                    <label>Story Image</label>
-                    <input type="file" class="form-control" name="story_image">
-                    @if ($about->story_image)
-                        <img src="{{ asset($about->story_image) }}" width="120" class="mt-2">
+                    <label>Vision Image</label>
+                    <input type="file" class="form-control" name="vision_image">
+                    @if ($about->vision_image)
+                        <img src="{{ asset($about->vision_image) }}" width="120" class="mt-2">
                     @endif
                 </div>
-            </div>
+            </div> 
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Mission Image</label>
+                    <input type="file" class="form-control" name="mission_image">
+                    @if ($about->mission_image)
+                        <img src="{{ asset($about->mission_image) }}" width="120" class="mt-2">
+                    @endif
+                </div>
+            </div> 
+            
+            -->
 
-            <!-- ===== Mission ===== -->
+
+            <!-- ===== Mission Start===== -->
             <div class="col-md-12">
                 <div class="form-group">
                     <label>Mission Title</label>
@@ -122,15 +173,7 @@
                 </div>
             </div>
 
-            {{-- <div class="col-md-6">
-                <div class="form-group">
-                    <label>Mission Image</label>
-                    <input type="file" class="form-control" name="mission_image">
-                    @if ($about->mission_image)
-                        <img src="{{ asset($about->mission_image) }}" width="120" class="mt-2">
-                    @endif
-                </div>
-            </div> --}}
+
 
             <!-- ===== Vision ===== -->
             <div class="col-md-12">
@@ -148,41 +191,8 @@
                 </div>
             </div>
 
-            {{-- <div class="col-md-6">
-                <div class="form-group">
-                    <label>Vision Image</label>
-                    <input type="file" class="form-control" name="vision_image">
-                    @if ($about->vision_image)
-                        <img src="{{ asset($about->vision_image) }}" width="120" class="mt-2">
-                    @endif
-                </div>
-            </div> --}}
 
-            <!-- ===== Values ===== -->
-            <div class="col-md-12">
-                <div class="form-group">
-                    <label>Values Title</label>
-                    <input type="text" class="form-control" name="values_title" value="{{ $about->values_title }}"
-                        placeholder="Enter values title">
-                </div>
-            </div>
 
-            <div class="col-md-12">
-                <div class="form-group">
-                    <label>Values Description</label>
-                    <textarea class="form-control tinymceText" name="values_description" rows="3">{!! $about->values_description !!}</textarea>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="form-group">
-                    <label>Values Image</label>
-                    <input type="file" class="form-control" name="values_image">
-                    @if ($about->values_image)
-                        <img src="{{ asset($about->values_image) }}" width="120" class="mt-2">
-                    @endif
-                </div>
-            </div>
 
             <!-- ===== Leadership ===== -->
             <div class="col-md-12">
