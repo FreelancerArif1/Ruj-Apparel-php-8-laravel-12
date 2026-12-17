@@ -12,17 +12,11 @@ use Helper;
 
 class WhatwedoController extends Controller
 {
-    /**
-     * Display listing.
-     */
     public function index()
     {
         return view('backend.pages.whatwedo.index');
     }
 
-    /**
-     * DataTable list.
-     */
     public function list(Request $request)
     {
         $data = Whatwedo::query();
@@ -79,9 +73,6 @@ class WhatwedoController extends Controller
             ->make(true);
     }
 
-    /**
-     * Display image in DataTable.
-     */
     protected function showImage($image)
     {
         if ($image) {
@@ -91,17 +82,11 @@ class WhatwedoController extends Controller
         return 'No Image';
     }
 
-    /**
-     * Show create form.
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store new record.
-     */
     public function store(Request $request)
     {
         $validator = $this->Validation($request);
@@ -113,19 +98,14 @@ class WhatwedoController extends Controller
             ], 422);
         }
 
-        $data = $request->except([
-            'image_1',
-            'image_2',
-            'image_3',
-            'image_4'
-        ]);
-
         $imageFields = [
             'image_1',
             'image_2',
             'image_3',
             'image_4'
         ];
+
+        $data = $request->except($imageFields);
 
         foreach ($imageFields as $field) {
             if ($request->hasFile($field)) {
@@ -147,17 +127,11 @@ class WhatwedoController extends Controller
         ], 200);
     }
 
-    /**
-     * Display specified resource.
-     */
     public function show(string $id)
     {
         return 'ddd';
     }
 
-    /**
-     * Show edit form.
-     */
     public function edit(string $id)
     {
         $whatwedo = Whatwedo::findOrFail($id);
@@ -168,9 +142,6 @@ class WhatwedoController extends Controller
         );
     }
 
-    /**
-     * Update record.
-     */
     public function update(Request $request, string $id)
     {
         $validator = $this->Validation($request);
@@ -197,7 +168,7 @@ class WhatwedoController extends Controller
 
             if ($request->hasFile($field)) {
 
-                // Delete old image only when a new image is uploaded.
+                // Delete old image if a new image is uploaded.
                 if (
                     $whatwedo->$field &&
                     File::exists(public_path($whatwedo->$field))
@@ -223,9 +194,6 @@ class WhatwedoController extends Controller
         ], 200);
     }
 
-    /**
-     * Delete record.
-     */
     public function destroy(string $id)
     {
         $whatwedo = Whatwedo::findOrFail($id);
@@ -255,9 +223,6 @@ class WhatwedoController extends Controller
         ], 200);
     }
 
-    /**
-     * Validation rules.
-     */
     protected function Validation($request)
     {
         return Validator::make(
@@ -270,13 +235,22 @@ class WhatwedoController extends Controller
                 'image_2' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
                 'image_3' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
                 'image_4' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+
+                'image_1_title'  => 'nullable|string',
+                'image_1_slogan' => 'nullable|string',
+
+                'image_2_title'  => 'nullable|string',
+                'image_2_slogan' => 'nullable|string',
+
+                'image_3_title'  => 'nullable|string',
+                'image_3_slogan' => 'nullable|string',
+
+                'image_4_title'  => 'nullable|string',
+                'image_4_slogan' => 'nullable|string',
             ]
         );
     }
 
-    /**
-     * Upload image.
-     */
     protected function fileUpload($request, $file_name, $folder)
     {
         if (!$request->hasFile($file_name)) {
@@ -291,7 +265,6 @@ class WhatwedoController extends Controller
 
         $filename = uniqid() . '_' . time() . '.' . $extension;
 
-        // Create folder if not exists.
         if (!file_exists(public_path($folder))) {
             mkdir(public_path($folder), 0777, true);
         }

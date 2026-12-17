@@ -30,6 +30,9 @@ use App\Http\Controllers\Backend\TextsliderController;
 use App\Http\Controllers\Backend\StorygalleryController;
 use App\Http\Controllers\Backend\ApproachController;
 use App\Http\Controllers\Backend\WhatwedoController;
+use App\Http\Controllers\Backend\AboutcountController;
+use App\Http\Controllers\Backend\WorldclasspartnersController;
+
 
 
 Route::get('/store-cache', function () {
@@ -159,7 +162,10 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/approach-list', [ApproachController::class, 'list'])->name('admin.approach.list');
     Route::resource('whatwedo', WhatwedoController::class);
     Route::get('/whatwedo-list', [WhatwedoController::class, 'list']) ->name('admin.whatwedo.list');
-
+    Route::resource('aboutcount', AboutcountController::class);
+    Route::get('/aboutcount-list', [AboutcountController::class, 'list'])->name('admin.aboutcount.list');
+    Route::resource('worldclasspartners', WorldclasspartnersController::class);
+    Route::get('/worldclasspartners-list', [WorldclasspartnersController::class, 'list'])->name('admin.worldclasspartners.list');
 
 
 });

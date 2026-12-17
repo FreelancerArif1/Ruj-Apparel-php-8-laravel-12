@@ -197,7 +197,7 @@
             <!-- ===== Leadership ===== -->
             <div class="col-md-12">
                 <div class="form-group">
-                    <label>Leadership Title</label>
+                    <label>FASHION VISION</label>
                     <input type="text" class="form-control" name="leadership_title"
                         value="{{ $about->leadership_title }}" placeholder="Enter leadership title">
                 </div>
@@ -205,12 +205,18 @@
 
             <div class="col-md-12">
                 <div class="form-group">
-                    <label>Leadership Description</label>
+                    <label>FASHION Title</label>
                     <textarea class="form-control tinymceText" name="leadership_description" rows="3">{!! $about->leadership_description !!}</textarea>
                 </div>
             </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>FASHION Sub Title</label>
+                    <textarea class="form-control tinymceText" name="leadership_subtile" rows="3">{!! $about->leadership_subtile !!}</textarea>
+                </div>
+            </div>
 
-            <div class="col-md-6">
+            <!-- <div class="col-md-6">
                 <div class="form-group">
                     <label>Leadership Image</label>
                     <input type="file" class="form-control" name="leadership_image">
@@ -218,7 +224,7 @@
                         <img src="{{ asset($about->leadership_image) }}" width="120" class="mt-2">
                     @endif
                 </div>
-            </div>
+            </div> -->
 
         </div>
     </div>

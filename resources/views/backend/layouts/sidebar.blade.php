@@ -185,14 +185,16 @@
                         Route::is('partner.index') || 
                         Route::is('approach.index') ||
                         Route::is('whatwedo.index') ||
-                        Route::is('storygallery.index')
+                        Route::is('storygallery.index') ||
+                        Route::is('aboutcount.index') ||
+                        Route::is('worldclasspartners.index')
                         
                         ) show @endif" id="aboutus">
                             <ul class="nav nav-collapse">
                                 @if (Helper::hasRight('role.view'))
                                     <li class="{{ Route::is('about.index') ? 'active' : '' }}">
                                         <a href="{{ route('about.index') }}">
-                                            <span class="sub-item">{{ trans('About Us') }}</span>
+                                            <span class="sub-item">1 {{ trans('About Us') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -200,24 +202,40 @@
                                 @if (Helper::hasRight('user.view'))
                                     <li class="{{ Route::is('storygallery.index') ? 'active' : '' }}">
                                         <a href="{{ route('storygallery.index') }}">
-                                            <span class="sub-item">{{ trans('About Page Gallery') }}</span>
+                                            <span class="sub-item">2 {{ trans('About Page Gallery') }}</span>
                                         </a>
                                     </li>
                                 @endif
                                 @if (Helper::hasRight('user.view'))
                                     <li class="{{ Route::is('approach.index') ? 'active' : '' }}">
                                         <a href="{{ route('approach.index') }}">
-                                            <span class="sub-item">{{ trans('About Page Approach') }}</span>
+                                            <span class="sub-item">3 {{ trans('About Page Approach') }}</span>
                                         </a>
                                     </li>
                                 @endif
                                 @if (Helper::hasRight('whatwedo.view'))
                                     <li class="{{ Route::is('whatwedo.index') ? 'active' : '' }}">
                                         <a href="{{ route('whatwedo.index') }}">
-                                            <span class="sub-item">{{ trans('About Page What we do') }}</span>
+                                            <span class="sub-item">4 {{ trans('About Page What we do') }}</span>
                                         </a>
                                     </li>
                                 @endif
+                                @if (Helper::hasRight('aboutcount.view'))
+                                    <li class="{{ Route::is('aboutcount.index') ? 'active' : '' }}">
+                                        <a href="{{ route('aboutcount.index') }}">
+                                            <span class="sub-item"> 5 {{ trans('About Page Counting') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                @if (Helper::hasRight('worldclasspartners.view'))
+                                    <li class="{{ Route::is('worldclasspartners.index') ? 'active' : '' }}">
+                                        <a href="{{ route('worldclasspartners.index') }}">
+                                            <span class="sub-item"> 6 {{ trans('World Class Partners') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                
+                                
                             </ul>
                         </div>
                     </li>

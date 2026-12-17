@@ -31,6 +31,12 @@ use App\Models\Statistics;
 use App\Models\Textslider;
 use App\Models\Storygallery;
 use App\Models\Approach;
+use App\Models\Whatwedo;
+use App\Models\Aboutcount;
+use App\Models\Worldclasspartners;
+
+
+
 
 use Intervention\Image\Laravel\Facades\Image;
 use Illuminate\Support\Str;
@@ -46,6 +52,8 @@ class FrontendController extends Controller
         $services = Service::where('status', 1)->orderBy('serial', 'asc')->get();
         $statistics = Statistics::where('status', 1)->orderBy('serial', 'asc')->get();
         $textsliders = Textslider::where('status', 1)->orderBy('serial', 'asc')->get();
+        
+        
         $about = About::where('id', 1)->first();
 
 
@@ -63,16 +71,22 @@ class FrontendController extends Controller
 
     
     public function about()
-    {   $storygallerys = Storygallery::where('status', 1)->orderBy('serial', 'asc')->select('image')->get();
-      $storygallery_count = Storygallery::where('status', 1)->orderBy('serial', 'asc')->count();
-      $approachs = Approach::where('status', 1)->orderBy('serial', 'asc')->get();
+    {   
+        
+        $storygallerys = Storygallery::where('status', 1)->orderBy('serial', 'asc')->select('image')->get();
+        $storygallery_count = Storygallery::where('status', 1)->orderBy('serial', 'asc')->count();
+        $approachs = Approach::where('status', 1)->orderBy('serial', 'asc')->get();
+        $Whatwedo = Whatwedo::first();
+        $aboutcounts = Aboutcount::where('status', 1)->orderBy('serial', 'asc')->get();
+        $worldclasspartners = Worldclasspartners::where('status', 1)->orderBy('serial', 'asc')->get();
+
 
         $about = About::where('id', 1)->first();
         $partners = Partner::where('status', 1)
             ->orderBy('serial', 'asc')
             ->get()
             ->chunk(6);
-        return view('frontend.pages.about', compact('about', 'partners', 'storygallerys', 'storygallery_count', 'approachs'));
+        return view('frontend.pages.about', compact('worldclasspartners', 'aboutcounts', 'Whatwedo', 'about', 'partners', 'storygallerys', 'storygallery_count', 'approachs'));
     }
 
     public function singleCompany($slug)

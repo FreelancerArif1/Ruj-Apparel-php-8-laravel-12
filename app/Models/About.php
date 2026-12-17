@@ -46,6 +46,7 @@ class About extends Model
         'about_homepage_image_2',
         'about_homepage_image_3',
         'about_homepage_image_4',
+        'leadership_subtile',
 
         'status',
     ];

@@ -287,66 +287,6 @@
 
 
 <!-- ========== Product Start============ -->
-@php
-    $sampleSection = (object) [
-        'eyebrow' => 'OUR PRODUCTS',
-        'line_1' => 'Timeless',
-        'line_2' => 'Styles.',
-        'line_3_italic' => 'Limitless',
-        'line_4' => 'Possibilities.',
-        'description' => 'Designed for every season, crafted for every possibility. Our versatile collections blend timeless styles with modern innovation offering wardrobe essentials that adapt to your life, your way.',
-        'cta_text' => 'EXPLORE COLLECTION',
-        'cta_url' => '#collections',
-    ];
-
-    $sampleProducts = collect([
-        (object) [
-            'title' => 'WOMENSWEAR',
-            'subtitle' => 'Elegance for every moment. Refined silhouettes. Effortless confidence.',
-            'image' => asset('/uploads/products/1.jpg'),
-            'url' => '#womenswear',
-            'layout' => 'left-top',
-        ],
-        (object) [
-            'title' => 'BOYSWEAR',
-            'subtitle' => 'Play-ready essentials made for comfort and movement.',
-            'image' => asset('/uploads/products/2.jpg'),
-            'url' => '#boyswear',
-            'layout' => 'left-bottom',
-        ],
-        (object) [
-            'title' => 'MENSWEAR',
-            'subtitle' => 'Modern looks. Timeless quality.',
-            'image' => asset('/uploads/products/6.jpg'),
-            'url' => '#menswear',
-            'layout' => 'center-tall',
-        ],
-        (object) [
-            'title' => 'GIRLSWEAR',
-            'subtitle' => 'Comfort made adorable.',
-            'image' => asset('/uploads/products/3.jpg'),
-            'url' => '#girlswear',
-            'layout' => 'right-top',
-        ],
-        (object) [
-            'title' => 'LOUNGEWEAR',
-            'subtitle' => 'Soft comfort. Everyday ease.',
-            'image' => asset('/uploads/products/4.jpg'),
-            'url' => '#loungewear',
-            'layout' => 'right-bottom',
-        ],
-    ]);
-
-    $sectionData = $productSection ?? $sampleSection;
-    $items = collect($products ?? $sampleProducts)->values();
-
-    $leftTop = $items->get(0);
-    $leftBottom = $items->get(1);
-    $centerTall = $items->get(2);
-    $rightTop = $items->get(3);
-    $rightBottom = $items->get(4);
-    $extraItems = $items->slice(5);
-@endphp
 
 <section id="about_page_what_we_do" class="product-section section_top_bottom">
     <div class="container">
@@ -359,93 +299,61 @@
                 </div>
 
                 <h2 class="product-heading">
-                    <span class="d-block">Streamlined Solutions.</span>
-                    <span class="d-block product-heading-italic">Zero Compromise.</span>
+                    <span class="d-block">{!! $Whatwedo->title !!}</span>
                 </h2>
 
                 <div class="product-divider" aria-hidden="true"></div>
 
                 <p class="product-description about_page_product_description">
-                    We provide end-to-end apparel sourcing and production solutions for global fashion and clothing brands, ensuring a smooth, reliable, and efficient process from initial concept to final delivery.
-                    Our work begins with understanding each client's vision, product requirements, target market, and quality expectations. From design development, fabric and material sourcing, sampling, costing, production planning, quality control, and shipment coordination, we manage every stage with precision and care.
-                    We are committed to delivering streamlined solutions without compromising on quality, compliance, timelines, or service. By working closely with trusted manufacturers, suppliers, and business partners, we help brands bring their collections to life while maintaining international standards and commercial efficiency.
-                    Our goal is to simplify the supply chain for our clients, reduce complexity, and ensure that every product reaches the consumer with the right quality, value, and consistency.
-                    From concept to consumer, we stand as a dependable partner for global apparel brands — delivering smart solutions with zero compromise.
+                    {!! $Whatwedo->description !!}
                 </p>
             </div>
 
             <div class="col-12 col-lg-6">
                 <div class="row g-3 product-collage">
                     <div class="col-12 col-sm-6 col-md-6">
-                            <a href="{{ $leftTop->url ?? '#' }}" class="product-card product-card-compact">
-                                <img src="{{ $leftTop->image }}" alt="{{ $leftTop->title }}" class="product-card-img">
+                            <a href="#" class="product-card product-card-compact">
+                                <img src="{{ $Whatwedo->image_1 }}" class="product-card-img">
                                 <div class="product-card-scrim"></div>
                                 <div class="product-card-content">
-                                    <h3 class="product-card-title"> <span class="numbering">01</span> <br> {{ $leftTop->title }}</h3>
-                                    @if(!empty($leftTop->subtitle))
-                                        <p class="product-card-subtitle">{{ $leftTop->subtitle }}</p>
-                                    @endif
+                                    <h3 class="product-card-title"> <span class="numbering">01</span> <br> {{ $Whatwedo->image_1_title }} </h3>
+                                    <p class="product-card-subtitle">{{ $Whatwedo->image_1_slogan }}</p>
                                 </div>
                             </a>
                     </div>
                     <div class="col-12 col-sm-12 col-md-6">
-                        <a href="{{ $rightTop->url ?? '#' }}" class="product-card product-card-compact">
-                            <img src="{{ $rightTop->image }}" alt="{{ $rightTop->title }}" class="product-card-img">
-                            <div class="product-card-scrim"></div>
-                            <div class="product-card-content">
-                                <h3 class="product-card-title"><span class="numbering">02</span><br>{{ $rightTop->title }}</h3>
-                                @if(!empty($rightTop->subtitle))
-                                    <p class="product-card-subtitle">{{ $rightTop->subtitle }}</p>
-                                @endif
-                            </div>
-                        </a>
+                            <a href="#" class="product-card product-card-compact">
+                                <img src="{{ $Whatwedo->image_2 }}" class="product-card-img">
+                                <div class="product-card-scrim"></div>
+                                <div class="product-card-content">
+                                    <h3 class="product-card-title"> <span class="numbering">01</span> <br> {{ $Whatwedo->image_2_title }} </h3>
+                                    <p class="product-card-subtitle">{{ $Whatwedo->image_2_slogan }}</p>
+                                </div>
+                            </a>
                     </div>
                     <div class="col-12 col-sm-6 col-md-6">
-                            <a href="{{ $leftTop->url ?? '#' }}" class="product-card product-card-compact">
-                                <img src="{{ $leftTop->image }}" alt="{{ $leftTop->title }}" class="product-card-img">
+                            <a href="#" class="product-card product-card-compact">
+                                <img src="{{ $Whatwedo->image_3 }}" class="product-card-img">
                                 <div class="product-card-scrim"></div>
                                 <div class="product-card-content">
-                                    <h3 class="product-card-title"><span class="numbering">03</span><br>{{ $leftTop->title }}</h3>
-                                    @if(!empty($leftTop->subtitle))
-                                        <p class="product-card-subtitle">{{ $leftTop->subtitle }}</p>
-                                    @endif
+                                    <h3 class="product-card-title"> <span class="numbering">01</span> <br> {{ $Whatwedo->image_3_title }} </h3>
+                                    <p class="product-card-subtitle">{{ $Whatwedo->image_3_slogan }}</p>
                                 </div>
                             </a>
                     </div>
                     <div class="col-12 col-sm-12 col-md-6">
-                            <a href="{{ $rightBottom->url ?? '#' }}" class="product-card product-card-compact">
-                                <img src="{{ $rightBottom->image }}" alt="{{ $rightBottom->title }}" class="product-card-img">
+                            <a href="#" class="product-card product-card-compact">
+                                <img src="{{ $Whatwedo->image_4 }}" class="product-card-img">
                                 <div class="product-card-scrim"></div>
                                 <div class="product-card-content">
-                                    <h3 class="product-card-title"><span class="numbering">04</span> <br> {{ $rightBottom->title }}</h3>
-                                    @if(!empty($rightBottom->subtitle))
-                                        <p class="product-card-subtitle">{{ $rightBottom->subtitle }}</p>
-                                    @endif
+                                    <h3 class="product-card-title"> <span class="numbering">01</span> <br> {{ $Whatwedo->image_4_title }} </h3>
+                                    <p class="product-card-subtitle">{{ $Whatwedo->image_4_slogan }}</p>
                                 </div>
                             </a>
                     </div>
                 </div>
 
-                {{-- Optional Additional Dynamic Products Row if > 5 items are passed --}}
-                @if($extraItems->isNotEmpty())
-                    <div class="row g-3 mt-1">
-                        @foreach($extraItems as $extra)
-                            <div class="col-12 col-sm-6 col-md-4">
-                                <a href="{{ $extra->url ?? '#' }}" class="product-card product-card-compact">
-                                    <img src="{{ $extra->image }}" alt="{{ $extra->title }}" class="product-card-img">
-                                    <div class="product-card-scrim"></div>
-                                    <div class="product-card-content">
-                                        <h3 class="product-card-title">{{ $extra->title }}</h3>
-                                        @if(!empty($extra->subtitle))
-                                            <p class="product-card-subtitle">{{ $extra->subtitle }}</p>
-                                        @endif
-                                    </div>
-                                    <span class="product-card-arrow" aria-hidden="true">&#8599;</span>
-                                </a>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
+               
             </div>
 
         </div>
@@ -456,63 +364,28 @@
 
 
 <!-- ========== Count Down Start ============ -->
-@php
-    $countdownItems = $about->countdown_items ?? [
-        [
-            'icon'   => 'globe',
-            'number' => '6',
-            'label'  => 'Global Offices',
-        ],
-        [
-            'icon'   => 'partners',
-            'number' => '163+',
-            'label'  => 'Global Partners',
-        ],
-        [
-            'icon'   => 'garment',
-            'number' => '36M+',
-            'label'  => 'Garments Delivered',
-        ],
-        [
-            'icon'   => 'handshake',
-            'number' => '220+',
-            'label'  => 'Clients Served',
-        ],
-        [
-            'icon'   => 'continents',
-            'number' => '4',
-            'label'  => 'Continents Reached',
-        ],
-    ];
-@endphp
 
 <section class="about_page_countdown_section">
     <div class="container about_page_countdown_container">
         <div class="row g-4 row-cols-2 row-cols-md-3 row-cols-lg-5 justify-content-center about_page_countdown_row">
-            @foreach ($countdownItems as $item)
-                @php
-                    $icon   = is_array($item) ? ($item['icon'] ?? 'globe') : ($item->icon ?? 'globe');
-                    $number = is_array($item) ? ($item['number'] ?? '0') : ($item->number ?? '0');
-                    $label  = is_array($item) ? ($item['label'] ?? '') : ($item->label ?? '');
-
-                    // Parse numeric target, prefix, and suffix (e.g. "36M+" => prefix "", target 36, suffix "M+")
-                    preg_match('/^([^\d.]*)([\d,]+(?:\.\d+)?)(.*)$/', trim((string) $number), $matches);
-                    $prefix = $matches[1] ?? '';
-                    $rawNum = isset($matches[2]) ? str_replace(',', '', $matches[2]) : '0';
-                    $suffix = $matches[3] ?? '';
+            @php
+                $icon = 0;
+            @endphp
+            @foreach ($aboutcounts as $index => $item)
+               @php
+                    $icon++;
                 @endphp
-
                 <div class="col about_page_countdown_col">
                     <div class="about_page_countdown_item text-center">
                         <div class="about_page_countdown_icon_wrap mx-auto">
-                            @if ($icon === 'globe')
+                            @if ($icon === 1)
                                 {{-- Globe with latitude/longitude --}}
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="about_page_countdown_icon">
                                     <circle cx="12" cy="12" r="9"></circle>
                                     <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
                                     <line x1="3" y1="12" x2="21" y2="12"></line>
                                 </svg>
-                            @elseif ($icon === 'partners')
+                            @elseif ($icon === 2)
                                 {{-- Two people / Global Partners --}}
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="about_page_countdown_icon">
                                     <circle cx="9" cy="8" r="3"></circle>
@@ -520,12 +393,12 @@
                                     <circle cx="16.5" cy="9.5" r="2.3"></circle>
                                     <path d="M15 18.5a4.5 4.5 0 0 1 6 0"></path>
                                 </svg>
-                            @elseif ($icon === 'garment')
+                            @elseif ($icon === 3)
                                 {{-- T-Shirt / Garments Delivered --}}
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="about_page_countdown_icon">
                                     <path d="M8.5 4.5L12 7l3.5-2.5L20 7l-2.2 4.2-2.3-1.2V19.5h-7V10l-2.3 1.2L4 7l4.5-2.5z"></path>
                                 </svg>
-                            @elseif ($icon === 'handshake')
+                            @elseif ($icon === 4)
                                 {{-- Handshake / Clients Served --}}
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="about_page_countdown_icon">
                                     <path d="M11 17l-2 2a1.8 1.8 0 0 1-2.5 0l-2-2a1.8 1.8 0 0 1 0-2.5L8 10"></path>
@@ -544,14 +417,14 @@
                         </div>
 
                         <div class="about_page_countdown_number"
-                             data-target="{{ $rawNum }}"
-                             data-prefix="{{ $prefix }}"
-                             data-suffix="{{ $suffix }}">
-                            {{ $number }}
+                             data-target="{{  $item->count }}"
+                             data-prefix=""
+                             data-suffix="{{ $item->suffix }}">
+                            {{ $item->count }}  <span>{{ $item->suffix }} </span>
                         </div>
 
                         <div class="about_page_countdown_label">
-                            {{ $label }}
+                            {{ $item->title }}
                         </div>
                     </div>
                 </div>
@@ -596,21 +469,59 @@
 
 
         <!-- Slider 1: Moves Left -->
-        <div class="swiper trusted_by-swiper trusted_by-swiper-left">
-            <div class="swiper-wrapper trusted_by-wrapper">
-                @foreach($trustedByRowOne as $brand)
-                    <div class="swiper-slide trusted_by-slide">
-                        <div class="trusted_by-logo-box" title="{{ $brand['name'] }}">
-                            <img src="{{ asset($brand['image']) }}"
-                                 alt="{{ $brand['name'] }}"
-                                 class="trusted_by-logo-img"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-                            <span class="trusted_by-logo-fallback" style="display: none;">{{ $brand['name'] }}</span>
+        @php
+            $partnersList = collect($worldclasspartners ?? [])->values();
+
+            // Duplicate items so continuous/loop sliding always has enough slides
+            $slidePartners = $partnersList->isNotEmpty()
+                ? ($partnersList->count() < 10
+                    ? $partnersList->concat($partnersList)
+                    : $partnersList)
+                : collect();
+        @endphp
+
+        @if($slidePartners->isNotEmpty())
+            <div class="swiper trusted_by-swiper trusted_by-swiper-left">
+                <div class="swiper-wrapper trusted_by-wrapper">
+                    @foreach($slidePartners as $worldclasspartner)
+                        @php
+                            $imgSrc = !empty($worldclasspartner->image)
+                                ? (\Illuminate\Support\Str::startsWith($worldclasspartner->image, ['http://', 'https://'])
+                                    ? $worldclasspartner->image
+                                    : asset(ltrim($worldclasspartner->image, '/')))
+                                : '';
+                        @endphp
+
+                        <div class="swiper-slide trusted_by-slide">
+                            @if(!empty($worldclasspartner->link))
+                                <a href="{{ $worldclasspartner->link }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="trusted_by-link">
+                            @endif
+
+                                <div class="trusted_by-logo-box" title="{{ $worldclasspartner->title }}">
+                                    @if($imgSrc)
+                                        <img src="{{ $imgSrc }}"
+                                            alt="{{ $worldclasspartner->title }}"
+                                            class="trusted_by-logo-img"
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                                    @endif
+                                    <span class="trusted_by-logo-fallback" style="{{ $imgSrc ? 'display: none;' : 'display: inline-block;' }}">
+                                        {{ $worldclasspartner->title }}
+                                    </span>
+                                </div>
+
+                            @if(!empty($worldclasspartner->link))
+                                </a>
+                            @endif
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
             </div>
-        </div>
+        @endif
+
+
     </div>
 </section>
 <!-- ========== TRUSTED BY End============ -->
@@ -625,22 +536,22 @@
             <div class="col-12 col-lg-10 col-xl-9 fashion_vision_content">
 
                 <div class="fashion_vision_eyebrow">
-                    {{ $about->vision_eyebrow ?? 'YOUR FASHION VISION' }}
+                    {{ $about->leadership_title  }}
                 </div>
 
                 <h2 class="fashion_vision_heading">
                     <span class="fashion_vision_heading_line1">
-                        {{ $about->vision_heading_primary ?? 'Bring your fashion vision to life with' }}
+                        {!! $about->leadership_description !!}
                     </span>
                     <span class="fashion_vision_heading_line2">
-                        {{ $about->vision_heading_accent ?? 'DSL’s creative energy and sourcing excellence.' }}
+                        {!! $about->leadership_subtile !!}
                     </span>
                 </h2>
 
                 <div class="fashion_vision_action">
-                    <a href="{{ $about->vision_cta_url ?? '#contact' }}"
+                    <a href="/contact-us"
                        class="btn fashion_vision_btn">
-                        {{ $about->vision_cta_text ?? 'CONNECT WITH US' }}
+                        CONNECT WITH US
                     </a>
                 </div>
 
