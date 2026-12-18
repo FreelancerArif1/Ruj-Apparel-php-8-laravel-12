@@ -36,7 +36,7 @@ use App\Http\Controllers\Backend\ServietitleController;
 use App\Http\Controllers\Backend\TrackingtitleController;
 use App\Http\Controllers\Backend\TrackingimageController;
 use App\Http\Controllers\Backend\OrderTrackingController;
-
+use App\Http\Controllers\Backend\OrderServiceController;
 
 
 
@@ -183,7 +183,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
         OrderTrackingController::class,
         'list'
     ])->name('admin.ordertracking.list');
-
+    Route::resource('orderservice', OrderServiceController::class);
+    Route::get('/orderservice-list', [OrderServiceController::class, 'list'])->name('admin.orderservice.list');
 
 
 

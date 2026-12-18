@@ -409,15 +409,15 @@
         <div class="order-highlights-divider mb-3"></div>
 
         <div class="row g-4 justify-content-center">
-            @if(!empty($trackingimages) && count($trackingimages) > 0)
-            @foreach($trackingimages as $item)
+            @if(!empty($orderservices) && count($orderservices) > 0)
+            @foreach($orderservices as $item)
                 <div class="col-12 col-sm-6 col-md-4 order-highlights-col">
-                    <div class="order-highlights-item text-center mymodal">
+                    <div class="order-highlights-item text-center orderservice">
                         <div class="order-highlights-icon-wrap" aria-hidden="true">
-                            <i class="fa {{ $item->icon }}"></i>
+                            {!! $item->icon !!}
                         </div>
                         <h3 class="order-highlights-title">{{ $item->title }}</h3>
-                        <p class="order-highlights-subtitle">{{ $item->description }}</p>
+                        <p class="order-highlights-subtitle">{!! $item->description  !!}</p>
                     </div>
                 </div>
             @endforeach

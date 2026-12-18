@@ -450,6 +450,7 @@
                         
                         Route::is('trackingtitle.index') ||
                         Route::is('ordertracking.index') ||
+                        Route::is('orderservice.index') ||
                         Route::is('trackingimage.index')
                         
                         ) show @endif" id="tracking">
@@ -477,7 +478,13 @@
                                         </a>
                                     </li>
                                 @endif 
-
+                              @if (Helper::hasRight('orderservice.view'))
+                                    <li class="{{ Route::is('orderservice.index') ? 'active' : '' }}">
+                                        <a href="{{ route('orderservice.index') }}">
+                                            <span class="sub-item">{{ trans('Order Service') }}</span>
+                                        </a>
+                                    </li>
+                                @endif 
                                 
                             </ul>
                         </div>

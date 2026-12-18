@@ -38,7 +38,7 @@ use App\Models\Servietitle;
 use App\Models\Trackingtitle;
 use App\Models\Trackingimage;
 use App\Models\OrderTracking;
-
+use App\Models\OrderService;
 
 
 use Intervention\Image\Laravel\Facades\Image;
@@ -57,11 +57,25 @@ class FrontendController extends Controller
         $textsliders = Textslider::where('status', 1)->orderBy('serial', 'asc')->get();
         $trackingimages = Trackingimage::where('status', 1)->orderBy('serial', 'asc')->get();
         $currentOrder = OrderTracking::where('active', 1)->where('homepage', 1)->first();
+        $orderservices = OrderService::where('status', 1)->orderBy('serial', 'asc')->get();
         $about = About::where('id', 1)->first();
         $servietitle = Servietitle::where('id', 1)->first();
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
-        return view('frontend.pages.home', compact('currentOrder', 'trackingimages', 'trackingtitle', 'servietitle', 'textsliders', 'about', 'sliders', 'companies', 'categories', 'images','services', 'statistics'));
+        return view('frontend.pages.home', compact(
+            'orderservices', 
+            'currentOrder', 
+            'trackingimages', 
+            'trackingtitle', 
+            'servietitle', 
+            'textsliders', 
+            'about', 
+            'sliders', 
+            'companies', 
+            'categories', 
+            'images',
+            'services', 
+            'statistics'));
     }
 
     public function about()
