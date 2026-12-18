@@ -50,6 +50,11 @@
             list-style-type: none;
             text-decoration: none;
         }
+        .sorting_1 img{
+            height: 50px;
+            object-fit: contain;
+            background: #dfdfdf;
+        }
     </style>
 </head>
 

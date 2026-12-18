@@ -5332,7 +5332,7 @@ project-slider .swiper-slide {
   --height: 520px;
   --color-overlay: linear-gradient(184.15deg,
       rgba(28, 37, 57, 0) -187.51%,
-      #f69520 96.62%);
+      #7a7a7ab0 96.62%);
   --color-foreground: rgba(255, 255, 255, 1);
   --color-foreground-heading: rgba(255, 255, 255, 1);
   position: relative;
@@ -6819,6 +6819,7 @@ form.form-blog-search .button {
 
 .blog-details .card-blog-list-media {
   --height: 540px;
+      border-radius: 7px;
 }
 
 .blog-description * {
@@ -6836,6 +6837,7 @@ form.form-blog-search .button {
   gap: 40px;
   -webkit-margin-before: 40px;
   margin-block-start: 40px;
+    text-align: justify;
 }
 
 :is(.blog-description) :is(p, div, a, li, span) {

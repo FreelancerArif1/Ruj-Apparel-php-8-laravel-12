@@ -367,7 +367,6 @@
 
 
 
-
                 @if (Helper::hasRight('setting.view'))
                     <li class="nav-item">
                         <a data-bs-toggle="collapse" href="#gallery"
@@ -409,7 +408,7 @@
                             <p class="ms-4">{{ trans('Services') }}</p>
                             <span class="caret"></span>
                         </a>
-                        <div class="collapse @if (Route::is('service.index') || Route::is('servicecategory.index')) show @endif" id="service">
+                        <div class="collapse @if (Route::is('service.index') || Route::is('servicecategory.index') || Route::is('servietitles.index')) show @endif" id="service">
                             <ul class="nav nav-collapse">
                                 @if (Helper::hasRight('role.view'))
                                     <li class="{{ Route::is('service.index') ? 'active' : '' }}">
@@ -426,11 +425,58 @@
                                         </a>
                                     </li>
                                 @endif
+                                @if (Helper::hasRight('servietitle.view'))
+                                    <li class="{{ Route::is('servietitles.index') ? 'active' : '' }}">
+                                        <a href="{{ route('servietitles.index') }}">
+                                            <span class="sub-item">{{ trans('Service Title') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+                                
                             </ul>
                         </div>
                     </li>
                 @endif
+                @if (Helper::hasRight('service.view'))
+                    <li class="nav-item">
+                        <a data-bs-toggle="collapse" href="#tracking"
+                            aria-expanded="@if (Route::is('service.index')) true @else false @endif">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Live Tracking') }}</p>
+                            <span class="caret"></span>
+                        </a>
+                        <div class="collapse @if (Route::is('trackingtitle.index')) show @endif" id="tracking">
+                            <ul class="nav nav-collapse">
+                                
+                                 @if (Helper::hasRight('trackingtitle.view'))
+                                    <li class="{{ Route::is('trackingtitle.index') ? 'active' : '' }}">
+                                        <a href="{{ route('trackingtitle.index') }}">
+                                            <span class="sub-item">{{ trans('Tracking Title') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
 
+                               <!-- @if (Helper::hasRight('servicecategory.view'))
+                                    <li class="{{ Route::is('servicecategory.index') ? 'active' : '' }}">
+                                        <a href="{{ route('servicecategory.index') }}">
+                                            <span class="sub-item">{{ trans('Service Category') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                @if (Helper::hasRight('servietitle.view'))
+                                    <li class="{{ Route::is('servietitles.index') ? 'active' : '' }}">
+                                        <a href="{{ route('servietitles.index') }}">
+                                            <span class="sub-item">{{ trans('Service Title') }}</span>
+                                        </a>
+                                    </li>
+                                @endif -->
+
+                                
+                            </ul>
+                        </div>
+                    </li>
+                @endif
 
 
 

@@ -416,8 +416,15 @@ padding: 0;
     }
 }
 
-
-
+.homepage_service_modal h4{
+    text-transform: uppercase;
+    font-size: 18px;
+    font-weight: 600;
+    padding-bottom: 10px;
+}
+.serivesingleimage img{
+    border-radius: 7px;
+}
 .service_single2 {
   position: relative;
   height: 130px;
@@ -651,6 +658,7 @@ justify-content: flex-start;
     line-height: 1.65;
     color: #6f7670;
     max-width: 340px;
+    text-align: justify;
     margin-bottom: 1.75rem;
 }
 .order-card {

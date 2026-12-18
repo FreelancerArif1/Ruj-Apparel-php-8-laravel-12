@@ -138,12 +138,20 @@
 <!-- ========== Our Services Start========== -->
 <section id="services" class="section_top_bottom bg-light">
   <div class="container">
-    <div class="text-center mb-4">
-      <h2 class="all_title mb-3">Our Services </h2>
-      <p class="text-muted col-lg-5 mx-auto">
-        From concept development and fabric sourcing to sampling, production, quality control, and global delivery, DSL manages every stage with precision turning ideas into reliable apparel solutions for brands worldwide.
-      </p>
+    <div class="row">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            <div class="text-center mb-4">
+            <h2 class="all_title mb-3"> {!! $servietitle->title !!}</h2>
+                <p class="text-muted col-lg-5 mx-auto">
+                    {!! $servietitle->description !!}
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3"></div>
     </div>
+
+
     <div class="row g-4" id="solutionsGrid2">
       @foreach($services as $service)
       <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
@@ -174,14 +182,14 @@
             <div class="modal-header">
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body homepage_service_modal">
               <div class="row">
                 <div class="col-md-7 popup_image">
                   <img src="{{ $service->image }}" alt="{{ $service->title }}" class="img-fluid w-100 rounded">
                 </div>
                 <div class="col-md-5">
                   <h4>{{ $service->title }}</h4>
-                  <p>{!! $service->description !!}</p>
+                  <p>{!! $service->short_description !!}</p>
                 </div>
               </div>
             </div>
@@ -270,15 +278,12 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
           <span class="order-eyebrow-line"></span>
           <span>LIVE TRACKING</span>
         </div>
-        <h2 class="all_title">
-          REAL-TIME<br>
-          VISIBILITY.<br>
-          <i><span class="all_title-accent">TOTAL CONTROL.</span> </i>
+        <h2 class="all_title">{!! $trackingtitle->title !!}
         </h2>
         <p class="order-description">
-          Track every stage of your order with clear updates, live progress insights, and complete transparency from sampling to shipment.
-        </p>
-        <a href="#" class="btn ruja-btn-primary">
+         {!! $trackingtitle->description !!}
+         </p>
+        <a href="/contact-us" class="btn ruja-btn-primary">
           <span>TRACK YOUR ORDER</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="7" y1="17" x2="17" y2="7"></line>

@@ -22,7 +22,7 @@
 
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label>Banner short description</label>
+                                <label>Sub Title</label>
                                 <textarea class="form-control" name="short_description" placeholder="Enter Banner short description" rows="3"></textarea>
                             </div>
                         </div>
@@ -62,7 +62,7 @@
                             <div class="form-group">
                                 <label>Select Category</label>
                                 <select name="category_id" class="form-control">
-                                    <option disabled selected>--select Category--</option>
+                                    <!-- <option disabled selected>--select Category--</option> -->
                                     @if ($servicecategories)
                                         @foreach ($servicecategories as $servicecategory)
                                             <option value="{{ $servicecategory->id }}">{{ $servicecategory->title }}</option>

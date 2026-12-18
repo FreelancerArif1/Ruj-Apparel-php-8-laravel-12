@@ -45,7 +45,7 @@
                     <ul class="dropdown-menu top-pointer-dropdown" aria-labelledby="servicesDropdown">
                         @foreach($services as $service)
                             <li>
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="/service/{{ $service->slug }}">
                                     {{ $service->title }}
                                 </a>
                             </li>
