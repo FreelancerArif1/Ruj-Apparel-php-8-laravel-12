@@ -31,10 +31,11 @@
 
                         <div class="server_side_error"></div>
 
+                        <!-- Title -->
+
                         <div class="col-md-12">
 
                             <div class="form-group">
-
                                 <label>Title</label>
 
                                 <textarea
@@ -42,15 +43,15 @@
                                     name="title"
                                     placeholder="Enter Title"
                                     rows="3"></textarea>
-
                             </div>
 
                         </div>
 
+                        <!-- Description -->
+
                         <div class="col-md-12">
 
                             <div class="form-group">
-
                                 <label>Description</label>
 
                                 <textarea
@@ -58,7 +59,66 @@
                                     name="description"
                                     placeholder="Enter Description"
                                     rows="5"></textarea>
+                            </div>
 
+                        </div>
+
+                        <!-- Image 1 -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+                                <label>Image 1</label>
+
+                                <input type="file"
+                                    class="form-control"
+                                    name="image_1"
+                                    accept="image/jpeg,image/png,image/webp">
+                            </div>
+
+                        </div>
+
+                        <!-- Image 2 -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+                                <label>Image 2</label>
+
+                                <input type="file"
+                                    class="form-control"
+                                    name="image_2"
+                                    accept="image/jpeg,image/png,image/webp">
+                            </div>
+
+                        </div>
+
+                        <!-- Image 3 -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+                                <label>Image 3</label>
+
+                                <input type="file"
+                                    class="form-control"
+                                    name="image_3"
+                                    accept="image/jpeg,image/png,image/webp">
+                            </div>
+
+                        </div>
+
+                        <!-- Image 4 -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+                                <label>Image 4</label>
+
+                                <input type="file"
+                                    class="form-control"
+                                    name="image_4"
+                                    accept="image/jpeg,image/png,image/webp">
                             </div>
 
                         </div>

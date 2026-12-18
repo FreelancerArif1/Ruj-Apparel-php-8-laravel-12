@@ -24,6 +24,8 @@
 
             <div class="server_side_error"></div>
 
+            <!-- Title -->
+
             <div class="col-md-12">
 
                 <div class="form-group">
@@ -40,6 +42,8 @@
 
             </div>
 
+            <!-- Description -->
+
             <div class="col-md-12">
 
                 <div class="form-group">
@@ -51,6 +55,102 @@
                         name="description"
                         placeholder="Enter Description"
                         rows="5">{{ $trackingtitle->description }}</textarea>
+
+                </div>
+
+            </div>
+
+            <!-- Image 1 -->
+
+            <div class="col-md-6">
+
+                <div class="form-group">
+
+                    <label>Image 1</label>
+
+                    <input type="file"
+                        class="form-control"
+                        name="image_1"
+                        accept="image/jpeg,image/png,image/webp">
+
+                    @if ($trackingtitle->image_1)
+                        <img src="{{ asset($trackingtitle->image_1) }}"
+                            width="120"
+                            class="mt-2"
+                            alt="Image 1">
+                    @endif
+
+                </div>
+
+            </div>
+
+            <!-- Image 2 -->
+
+            <div class="col-md-6">
+
+                <div class="form-group">
+
+                    <label>Image 2</label>
+
+                    <input type="file"
+                        class="form-control"
+                        name="image_2"
+                        accept="image/jpeg,image/png,image/webp">
+
+                    @if ($trackingtitle->image_2)
+                        <img src="{{ asset($trackingtitle->image_2) }}"
+                            width="120"
+                            class="mt-2"
+                            alt="Image 2">
+                    @endif
+
+                </div>
+
+            </div>
+
+            <!-- Image 3 -->
+
+            <div class="col-md-6">
+
+                <div class="form-group">
+
+                    <label>Image 3</label>
+
+                    <input type="file"
+                        class="form-control"
+                        name="image_3"
+                        accept="image/jpeg,image/png,image/webp">
+
+                    @if ($trackingtitle->image_3)
+                        <img src="{{ asset($trackingtitle->image_3) }}"
+                            width="120"
+                            class="mt-2"
+                            alt="Image 3">
+                    @endif
+
+                </div>
+
+            </div>
+
+            <!-- Image 4 -->
+
+            <div class="col-md-6">
+
+                <div class="form-group">
+
+                    <label>Image 4</label>
+
+                    <input type="file"
+                        class="form-control"
+                        name="image_4"
+                        accept="image/jpeg,image/png,image/webp">
+
+                    @if ($trackingtitle->image_4)
+                        <img src="{{ asset($trackingtitle->image_4) }}"
+                            width="120"
+                            class="mt-2"
+                            alt="Image 4">
+                    @endif
 
                 </div>
 

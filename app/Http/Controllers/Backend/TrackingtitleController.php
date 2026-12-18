@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Trackingtitle;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\File;
 
 class TrackingtitleController extends Controller
 {
@@ -29,6 +30,30 @@ class TrackingtitleController extends Controller
 
         return DataTables::of($data)
 
+            ->editColumn('image_1', function ($row) {
+                return $row->image_1
+                    ? '<img width="70" src="' . asset($row->image_1) . '">'
+                    : '';
+            })
+
+            ->editColumn('image_2', function ($row) {
+                return $row->image_2
+                    ? '<img width="70" src="' . asset($row->image_2) . '">'
+                    : '';
+            })
+
+            ->editColumn('image_3', function ($row) {
+                return $row->image_3
+                    ? '<img width="70" src="' . asset($row->image_3) . '">'
+                    : '';
+            })
+
+            ->editColumn('image_4', function ($row) {
+                return $row->image_4
+                    ? '<img width="70" src="' . asset($row->image_4) . '">'
+                    : '';
+            })
+
             ->addColumn('action', function ($row) {
 
                 $btn = '';
@@ -39,21 +64,30 @@ class TrackingtitleController extends Controller
                     <i class="fa-solid fa-pencil"></i>
                 </a>';
 
-                $btn .= '<a title="Delete this item."
-                    class="ml-2 deleteBtn btn btn-sm btn-danger ms-1"
-                    data-url="/admin/trackingtitle/' . $row->id . '">
-                    <i class="fa fa-trash" aria-hidden="true"></i>
-                </a>';
+                // $btn .= '<a title="Delete this item."
+                //     class="ml-2 deleteBtn btn btn-sm btn-danger ms-1"
+                //     data-url="/admin/trackingtitle/' . $row->id . '">
+                //     <i class="fa fa-trash" aria-hidden="true"></i>
+                // </a>';
 
                 return $btn;
             })
 
-            ->rawColumns(['action', 'title', 'description'])
+            ->rawColumns([
+                'image_1',
+                'image_2',
+                'image_3',
+                'image_4',
+                'title',
+                'description',
+                'action'
+            ])
+
             ->make(true);
     }
 
     /**
-     * Show create form.
+     * Create.
      */
     public function create()
     {
@@ -61,7 +95,7 @@ class TrackingtitleController extends Controller
     }
 
     /**
-     * Store new record.
+     * Store.
      */
     public function store(Request $request)
     {
@@ -79,6 +113,18 @@ class TrackingtitleController extends Controller
             'description',
         ]);
 
+        // Upload images
+        foreach (['image_1', 'image_2', 'image_3', 'image_4'] as $image) {
+
+            if ($request->hasFile($image)) {
+                $data[$image] = $this->fileUpload(
+                    $request,
+                    $image,
+                    '/uploads/trackingtitle/'
+                );
+            }
+        }
+
         $trackingtitle = Trackingtitle::create($data);
 
         return response()->json([
@@ -90,7 +136,7 @@ class TrackingtitleController extends Controller
     }
 
     /**
-     * Display specified record.
+     * Show.
      */
     public function show(string $id)
     {
@@ -98,7 +144,7 @@ class TrackingtitleController extends Controller
     }
 
     /**
-     * Edit record.
+     * Edit.
      */
     public function edit(string $id)
     {
@@ -111,7 +157,7 @@ class TrackingtitleController extends Controller
     }
 
     /**
-     * Update record.
+     * Update.
      */
     public function update(Request $request, string $id)
     {
@@ -131,6 +177,28 @@ class TrackingtitleController extends Controller
             'description',
         ]);
 
+        // Update images
+        foreach (['image_1', 'image_2', 'image_3', 'image_4'] as $image) {
+
+            if ($request->hasFile($image)) {
+
+                // Delete old image
+                if (
+                    $trackingtitle->$image &&
+                    File::exists(public_path($trackingtitle->$image))
+                ) {
+                    File::delete(public_path($trackingtitle->$image));
+                }
+
+                // Upload new image
+                $data[$image] = $this->fileUpload(
+                    $request,
+                    $image,
+                    '/uploads/trackingtitle/'
+                );
+            }
+        }
+
         $trackingtitle->update($data);
 
         return response()->json([
@@ -142,11 +210,22 @@ class TrackingtitleController extends Controller
     }
 
     /**
-     * Delete record.
+     * Delete.
      */
     public function destroy(string $id)
     {
         $trackingtitle = Trackingtitle::findOrFail($id);
+
+        // Delete all uploaded images
+        foreach (['image_1', 'image_2', 'image_3', 'image_4'] as $image) {
+
+            if (
+                $trackingtitle->$image &&
+                File::exists(public_path($trackingtitle->$image))
+            ) {
+                File::delete(public_path($trackingtitle->$image));
+            }
+        }
 
         $trackingtitle->delete();
 
@@ -167,7 +246,36 @@ class TrackingtitleController extends Controller
             [
                 'title'       => 'nullable|string',
                 'description' => 'nullable|string',
+
+                'image_1' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+                'image_2' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+                'image_3' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+                'image_4' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             ]
         );
+    }
+
+    /**
+     * Image upload.
+     */
+    protected function fileUpload($request, $file_name, $folder)
+    {
+        if (!$request->hasFile($file_name)) {
+            return null;
+        }
+
+        $file = $request->file($file_name);
+
+        $extension = strtolower($file->getClientOriginalExtension());
+
+        $filename = uniqid() . '_' . time() . '.' . $extension;
+
+        if (!file_exists(public_path($folder))) {
+            mkdir(public_path($folder), 0777, true);
+        }
+
+        $file->move(public_path($folder), $filename);
+
+        return $folder . $filename;
     }
 }

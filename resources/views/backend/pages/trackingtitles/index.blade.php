@@ -22,13 +22,13 @@
                     </h1>
                 </div>
 
-                <div class="col-md-6 text-end">
+                <!-- <div class="col-md-6 text-end">
                     <button class="btn btn-sm btn-primary"
                         data-bs-toggle="modal"
                         data-bs-target="#CreateModalOpen">
                         Add New
                     </button>
-                </div>
+                </div> -->
 
             </div>
 
@@ -42,6 +42,10 @@
                     <tr>
                         <th>Title</th>
                         <th>Description</th>
+                        <th>Image 1</th>
+                        <th>Image 2</th>
+                        <th>Image 3</th>
+                        <th>Image 4</th>
                         <th class="action_column">Action</th>
                     </tr>
                 </thead>
@@ -69,14 +73,6 @@
                     className: 'action_column_td'
                 }],
 
-                buttons: [
-                    'print',
-                    'copy',
-                    'excel',
-                    'csv',
-                    'pdf'
-                ],
-
                 ajax: {
                     url: "{{ route('admin.trackingtitle.list') }}",
                     type: 'GET'
@@ -92,6 +88,30 @@
                     {
                         data: 'description',
                         name: 'description'
+                    },
+
+                    {
+                        data: 'image_1',
+                        name: 'image_1',
+                        orderable: false
+                    },
+
+                    {
+                        data: 'image_2',
+                        name: 'image_2',
+                        orderable: false
+                    },
+
+                    {
+                        data: 'image_3',
+                        name: 'image_3',
+                        orderable: false
+                    },
+
+                    {
+                        data: 'image_4',
+                        name: 'image_4',
+                        orderable: false
                     },
 
                     {

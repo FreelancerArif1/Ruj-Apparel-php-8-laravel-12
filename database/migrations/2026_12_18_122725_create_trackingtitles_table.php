@@ -13,7 +13,10 @@ return new class extends Migration
 
             $table->longText('title')->nullable();
             $table->longText('description')->nullable();
-
+            $table->string('image_1', 256)->nullable();
+            $table->string('image_2', 256)->nullable();
+            $table->string('image_3', 256)->nullable();
+            $table->string('image_4', 256)->nullable();
             $table->timestamps();
         });
     }
