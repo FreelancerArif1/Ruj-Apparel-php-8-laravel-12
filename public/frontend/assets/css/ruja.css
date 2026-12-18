@@ -1465,6 +1465,14 @@ justify-content: flex-start;
     color: #5b636a;
     max-width: 780px;
     text-align: justify;
+    margin: 0;
+}
+.strengths-description p, .strengths-feature-content p{
+    text-align: justify;
+    margin: 0;
+}
+#strengths-description, #strengths-description p{
+    margin: 0;
 }
 /* ==============================STRENGTHS SLIDER End======================= */
 

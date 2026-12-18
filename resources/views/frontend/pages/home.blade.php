@@ -432,154 +432,135 @@
 
 
 <!-- ========== Strengths Start========== -->
-@php
-    $strengthsItems = [
-        [
-            'title' => 'Quality',
-            'subtitle' => 'OUR STRENGTHS',
-            'description' => 'Precision in every stitch, from pattern to production. We maintain high standards throughout every stage of manufacturing.',
-            'image' => asset('/uploads/strengths/1.jpg'),
-            'icon' => 'bi-patch-check',
-            'button' => 'LEARN MORE',
-            'link' => '#quality',
-        ],
-        [
-            'title' => 'Innovation',
-            'subtitle' => 'OUR STRENGTHS',
-            'description' => 'We constantly explore new fabrics, washes, and techniques through our multi-sourcing network. By placing our Design and Graphics teams in Dhaka, we stay close to production—pushing innovation in real-time. Our customers especially value our expertise in denim.',
-            'image' => asset('/uploads/strengths/2.jpg'),
-            'icon' => 'bi-lightbulb',
-            'button' => 'LEARN MORE',
-            'link' => '#innovation',
-        ],
-        [
-            'title' => 'Compliance',
-            'subtitle' => 'OUR STRENGTHS',
-            'description' => 'Upholding ethical practices and global standards to protect people and build lasting trust. We ensure responsible manufacturing across our supply chain.',
-            'image' => asset('/uploads/strengths/3.jpg'),
-            'icon' => 'bi-shield-check',
-            'button' => 'LEARN MORE',
-            'link' => '#compliance',
-        ],
-        [
-            'title' => 'Sustainability',
-            'subtitle' => 'OUR STRENGTHS',
-            'description' => 'We believe in responsible production, sustainable materials, and building a better future for the apparel industry.',
-            'image' => asset('/uploads/strengths/11.jpg'),
-            'icon' => 'bi-globe',
-            'button' => 'LEARN MORE',
-            'link' => '#sustainability',
-        ],
-    ];
-@endphp
-
-@php
-    $sampleStrengthHeader = (object) [
-        'eyebrow' => 'OUR STRENGTHS',
-        'title_start' => 'Quality.',
-        'title_highlight' => 'Innovation.',
-        'title_end' => 'Compliance.',
-        'description' => 'At DSL, our strengths are built on a commitment to dependable quality, continuous innovation, and responsible compliance. From precise product development to ethical sourcing and global production standards, we ensure every garment is created with care, consistency, and confidence.',
-    ];
-
-    $headerData = $strengthHeader ?? $sampleStrengthHeader;
-@endphp
 <section class="strengths-section section_top_bottom bg-light">
 
     <div class="container">
       <div class="row">
           <div class="row strengths-header-section">
-              <div class="col-12 col-lg-10 col-xl-9">
+              <div class="col-12 col-lg-10 col-xl-9 pb-4">
                   <div class="strengths-eyebrow">
                       <span class="strengths-eyebrow-line" aria-hidden="true"></span>
-                      <span>{{ $headerData->eyebrow }}</span>
+                      <span>OUR STRENGTHS</span>
                   </div>
 
                   <h2 class="strengths-title">
-                      {{ $headerData->title_start }}
-                      <span class="strengths-title-italic">{{ $headerData->title_highlight }}</span>
-                      {{ $headerData->title_end }}
+                      {!! $strength->title??'Quality. Innovation. Compliance.' !!}
                   </h2>
 
-                  <p class="strengths-description mb-5">
-                      {{ $headerData->description }}
+                  <p class="strengths-description">
+                      {!! $strength->description !!}
                   </p>
               </div>
           </div>
       </div>
 
-      <div class="row"> 
-        <div class="strengths-layout">
-            {{-- LEFT CARD --}}
-            <div class="strengths-peek" data-position="left">
-                <img src="" alt="">
-                <div class="strengths-peek-overlay"></div>
-                <div class="strengths-peek-content">
-                    <h4></h4>
-                    <p></p>
-                    <a href="#" class="strengths-peek-link">
-                        <i class="bi bi-arrow-up-right"></i>
-                    </a>
+
+        @php
+            $total = $strengthsliders->count();
+
+            $leftSlider = $total > 0 ? $strengthsliders->get(0) : null;
+            $centerSlider = $total > 1 ? $strengthsliders->get(1) : $strengthsliders->get(0);
+            $rightSlider = $total > 2 ? $strengthsliders->get(2) : null;
+        @endphp
+
+        <div class="row">
+
+            <div class="strengths-layout">
+
+                {{-- LEFT CARD --}}
+                <div class="strengths-peek" data-position="left">
+                    <img src="{{ $leftSlider ? asset($leftSlider->image) : '' }}" alt="">
+
+                    <div class="strengths-peek-overlay"></div>
+
+                    <div class="strengths-peek-content">
+                        <h4>{{ $leftSlider->title ?? '' }}</h4>
+                        <p>{{ $leftSlider ? Str::limit(strip_tags($leftSlider->description), 100) : '' }}</p>
+
+                        <a href="{{ $leftSlider->link ?? '#' }}" class="strengths-peek-link">
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </div>
                 </div>
-            </div>
 
-            {{-- CENTER CARD --}}
-            <div class="strengths-feature">
 
-                <div class="strengths-feature-image">
-                    <img id="strengths-image" src="" alt="">
-                </div>
+                {{-- CENTER CARD --}}
+                <div class="strengths-feature">
 
-                <div class="strengths-feature-content">
-
-                    <div class="strengths-icon">
-                        <i id="strengths-icon"></i>
+                    <div class="strengths-feature-image">
+                        <img
+                            id="strengths-image"
+                            src="{{ $centerSlider ? asset($centerSlider->image) : '' }}"
+                            alt=""
+                        >
                     </div>
 
-                    <span class="strengths-subtitle">OUR STRENGTHS</span>
+                    <div class="strengths-feature-content">
 
-                    <h2 id="strengths-title"></h2>
+                        <div class="strengths-icon" id="strengths-icon">
+                            {!! $centerSlider->icon ?? '' !!}
+                        </div>
 
-                    <div class="strengths-line"></div>
+                        <span class="strengths-subtitle">OUR STRENGTHS</span>
 
-                    <p id="strengths-description"></p>
+                        <h2 id="strengths-title">
+                            {{ $centerSlider->title ?? '' }}
+                        </h2>
 
-                    <a id="strengths-link" href="#" class="strengths-button">
-                        LEARN MORE
-                        <i class="bi bi-arrow-up-right"></i>
-                    </a>
+                        <div class="strengths-line"></div>
 
+                        <div id="strengths-description">
+                            {!! $centerSlider->description ?? '' !!}
+                        </div>
+
+                        <a id="strengths-link"
+                        href="{{ $centerSlider->link ?? '#' }}"
+                        class="strengths-button">
+                            LEARN MORE
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
                 </div>
+
+
+                {{-- RIGHT CARD --}}
+                <div class="strengths-peek" data-position="right">
+                    <img src="{{ $rightSlider ? asset($rightSlider->image) : '' }}" alt="">
+
+                    <div class="strengths-peek-overlay"></div>
+
+                    <div class="strengths-peek-content">
+                        <h4>{{ $rightSlider->title ?? '' }}</h4>
+                        <p>{{ $rightSlider ? Str::limit(strip_tags($rightSlider->description), 100) : '' }}</p>
+
+                        <a href="{{ $rightSlider->link ?? '#' }}" class="strengths-peek-link">
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+
             </div>
 
-            {{-- RIGHT CARD --}}
-            <div class="strengths-peek" data-position="right">
-                <img src="" alt="">
-                <div class="strengths-peek-overlay"></div>
-                <div class="strengths-peek-content">
-                    <h4></h4>
-                    <p></p>
-                    <a href="#" class="strengths-peek-link">
-                        <i class="bi bi-arrow-up-right"></i>
-                    </a>
-                </div>
+
+            {{-- CONTROLS --}}
+            <div class="strengths-controls">
+
+                <button type="button" class="strengths-prev">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <div class="strengths-pagination"></div>
+
+                <button type="button" class="strengths-next">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
             </div>
 
         </div>
-        <div class="strengths-controls">
 
-            <button type="button" class="strengths-prev">
-                <i class="bi bi-chevron-left"></i>
-            </button>
 
-            <div class="strengths-pagination"></div>
-
-            <button type="button" class="strengths-next">
-                <i class="bi bi-chevron-right"></i>
-            </button>
-
-        </div>
-      </div>
 
     </div>
 </section>
@@ -2009,18 +1990,19 @@
         </div>
     </section> -->
 
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-    const items = @json($strengthsItems);
+    const items = @json($strengthsliders->values());
 
-    let currentIndex = 1;
+    if (!items.length) return;
+
+    let currentIndex = 1 < items.length ? 1 : 0;
 
     const centerImage = document.getElementById('strengths-image');
     const centerTitle = document.getElementById('strengths-title');
     const centerDescription = document.getElementById('strengths-description');
-    const centerIcon = document.getElementById('strengths-icon');
-    const centerLink = document.getElementById('strengths-link');
 
     const leftCard = document.querySelector(
         '.strengths-peek[data-position="left"]'
@@ -2031,6 +2013,9 @@ document.addEventListener('DOMContentLoaded', function () {
     );
 
     const pagination = document.querySelector('.strengths-pagination');
+
+    const nextButton = document.querySelector('.strengths-next');
+    const prevButton = document.querySelector('.strengths-prev');
 
     // Create pagination
     items.forEach((item, index) => {
@@ -2055,12 +2040,15 @@ document.addEventListener('DOMContentLoaded', function () {
     // Update side cards
     function updateSideCard(card, item) {
 
+        if (!card || !item) return;
+
         card.querySelector('img').src = item.image;
         card.querySelector('img').alt = item.title;
 
         card.querySelector('h4').textContent = item.title;
-        card.querySelector('p').textContent = item.description;
-        card.querySelector('a').href = item.link;
+        card.querySelector('p').textContent = item.description
+            ? item.description.replace(/<[^>]*>/g, '').substring(0, 100)
+            : '';
 
     }
 
@@ -2074,19 +2062,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const centerItem = items[currentIndex];
 
-        // Center card
+        // Center card image
         centerImage.style.opacity = '0';
 
         setTimeout(() => {
+
             centerImage.src = centerItem.image;
             centerImage.alt = centerItem.title;
+
             centerImage.style.opacity = '1';
+
         }, 150);
 
+        // Center content
         centerTitle.textContent = centerItem.title;
-        centerDescription.textContent = centerItem.description;
-        centerIcon.className = 'bi ' + centerItem.icon;
-        centerLink.href = centerItem.link;
+
+        // Preserve HTML formatting in the database description
+        // centerDescription.innerHTML = centerItem.description || '';
 
         // Left and right cards
         updateSideCard(leftCard, items[leftIndex]);
@@ -2094,38 +2086,48 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Pagination
         bullets.forEach((bullet, index) => {
+
             bullet.classList.toggle(
                 'swiper-pagination-bullet-active',
                 index === currentIndex
             );
+
         });
 
     }
 
-    // Next
-    document.querySelector('.strengths-next').addEventListener('click', function () {
+    // Next button
+    if (nextButton) {
 
-        currentIndex = (currentIndex + 1) % items.length;
+        nextButton.addEventListener('click', function () {
 
-        updateStrengths();
+            currentIndex = (currentIndex + 1) % items.length;
 
-    });
+            updateStrengths();
 
-    // Previous
-    document.querySelector('.strengths-prev').addEventListener('click', function () {
+        });
 
-        currentIndex = (currentIndex - 1 + items.length) % items.length;
+    }
 
-        updateStrengths();
+    // Previous button
+    if (prevButton) {
 
-    });
+        prevButton.addEventListener('click', function () {
+
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+
+            updateStrengths();
+
+        });
+
+    }
 
     // Initial rendering
     updateStrengths();
 
 });
-
 </script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const swiperEl = document.querySelector('.rujaHeroSwiper');

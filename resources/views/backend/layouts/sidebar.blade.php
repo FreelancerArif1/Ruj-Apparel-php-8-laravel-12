@@ -438,7 +438,10 @@
                         </div>
                     </li>
                 @endif
-                @if (Helper::hasRight('service.view'))
+
+
+                <!====================Tracking Start===========================>
+                @if (Helper::hasRight('orderservice.view'))
                     <li class="nav-item">
                         <a data-bs-toggle="collapse" href="#tracking"
                             aria-expanded="@if (Route::is('service.index')) true @else false @endif">
@@ -490,7 +493,7 @@
                         </div>
                     </li>
                 @endif
-
+                <!====================Tracking End===========================>
 
 
                 @if (Helper::hasRight('career.view'))
@@ -509,6 +512,59 @@
                         </a>
                     </li>
                 @endif
+
+                <!====================Strength Start===========================>
+                @if (Helper::hasRight('strength.view'))
+                    <li class="nav-item">
+                        <a data-bs-toggle="collapse" href="#strength"
+                            aria-expanded="@if (Route::is('service.index')) true @else false @endif">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Strengths') }}</p>
+                            <span class="caret"></span>
+                        </a>
+                        <div class="collapse @if (
+                        
+                        Route::is('strength.index') ||
+                        Route::is('strengthslider.index')
+                        
+                        ) show @endif" id="strength">
+                            <ul class="nav nav-collapse">
+                                
+                                 @if (Helper::hasRight('strength.view'))
+                                    <li class="{{ Route::is('strength.index') ? 'active' : '' }}">
+                                        <a href="{{ route('strength.index') }}">
+                                            <span class="sub-item">{{ trans('Title and Description') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+                               @if (Helper::hasRight('strengthslider.view'))
+                                    <li class="{{ Route::is('strengthslider.index') ? 'active' : '' }}">
+                                        <a href="{{ route('strengthslider.index') }}">
+                                            <span class="sub-item">{{ trans('Strength Slider') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                              <!-- @if (Helper::hasRight('ordertracking.view'))
+                                    <li class="{{ Route::is('ordertracking.index') ? 'active' : '' }}">
+                                        <a href="{{ route('ordertracking.index') }}">
+                                            <span class="sub-item">{{ trans('Order Tracking') }}</span>
+                                        </a>
+                                    </li>
+                                @endif 
+                              @if (Helper::hasRight('orderservice.view'))
+                                    <li class="{{ Route::is('orderservice.index') ? 'active' : '' }}">
+                                        <a href="{{ route('orderservice.index') }}">
+                                            <span class="sub-item">{{ trans('Order Service') }}</span>
+                                        </a>
+                                    </li>
+                                @endif  -->
+                                
+                            </ul>
+                        </div>
+                    </li>
+                @endif
+                <!====================Strength End===========================>
 
 
 
