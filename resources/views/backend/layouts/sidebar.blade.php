@@ -446,7 +446,13 @@
                             <p class="ms-4">{{ trans('Live Tracking') }}</p>
                             <span class="caret"></span>
                         </a>
-                        <div class="collapse @if (Route::is('trackingtitle.index')) show @endif" id="tracking">
+                        <div class="collapse @if (
+                        
+                        Route::is('trackingtitle.index') ||
+                        Route::is('ordertracking.index') ||
+                        Route::is('trackingimage.index')
+                        
+                        ) show @endif" id="tracking">
                             <ul class="nav nav-collapse">
                                 
                                  @if (Helper::hasRight('trackingtitle.view'))
@@ -457,20 +463,20 @@
                                     </li>
                                 @endif
 
-                               <!-- @if (Helper::hasRight('servicecategory.view'))
-                                    <li class="{{ Route::is('servicecategory.index') ? 'active' : '' }}">
-                                        <a href="{{ route('servicecategory.index') }}">
-                                            <span class="sub-item">{{ trans('Service Category') }}</span>
+                               @if (Helper::hasRight('trackingimage.view'))
+                                    <li class="{{ Route::is('trackingimage.index') ? 'active' : '' }}">
+                                        <a href="{{ route('trackingimage.index') }}">
+                                            <span class="sub-item">{{ trans('Tracking Image') }}</span>
                                         </a>
                                     </li>
                                 @endif
-                                @if (Helper::hasRight('servietitle.view'))
-                                    <li class="{{ Route::is('servietitles.index') ? 'active' : '' }}">
-                                        <a href="{{ route('servietitles.index') }}">
-                                            <span class="sub-item">{{ trans('Service Title') }}</span>
+                              @if (Helper::hasRight('ordertracking.view'))
+                                    <li class="{{ Route::is('ordertracking.index') ? 'active' : '' }}">
+                                        <a href="{{ route('ordertracking.index') }}">
+                                            <span class="sub-item">{{ trans('Order Tracking') }}</span>
                                         </a>
                                     </li>
-                                @endif -->
+                                @endif 
 
                                 
                             </ul>

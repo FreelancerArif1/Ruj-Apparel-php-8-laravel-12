@@ -777,6 +777,7 @@ justify-content: flex-start;
     overflow: hidden;
 }
 
+
 .order-progress-fill {
     height: 100%;
     background-color: #f69520;
@@ -854,7 +855,9 @@ justify-content: flex-start;
         max-width: 20%;
     }
 }
-
+.order-highlights-col p{
+    text-align: justify;
+}
 .order-highlights-item {
     display: flex;
     flex-direction: column;
@@ -896,6 +899,10 @@ justify-content: flex-start;
     color: #8c959e;
     max-width: 210px;
     margin: 0;
+}
+.mymodal p{
+    text-align: justify;
+    padding-top: 20px;
 }
 .complete_visibility{
     padding-top: 50px;

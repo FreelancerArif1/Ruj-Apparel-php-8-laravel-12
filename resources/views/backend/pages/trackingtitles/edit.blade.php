@@ -62,7 +62,7 @@
 
             <!-- Image 1 -->
 
-            <div class="col-md-6">
+            <div class="col-md-4">
 
                 <div class="form-group">
 
@@ -83,10 +83,32 @@
                 </div>
 
             </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 1 Title</label>
+                    <input type="text"
+                        class="form-control"
+                        name="image_1_title"
+                        value="{{ $trackingtitle->image_1_title }}"
+                        placeholder="Enter Image 1 Title">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 1 Description</label>
+                    <textarea
+                        class="form-control"
+                        name="image_1_descripton"
+                        rows="3"
+                        placeholder="Enter Image 1 Description">{{ $trackingtitle->image_1_descripton }}</textarea>
+                </div>
+            </div>
+
 
             <!-- Image 2 -->
 
-            <div class="col-md-6">
+            <div class="col-md-4">
 
                 <div class="form-group">
 
@@ -107,10 +129,31 @@
                 </div>
 
             </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 2 Title</label>
+                    <input type="text"
+                        class="form-control"
+                        name="image_2_title"
+                        value="{{ $trackingtitle->image_2_title }}"
+                        placeholder="Enter Image 2 Title">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 2 Description</label>
+                    <textarea
+                        class="form-control"
+                        name="image_2_descripton"
+                        rows="3"
+                        placeholder="Enter Image 2 Description">{{ $trackingtitle->image_2_descripton }}</textarea>
+                </div>
+            </div>
 
             <!-- Image 3 -->
 
-            <div class="col-md-6">
+            <div class="col-md-4">
 
                 <div class="form-group">
 
@@ -131,10 +174,32 @@
                 </div>
 
             </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 3 Title</label>
+                    <input type="text"
+                        class="form-control"
+                        name="image_3_title"
+                        value="{{ $trackingtitle->image_3_title }}"
+                        placeholder="Enter Image 3 Title">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 3 Description</label>
+                    <textarea
+                        class="form-control"
+                        name="image_3_descripton"
+                        rows="3"
+                        placeholder="Enter Image 3 Description">{{ $trackingtitle->image_3_descripton }}</textarea>
+                </div>
+            </div>
+
 
             <!-- Image 4 -->
 
-            <div class="col-md-6">
+            <div class="col-md-4">
 
                 <div class="form-group">
 
@@ -155,6 +220,33 @@
                 </div>
 
             </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 4 Title</label>
+                    <input type="text"
+                        class="form-control"
+                        name="image_4_title"
+                        value="{{ $trackingtitle->image_4_title }}"
+                        placeholder="Enter Image 4 Title">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Image 4 Description</label>
+                    <textarea
+                        class="form-control"
+                        name="image_4_descripton"
+                        rows="3"
+                        placeholder="Enter Image 4 Description">{{ $trackingtitle->image_4_descripton }}</textarea>
+                </div>
+            </div>
+
+
+
+
+
+
 
         </div>
 
@@ -162,7 +254,8 @@
 
     <div class="modal-footer">
 
-        <button type="submit" id="EditFormSubmitBtn"
+        <button type="submit"
+            id="EditFormSubmitBtn"
             class="btn btn-sm btn-primary">
             Update
         </button>

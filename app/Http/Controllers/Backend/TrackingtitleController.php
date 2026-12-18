@@ -30,29 +30,7 @@ class TrackingtitleController extends Controller
 
         return DataTables::of($data)
 
-            ->editColumn('image_1', function ($row) {
-                return $row->image_1
-                    ? '<img width="70" src="' . asset($row->image_1) . '">'
-                    : '';
-            })
-
-            ->editColumn('image_2', function ($row) {
-                return $row->image_2
-                    ? '<img width="70" src="' . asset($row->image_2) . '">'
-                    : '';
-            })
-
-            ->editColumn('image_3', function ($row) {
-                return $row->image_3
-                    ? '<img width="70" src="' . asset($row->image_3) . '">'
-                    : '';
-            })
-
-            ->editColumn('image_4', function ($row) {
-                return $row->image_4
-                    ? '<img width="70" src="' . asset($row->image_4) . '">'
-                    : '';
-            })
+       
 
             ->addColumn('action', function ($row) {
 

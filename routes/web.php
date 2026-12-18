@@ -34,6 +34,12 @@ use App\Http\Controllers\Backend\AboutcountController;
 use App\Http\Controllers\Backend\WorldclasspartnersController;
 use App\Http\Controllers\Backend\ServietitleController;
 use App\Http\Controllers\Backend\TrackingtitleController;
+use App\Http\Controllers\Backend\TrackingimageController;
+use App\Http\Controllers\Backend\OrderTrackingController;
+
+
+
+
 
 Route::get('/store-cache', function () {
     try {
@@ -170,7 +176,13 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/servietitles-list', [ServietitleController::class, 'list'])->name('admin.servietitles.list');
     Route::resource('trackingtitle', TrackingtitleController::class);
     Route::get('/trackingtitle-list', [TrackingtitleController::class, 'list'])->name('admin.trackingtitle.list');
-
+    Route::resource('trackingimage', TrackingimageController::class);
+    Route::get('/trackingimage-list', [TrackingimageController::class, 'list'])->name('admin.trackingimage.list');
+    Route::resource('ordertracking', OrderTrackingController::class);
+    Route::get('/ordertracking-list', [
+        OrderTrackingController::class,
+        'list'
+    ])->name('admin.ordertracking.list');
 
 
 

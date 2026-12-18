@@ -42,10 +42,6 @@
                     <tr>
                         <th>Title</th>
                         <th>Description</th>
-                        <th>Image 1</th>
-                        <th>Image 2</th>
-                        <th>Image 3</th>
-                        <th>Image 4</th>
                         <th class="action_column">Action</th>
                     </tr>
                 </thead>
@@ -88,30 +84,6 @@
                     {
                         data: 'description',
                         name: 'description'
-                    },
-
-                    {
-                        data: 'image_1',
-                        name: 'image_1',
-                        orderable: false
-                    },
-
-                    {
-                        data: 'image_2',
-                        name: 'image_2',
-                        orderable: false
-                    },
-
-                    {
-                        data: 'image_3',
-                        name: 'image_3',
-                        orderable: false
-                    },
-
-                    {
-                        data: 'image_4',
-                        name: 'image_4',
-                        orderable: false
                     },
 
                     {

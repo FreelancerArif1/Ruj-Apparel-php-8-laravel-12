@@ -8,6 +8,7 @@
 <section class="ruja-hero-section position-relative overflow-hidden">
  <div class="swiper rujaHeroSwiper h-100">
     <div class="swiper-wrapper">
+      @if(!empty($sliders) && count($sliders) > 0)
       @foreach($sliders as $index => $slider)
       <div class="swiper-slide ruja-hero-slide position-relative">
 
@@ -43,7 +44,7 @@
           </div>
 
           <div class="row g-4 pt-4 mt-2 border-top border-dark border-opacity-10">
-            @if ($statistics)
+            @if(!empty($statistics) && count($statistics) > 0)
             @foreach($statistics as $index => $statistic)
             <div class="col-2 col-md-2">
               <div class="ruja-stat-number">{{ $statistic->counting }}</div>
@@ -55,6 +56,7 @@
         </div>
       </div>
       @endforeach
+      @endif
     </div>
 
     <div class="swiper-button-prev ruja-swiper-nav" aria-label="Previous slide">
@@ -79,12 +81,14 @@
   <div class="container-fluid px-0">
     <div class="swiper capability-ticker-swiper">
       <div class="swiper-wrapper align-items-center">
+        @if(!empty($textsliders) && count($textsliders) > 0)
         @foreach ($textsliders as $textslider)
         <div class="swiper-slide w-auto d-flex align-items-center">
           <span class="capability-dot" aria-hidden="true">&bull;</span>
           <span class="capability-label text-uppercase text-white fw-semibold">{{ $textslider->title }}</span>
         </div>
         @endforeach
+        @endif
       </div>
     </div>
   </div>
@@ -153,6 +157,7 @@
 
 
     <div class="row g-4" id="solutionsGrid2">
+      @if(!empty($services) && count($services) > 0)
       @foreach($services as $service)
       <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
         <a href="/service/{{ $service->slug }}">
@@ -165,9 +170,11 @@
         </a>
       </div>
       @endforeach
+      @endif
     </div>
 
     <div class="row g-4" id="solutionsGrid3">
+      @if(!empty($services) && count($services) > 0)
       @foreach($services as $service)
       <div class="col-6 col-md-4 col-lg-4 col-xl-2 service_single">
         <div class="service_single2" data-bs-toggle="modal" data-bs-target="#serviceModal{{ $service->id }}" style="cursor: pointer;">
@@ -198,6 +205,7 @@
       </div>
       <!-- Dynamic Bootstrap Modal End-->
       @endforeach
+      @endif
     </div>
 
   </div>
@@ -207,69 +215,7 @@
 
 
 <!-- ========== Order Start========== -->
-@php
-$sampleOrder = (object) [
-'code' => '21045',
-'status' => 'In Production',
-'product' => 'Hoodie (Fleece)',
-'fabric' => '100% Cotton Fleece',
-'color' => 'Black',
-'size' => 'S, M, L, XL, XXL',
-'delivery_date' => 'May 22, 2026',
-'stage_index' => 4, // 0 = Confirmed, 1 = Cutting, 2 = Stitching, 3 = Finishing, 4 = QC Check, 5 = Packing, 6 = Shipped
-'progress_percent' => 65,
-'updated_label' => 'May 22, 2025',
-'thumbnail' => asset('/uploads/order/1.jpg'),
-'track_url' => '#',
-];
 
-$sampleFeedImages = collect([
-(object) ['id'=> '1', 'image' => asset('/uploads/order/7.jpg'), 'caption' => 'Production feed 1', 'description' => 'description description description A'],
-(object) ['id'=> '2', 'image' => asset('/uploads/order/2.jpg'), 'caption' => 'Production feed 2', 'description' => 'description description description B'],
-(object) ['id'=> '3', 'image' => asset('/uploads/order/3.jpg'), 'caption' => 'Production feed 3', 'description' => 'description description description C'],
-(object) ['id'=> '4', 'image' => asset('/uploads/order/4.jpg'), 'caption' => 'Production feed 4', 'description' => 'description description description D'],
-(object) ['id'=> '5', 'image' => asset('/uploads/order/5.jpg'), 'caption' => 'Production feed 5', 'description' => 'description description description E'],
-(object) ['id'=> '6', 'image' => asset('/uploads/order/6.jpg'), 'caption' => 'Production feed 6', 'description' => 'description description description F'],
-]);
-
-$currentOrder = $order ?? $sampleOrder;
-$currentFeed = $feedImages ?? $sampleFeedImages;
-
-$stages = ['Confirmed', 'Cutting', 'Stitching', 'Finishing', 'QC Check', 'Packing', 'Shipped'];
-$currentStageIndex = $currentOrder->stage_index ?? 4;
-$progressPercent = $currentOrder->progress_percent ?? 65;
-@endphp
-@php
-    $sampleHighlights = collect([
-        (object) [
-            'icon' => 'fa-eye',
-            'title' => 'COMPLETE VISIBILITY',
-            'subtitle' => 'Real-time updates, complete transparency.',
-        ],
-        (object) [
-            'icon' => 'fa-shield',
-            'title' => 'TOTAL TRANSPARENCY',
-            'subtitle' => 'No surprises, just trusted partnerships.',
-        ],
-        (object) [
-            'icon' => 'fa-clock-o',
-            'title' => 'ON-TIME DELIVERY',
-            'subtitle' => 'Reliable timelines, every time.',
-        ],
-        (object) [
-            'icon' => 'fa-lock',
-            'title' => 'DATA SECURITY',
-            'subtitle' => 'Your data is safe with us.',
-        ],
-        (object) [
-            'icon' => 'fa-bolt',
-            'title' => 'SMART INTEGRATION',
-            'subtitle' => 'Seamless systems, smarter business.',
-        ],
-    ]);
-
-    $currentHighlights = $highlights ?? $sampleHighlights;
-@endphp
 <section id="order_section" class="order-section section_top_bottom">
   <div class="container">
     <div class="row align-items-start">
@@ -292,64 +238,123 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
         </a>
       </div>
 
-      <div class="col-12 col-lg-4">
-        <div class="order-card">
-          <div class="order-card-header d-flex justify-content-between align-items-start gap-3">
-            <div>
-              <h3 class="order-number">ORDER #{{ $currentOrder->code }}</h3>
-              <span class="order-status-badge">
-                <span class="order-status-dot"></span>
-                {{ $currentOrder->status }}
-              </span>
-            </div>
-            <img src="{{ $currentOrder->thumbnail }}" alt="{{ $currentOrder->product }}" class="order-product-thumb">
-          </div>
+        @if ($currentOrder)
+        <div class="col-12 col-lg-4">
+            <div class="order-card">
 
-          <div class="order-meta-list mt-4">
-            <div class="order-meta-row">
-              <span class="order-meta-label">Product</span>
-              <span class="order-meta-value">{{ $currentOrder->product }}</span>
-            </div>
-            <div class="order-meta-row">
-              <span class="order-meta-label">Fabric</span>
-              <span class="order-meta-value">{{ $currentOrder->fabric }}</span>
-            </div>
-            <div class="order-meta-row">
-              <span class="order-meta-label">Color</span>
-              <span class="order-meta-value">{{ $currentOrder->color }}</span>
-            </div>
-            <div class="order-meta-row">
-              <span class="order-meta-label">Size</span>
-              <span class="order-meta-value">{{ $currentOrder->size }}</span>
-            </div>
-            <div class="order-meta-row">
-              <span class="order-meta-label">Delivery</span>
-              <span class="order-meta-value">{{ $currentOrder->delivery_date }}</span>
-            </div>
-          </div>
+                {{-- Order Header --}}
+                <div class="order-card-header d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <h3 class="order-number">
+                            ORDER #{{ $currentOrder->code }}
+                        </h3>
 
-          {{-- Stage Stepper & Progress Bar --}}
-          <div class="order-progress-wrap mt-4">
-            <div class="order-stages">
-              @foreach($stages as $index => $stage)
-              <div class="order-stage {{ $index <= $currentStageIndex ? 'is-done' : '' }} {{ $index === $currentStageIndex ? 'is-current' : '' }}">
-                <span class="order-stage-label">{{ $stage }}</span>
-                <span class="order-stage-dot"></span>
-              </div>
-              @endforeach
-            </div>
+                        <span class="order-status-badge">
+                            <span class="order-status-dot"></span>
+                            {{ $currentOrder->status }}
+                        </span>
+                    </div>
 
-            <div class="order-progress-track">
-              <div class="order-progress-fill" style="width: {{ $progressPercent }}%;"></div>
-            </div>
+                    @if($currentOrder->thumbnail)
+                        <img
+                            src="{{ asset($currentOrder->thumbnail) }}"
+                            alt="{{ $currentOrder->product }}"
+                            class="order-product-thumb"
+                        >
+                    @else
+                        <img
+                            src="{{ asset('assets/img/no-image.png') }}"
+                            alt="No Image"
+                            class="order-product-thumb"
+                        >
+                    @endif
+                </div>
 
-            <div class="order-progress-footer d-flex justify-content-between align-items-center mt-2">
-              <span class="order-percent-text">{{ $progressPercent }}% Completed</span>
-              <span class="order-updated-text">Updated: {{ $currentOrder->updated_label }}</span>
+                {{-- Order Information --}}
+                <div class="order-meta-list mt-4">
+
+                    <div class="order-meta-row">
+                        <span class="order-meta-label">Product</span>
+                        <span class="order-meta-value">
+                            {{ $currentOrder->product ?? 'N/A' }}
+                        </span>
+                    </div>
+
+                    <div class="order-meta-row">
+                        <span class="order-meta-label">Fabric</span>
+                        <span class="order-meta-value">
+                            {{ $currentOrder->fabric ?? 'N/A' }}
+                        </span>
+                    </div>
+
+                    <div class="order-meta-row">
+                        <span class="order-meta-label">Color</span>
+                        <span class="order-meta-value">
+                            {{ $currentOrder->color ?? 'N/A' }}
+                        </span>
+                    </div>
+
+                    <div class="order-meta-row">
+                        <span class="order-meta-label">Size</span>
+                        <span class="order-meta-value">
+                            {{ $currentOrder->size ?? 'N/A' }}
+                        </span>
+                    </div>
+
+                    <div class="order-meta-row">
+                        <span class="order-meta-label">Delivery</span>
+                        <span class="order-meta-value">
+                            {{ $currentOrder->delivery_date
+                                ? \Carbon\Carbon::parse($currentOrder->delivery_date)->format('d M, Y')
+                                : 'Not Scheduled' }}
+                        </span>
+                    </div>
+
+                </div>
+
+
+
+                {{-- Stage Stepper & Progress Bar --}}
+                @php
+                    $stages = \App\Models\OrderTracking::stages();
+                    $currentStageIndex = (int) ($currentOrder->stage_index ?? 0);
+                    $progressPercent = $currentOrder->progress_percent;
+                @endphp
+                <div class="order-progress-wrap mt-4">
+                    <div class="order-stages">
+                        @if (count($stages) > 0)
+                        @foreach($stages as $index => $stage)
+                            <div class="order-stage
+                                {{ $index <= $currentStageIndex ? 'is-done' : '' }}
+                                {{ $index === $currentStageIndex ? 'is-current' : '' }}">
+                                <span class="order-stage-label">
+                                    {{ $stage }}
+                                </span>
+                                <span class="order-stage-dot"></span>
+                            </div>
+                        @endforeach
+                        @endif
+                    </div>
+                    {{-- Progress Bar --}}
+                    <div class="order-progress-track">
+                        <div
+                            class="order-progress-fill"
+                            style="width: {{ $progressPercent }}%;"
+                        ></div>
+                    </div>
+                    <div class="order-progress-footer d-flex justify-content-between align-items-center mt-2">
+                        <span class="order-percent-text">
+                            {{ $progressPercent }}% Completed
+                        </span>
+                        <span class="order-updated-text">
+                            Updated: {{ $currentOrder->updated_label }}
+                        </span>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
+        @endif
+
 
       <div class="col-12 col-lg-4 order-feed">
         <div class="order-feed-header d-flex justify-content-between align-items-center mb-3">
@@ -360,15 +365,16 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
         </div>
 
         <div class="row g-2">
-          @foreach($currentFeed as $feed)
+          @if(!empty($trackingimages) && count($trackingimages) > 0)
+          @foreach($trackingimages as $index => $image)
           <div class="col-4">
-            <div class="order-feed-item" data-bs-toggle="modal" data-bs-target="#feedModal{{ $feed->id }}" style="cursor: pointer;">
+            <div class="order-feed-item" data-bs-toggle="modal" data-bs-target="#feedModal{{ $index }}" style="cursor: pointer;">
 
-              <img src="{{ $feed->image }}" alt="{{ $feed->caption }}">
+              <img src="{{ $image->image }}" alt="img">
             </div>
           </div>
           <!-- Dynamic Bootstrap Modal Start -->
-          <div class="modal fade" id="feedModal{{ $feed->id }}" tabindex="-1" aria-hidden="true">
+          <div class="modal fade" id="feedModal{{ $index }}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
               <div class="modal-content">
                 <div class="modal-header">
@@ -378,11 +384,11 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
                 <div class="modal-body">
                   <div class="row">
                     <div class="col-md-7 popup_image">
-                      <img src="{{ $feed->image }}" alt="{{ $feed->caption }}" class="img-fluid w-100 rounded">
+                      <img src="{{ $image->image }}" alt="img" class="img-fluid w-100 rounded">
                     </div>
-                    <div class="col-md-5">
-                      <h4>{{ $feed->caption }}</h4>
-                      <p>{!! $feed->description ?? '' !!}</p>
+                    <div class="col-md-5 mymodal">
+                      <h4>{{ $image->title }}</h4>
+                      <p>{!! $image->description ?? '' !!}</p>
                     </div>
                   </div>
                 </div>
@@ -391,6 +397,7 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
           </div>
           <!-- Dynamic Bootstrap Modal End -->
           @endforeach
+          @endif
         </div>
 
       </div>
@@ -402,17 +409,19 @@ $progressPercent = $currentOrder->progress_percent ?? 65;
         <div class="order-highlights-divider mb-3"></div>
 
         <div class="row g-4 justify-content-center">
-            @foreach($currentHighlights as $item)
+            @if(!empty($trackingimages) && count($trackingimages) > 0)
+            @foreach($trackingimages as $item)
                 <div class="col-12 col-sm-6 col-md-4 order-highlights-col">
-                    <div class="order-highlights-item text-center">
+                    <div class="order-highlights-item text-center mymodal">
                         <div class="order-highlights-icon-wrap" aria-hidden="true">
                             <i class="fa {{ $item->icon }}"></i>
                         </div>
                         <h3 class="order-highlights-title">{{ $item->title }}</h3>
-                        <p class="order-highlights-subtitle">{{ $item->subtitle }}</p>
+                        <p class="order-highlights-subtitle">{{ $item->description }}</p>
                     </div>
                 </div>
             @endforeach
+            @endif
         </div>
     </div>
 </section>
