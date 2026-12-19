@@ -75,7 +75,7 @@ class FrontendController extends Controller
             ->orderByRaw('CASE WHEN parent_id IS NULL THEN 0 ELSE 1 END')
             ->orderByRaw('FIELD(parent_id, 1, 2, 3)')
             ->orderBy('serial', 'asc')
-            ->limit(5)
+            ->limit(6)
             ->get();
 
         

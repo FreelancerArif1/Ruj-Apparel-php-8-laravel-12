@@ -234,7 +234,8 @@ Route::get('admin/logout', [LoginController::class, 'logout'])->name('admin.logo
 //public routes
 
 Route::get('/', [FrontendController::class, 'home'])->name('home');
-Route::get('/products', [FrontendController::class, 'products'])->name('products');
+Route::get('/products', [FrontendController::class, 'products'])->name('products.index');
+Route::get('/products/{slug}', [ProductController::class, 'products'])->name('products.category');
 
 Route::get('/about-us', [FrontendController::class, 'about'])->name('about');
 Route::get('/contact-us', [FrontendController::class, 'contact'])->name('contact');

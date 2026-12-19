@@ -575,65 +575,31 @@
 
 <!-- ========== Product Start============ -->
 @php
-    $sampleSection = (object) [
-        'eyebrow' => 'OUR PRODUCTS',
-        'line_1' => 'Timeless',
-        'line_2' => 'Styles.',
-        'line_3_italic' => 'Limitless',
-        'line_4' => 'Possibilities.',
-        'description' => 'Designed for every season, crafted for every possibility. Our versatile collections blend timeless styles with modern innovation offering wardrobe essentials that adapt to your life, your way.',
-        'cta_text' => 'EXPLORE COLLECTION',
-        'cta_url' => '#collections',
-    ];
+    $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
+        ? $productcategoryhomepage->first()
+        : $productcategoryhomepage;
 
-    $sampleProducts = collect([
-        (object) [
-            'title' => 'WOMENSWEAR',
-            'subtitle' => 'Elegance for every moment. Refined silhouettes. Effortless confidence.',
-            'image' => asset('/uploads/products/1.jpg'),
-            'url' => '#womenswear',
-            'layout' => 'left-top',
-        ],
-        (object) [
-            'title' => 'BOYSWEAR',
-            'subtitle' => 'Play-ready essentials made for comfort and movement.',
-            'image' => asset('/uploads/products/2.jpg'),
-            'url' => '#boyswear',
-            'layout' => 'left-bottom',
-        ],
-        (object) [
-            'title' => 'MENSWEAR',
-            'subtitle' => 'Modern looks. Timeless quality.',
-            'image' => asset('/uploads/products/6.jpg'),
-            'url' => '#menswear',
-            'layout' => 'center-tall',
-        ],
-        (object) [
-            'title' => 'GIRLSWEAR',
-            'subtitle' => 'Comfort made adorable.',
-            'image' => asset('/uploads/products/3.jpg'),
-            'url' => '#girlswear',
-            'layout' => 'right-top',
-        ],
-        (object) [
-            'title' => 'LOUNGEWEAR',
-            'subtitle' => 'Soft comfort. Everyday ease.',
-            'image' => asset('/uploads/products/4.jpg'),
-            'url' => '#loungewear',
-            'layout' => 'right-bottom',
-        ],
-    ]);
 
-    $sectionData = $productSection ?? $sampleSection;
-    $items = collect($products ?? $sampleProducts)->values();
-
-    $leftTop = $items->get(0);
-    $leftBottom = $items->get(1);
-    $centerTall = $items->get(2);
-    $rightTop = $items->get(3);
-    $rightBottom = $items->get(4);
-    $extraItems = $items->slice(5);
+    $leftTop = $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
+        ? $productcategoryhomepage->first()
+        : $productcategoryhomepage;
+    $leftBottom = $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
+        ? $productcategoryhomepage->get(1)
+        : $productcategoryhomepage;
+    $centerTall = $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
+        ? $productcategoryhomepage->get(2)
+        : $productcategoryhomepage;
+    $rightTop = $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
+        ? $productcategoryhomepage->get(3)
+        : $productcategoryhomepage;
+    $rightBottom = $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
+        ? $productcategoryhomepage->get(4)
+        : $productcategoryhomepage;
+    $extraItems = $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
+        ? $productcategoryhomepage->get(5)
+        : $productcategoryhomepage;
 @endphp
+
 
 <section class="product-section section_top_bottom">
     <div class="container">
@@ -641,136 +607,158 @@
 
             {{-- Left Column: Editorial Intro & CTA --}}
             <div class="col-12 col-lg-4 product-intro product-page-description">
+
                 <div class="product-eyebrow">
                     <span class="product-eyebrow-line" aria-hidden="true"></span>
                     <span>Our Products</span>
                 </div>
 
                 <h2 class="product-heading product-page-heading">
-                    <span class="d-block">{!! $producttext? $producttext->home_page_title : '' !!}</span>
+                    <span class="d-block">
+                        {!! $producttext ? $producttext->home_page_title : '' !!}
+                    </span>
                 </h2>
 
-               <span class="all_description">
+                <span class="all_description">
                     <p class="product-description">
-                        {!! $producttext? $producttext->home_page_description : '' !!}
+                        {!! $producttext ? $producttext->home_page_description : '' !!}
                     </p>
                 </span>
+
                 <a href="/contact-us" class="product-cta-btn">
                     <span>EXPLORE COLLECTION</span>
                     <span aria-hidden="true">&#8599;</span>
                 </a>
+
             </div>
 
             {{-- Right Area: Asymmetric Bento Collage --}}
             <div class="col-12 col-lg-8">
                 <div class="row g-3 product-collage">
 
-                    {{-- Sub-column 1: 2 Stacked Cards --}}
+                    {{-- Sub-column 1: Left Top & Bottom --}}
                     <div class="col-12 col-sm-6 col-md-4 d-flex flex-column gap-3">
-                        @if($leftTop)
-                            <a href="{{ $leftTop->url ?? '#' }}" class="product-card product-card-compact">
-                                <img src="{{ $leftTop->image }}" alt="{{ $leftTop->title }}" class="product-card-img">
-                                <div class="product-card-scrim"></div>
-                                <div class="product-card-content">
-                                    <h3 class="product-card-title">{{ $leftTop->title }}</h3>
-                                    @if(!empty($leftTop->subtitle))
-                                        <p class="product-card-subtitle">{{ $leftTop->subtitle }}</p>
-                                    @endif
-                                </div>
-                                <span class="product-card-arrow" aria-hidden="true">&#8599;</span>
-                            </a>
-                        @endif
 
-                        @if($leftBottom)
-                            <a href="{{ $leftBottom->url ?? '#' }}" class="product-card product-card-compact">
-                                <img src="{{ $leftBottom->image }}" alt="{{ $leftBottom->title }}" class="product-card-img">
-                                <div class="product-card-scrim"></div>
-                                <div class="product-card-content">
-                                    <h3 class="product-card-title">{{ $leftBottom->title }}</h3>
-                                    @if(!empty($leftBottom->subtitle))
-                                        <p class="product-card-subtitle">{{ $leftBottom->subtitle }}</p>
-                                    @endif
-                                </div>
-                                <span class="product-card-arrow" aria-hidden="true">&#8599;</span>
-                            </a>
-                        @endif
+                        @foreach ([$leftTop ?? null, $leftBottom ?? null] as $card)
+
+                            @if($card)
+
+                                <a href="{{ url('/products?category=' . $card->slug) }}"
+                                   class="product-card product-card-compact">
+
+                                    <img src="{{ $card->image }}"
+                                         alt="{{ $card->title }}"
+                                         class="product-card-img">
+
+                                    <div class="product-card-scrim"></div>
+
+                                    <div class="product-card-content">
+                                        <h3 class="product-card-title">
+                                            {{ $card->title }}
+                                        </h3>
+
+                                        @if(!empty($card->short_description))
+                                            <p class="product-card-subtitle">
+                                                {{ $card->short_description }}
+                                            </p>
+                                        @endif
+                                    </div>
+
+                                    <span class="product-card-arrow" aria-hidden="true">
+                                        &#8599;
+                                    </span>
+
+                                </a>
+
+                            @endif
+
+                        @endforeach
+
                     </div>
 
-                    {{-- Sub-column 2: Tall Feature Card --}}
+                    {{-- Sub-column 2: Center Tall --}}
                     @if($centerTall)
+
                         <div class="col-12 col-sm-6 col-md-4">
-                            <a href="{{ $centerTall->url ?? '#' }}" class="product-card product-card-tall">
-                                <img src="{{ $centerTall->image }}" alt="{{ $centerTall->title }}" class="product-card-img">
+
+                            <a href="{{ url('/products?category=' . $centerTall->slug) }}"
+                               class="product-card product-card-tall">
+
+                                <img src="{{ $centerTall->image }}"
+                                     alt="{{ $centerTall->title }}"
+                                     class="product-card-img">
+
                                 <div class="product-card-scrim"></div>
+
                                 <div class="product-card-content">
-                                    <h3 class="product-card-title">{{ $centerTall->title }}</h3>
-                                    @if(!empty($centerTall->subtitle))
-                                        <p class="product-card-subtitle">{{ $centerTall->subtitle }}</p>
+                                    <h3 class="product-card-title">
+                                        {{ $centerTall->title }}
+                                    </h3>
+
+                                    @if(!empty($centerTall->short_description))
+                                        <p class="product-card-subtitle">
+                                            {{ $centerTall->short_description }}
+                                        </p>
                                     @endif
                                 </div>
-                                <span class="product-card-arrow" aria-hidden="true">&#8599;</span>
+
+                                <span class="product-card-arrow" aria-hidden="true">
+                                    &#8599;
+                                </span>
+
                             </a>
+
                         </div>
+
                     @endif
 
-                    {{-- Sub-column 3: 2 Stacked Cards --}}
+                    {{-- Sub-column 3: Right Top & Bottom --}}
                     <div class="col-12 col-sm-12 col-md-4 d-flex flex-column gap-3">
-                        @if($rightTop)
-                            <a href="{{ $rightTop->url ?? '#' }}" class="product-card product-card-compact">
-                                <img src="{{ $rightTop->image }}" alt="{{ $rightTop->title }}" class="product-card-img">
-                                <div class="product-card-scrim"></div>
-                                <div class="product-card-content">
-                                    <h3 class="product-card-title">{{ $rightTop->title }}</h3>
-                                    @if(!empty($rightTop->subtitle))
-                                        <p class="product-card-subtitle">{{ $rightTop->subtitle }}</p>
-                                    @endif
-                                </div>
-                                <span class="product-card-arrow" aria-hidden="true">&#8599;</span>
-                            </a>
-                        @endif
 
-                        @if($rightBottom)
-                            <a href="{{ $rightBottom->url ?? '#' }}" class="product-card product-card-compact">
-                                <img src="{{ $rightBottom->image }}" alt="{{ $rightBottom->title }}" class="product-card-img">
-                                <div class="product-card-scrim"></div>
-                                <div class="product-card-content">
-                                    <h3 class="product-card-title">{{ $rightBottom->title }}</h3>
-                                    @if(!empty($rightBottom->subtitle))
-                                        <p class="product-card-subtitle">{{ $rightBottom->subtitle }}</p>
-                                    @endif
-                                </div>
-                                <span class="product-card-arrow" aria-hidden="true">&#8599;</span>
-                            </a>
-                        @endif
+                        @foreach ([$rightTop ?? null, $rightBottom ?? null] as $card)
+
+                            @if($card)
+
+                                <a href="{{ url('/products?category=' . $card->slug) }}"
+                                   class="product-card product-card-compact">
+
+                                    <img src="{{ $card->image }}"
+                                         alt="{{ $card->title }}"
+                                         class="product-card-img">
+
+                                    <div class="product-card-scrim"></div>
+
+                                    <div class="product-card-content">
+                                        <h3 class="product-card-title">
+                                            {{ $card->title }}
+                                        </h3>
+
+                                        @if(!empty($card->short_description))
+                                            <p class="product-card-subtitle">
+                                                {{ $card->short_description }}
+                                            </p>
+                                        @endif
+                                    </div>
+
+                                    <span class="product-card-arrow" aria-hidden="true">
+                                        &#8599;
+                                    </span>
+
+                                </a>
+
+                            @endif
+
+                        @endforeach
+
                     </div>
 
                 </div>
-
-                {{-- Optional Additional Dynamic Products Row if > 5 items are passed --}}
-                @if($extraItems->isNotEmpty())
-                    <div class="row g-3 mt-1">
-                        @foreach($extraItems as $extra)
-                            <div class="col-12 col-sm-6 col-md-4">
-                                <a href="{{ $extra->url ?? '#' }}" class="product-card product-card-compact">
-                                    <img src="{{ $extra->image }}" alt="{{ $extra->title }}" class="product-card-img">
-                                    <div class="product-card-scrim"></div>
-                                    <div class="product-card-content">
-                                        <h3 class="product-card-title">{{ $extra->title }}</h3>
-                                        @if(!empty($extra->subtitle))
-                                            <p class="product-card-subtitle">{{ $extra->subtitle }}</p>
-                                        @endif
-                                    </div>
-                                    <span class="product-card-arrow" aria-hidden="true">&#8599;</span>
-                                </a>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
             </div>
 
         </div>
     </div>
 </section>
+
 <!-- ========== Product End============ -->
 
 
