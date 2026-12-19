@@ -78,7 +78,7 @@ $productcategories = Productcategory::where('status', 1)
 
     <a class="nav-link fw-medium-changed dropdown-toggle-changed {{ request()->is('product/*') ? 'active' : '' }}"
        id="productsDropdown"
-       href="javascript:void(0);"
+       href="/products"
        role="button">
         PRODUCTS
     </a>
