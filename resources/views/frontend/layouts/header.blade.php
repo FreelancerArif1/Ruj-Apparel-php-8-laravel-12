@@ -84,6 +84,7 @@ $productcategories = Productcategory::where('status', 1)
     </a>
 
     <!-- Level 1 -->
+
     <ul class="dropdown-menu top-pointer-dropdown product-nav-level-1"
         aria-labelledby="productsDropdown">
 
@@ -91,8 +92,9 @@ $productcategories = Productcategory::where('status', 1)
 
             <li class="product-nav-parent">
 
+                {{-- Level 1 --}}
                 <a class="dropdown-item product-nav-link"
-                   href="{{ url('/product/'.$level1->slug) }}">
+                href="{{ url('/products?category=' . $level1->slug) }}">
 
                     {{ $level1->title }}
 
@@ -104,7 +106,7 @@ $productcategories = Productcategory::where('status', 1)
 
                 @if($level1->children->isNotEmpty())
 
-                    <!-- Level 2 -->
+                    {{-- Level 2 --}}
                     <ul class="dropdown-menu product-nav-level-2">
 
                         @foreach($level1->children as $level2)
@@ -112,7 +114,7 @@ $productcategories = Productcategory::where('status', 1)
                             <li class="product-nav-parent">
 
                                 <a class="dropdown-item product-nav-link"
-                                   href="{{ url('/product/'.$level2->slug) }}">
+                                href="{{ url('/products?category=' . $level2->slug) }}">
 
                                     {{ $level2->title }}
 
@@ -124,16 +126,20 @@ $productcategories = Productcategory::where('status', 1)
 
                                 @if($level2->children->isNotEmpty())
 
-                                    <!-- Level 3 -->
+                                    {{-- Level 3 --}}
                                     <ul class="dropdown-menu product-nav-level-3">
 
                                         @foreach($level2->children as $level3)
 
                                             <li>
+
                                                 <a class="dropdown-item product-nav-link"
-                                                   href="{{ url('/product/'.$level3->slug) }}">
+                                                href="{{ url('/products?category=' . $level3->slug) }}">
+
                                                     {{ $level3->title }}
+
                                                 </a>
+
                                             </li>
 
                                         @endforeach
@@ -155,6 +161,7 @@ $productcategories = Productcategory::where('status', 1)
         @endforeach
 
     </ul>
+
 
 </li>
 
