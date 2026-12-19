@@ -54,7 +54,6 @@
             <div class="productgaller_eyebrow">BROWSE BY CATEGORY</div>
             <h2 class="productgaller_heading"> {!! $producttext->product_page_product_title !!}</h2>
         </div>
-
         <!-- Horizontal Category Tree Filter (All > Level-1 > Level-2 > Level-3) -->
         <div class="productgaller_filters productgaller_htree_wrap mb-4" id="productgaller_tree_filters">
             <div class="productgaller_htree_all">
@@ -126,7 +125,7 @@
         </div>
 
         <!-- Active Breadcrumb (1 > 2 > 3 in red) -->
-        <div class="text-center mb-5">
+        <div class="text-center Breadcrumb">
             <span class="productgaller_active_path" id="productgaller_active_path">All</span>
         </div>
 
@@ -202,14 +201,14 @@
 
                         <div class="productgaller_modal_actions row g-3 mt-auto pt-4">
                             <div class="col-sm-6">
-                                <a href="{{ url('/sample-request') }}"
+                                <a href="{{ url('/contact-us') }}"
                                 id="productgaller_modal_sample_btn"
                                 class="btn productgaller_btn_sample w-100">
                                     REQUEST A SAMPLE <i class="fa fa-arrow-right productgaller_btn_arrow"></i>
                                 </a>
                             </div>
                             <div class="col-sm-6">
-                                <a href="#productcontact_section"
+                                <a href="/contact-us"
                                 id="productgaller_modal_quote_btn"
                                 class="btn productgaller_btn_quote w-100"
                                 data-bs-dismiss="modal">

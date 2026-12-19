@@ -65,6 +65,19 @@ class FrontendController extends Controller
         $strength = Strength::first();
         $orderservices = OrderService::where('status', 1)->orderBy('serial', 'asc')->get();
         $strengthsliders = Strengthslider::where('status', 1)->orderBy('serial', 'asc')->get();
+        $parentIds = [1, 2, 3];
+
+        $productcategoryhomepage = Productcategory::where('status', 1)
+            ->where(function ($q) use ($parentIds) {
+                $q->whereNull('parent_id')
+                ->orWhereIn('parent_id', $parentIds);
+            })
+            ->orderByRaw('CASE WHEN parent_id IS NULL THEN 0 ELSE 1 END')
+            ->orderByRaw('FIELD(parent_id, 1, 2, 3)')
+            ->orderBy('serial', 'asc')
+            ->limit(5)
+            ->get();
+
         
         $about = About::where('id', 1)->first();
         $producttext = Producttext::where('id', 1)->first();
@@ -73,6 +86,7 @@ class FrontendController extends Controller
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
         return view('frontend.pages.home', compact(
+            'productcategoryhomepage',
             'producttext',
             'strengthsliders',
             'strength',

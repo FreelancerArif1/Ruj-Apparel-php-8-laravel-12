@@ -417,24 +417,6 @@ body {
     background-color: #faf8f4;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .productgaller_htree_wrap {
     display: flex;
     align-items: center;
@@ -501,14 +483,23 @@ body {
 /* Red highlight for active button and its 1 > 2 > 3 path */
 .productgaller_filter_btn.active,
 .productgaller_filter_btn.is-active-path {
-    background-color: #dc3545 !important;
-    border-color: #dc3545 !important;
+    background-color: #f69520 !important;
+    border-color: #f69520 !important;
     color: #fff !important;
 }
 
 .productgaller_active_path {
     display: inline-block;
-    color: #dc3545;
+    color: #f69520;
     font-weight: 700;
     font-size: 1rem;
+    /* text-transform: uppercase; */
+}
+
+.Breadcrumb{
+    background: #d7d7d736;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 7px;
+    color: #fff;
 }
