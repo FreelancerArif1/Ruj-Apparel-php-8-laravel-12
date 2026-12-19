@@ -1,6 +1,13 @@
 @php
     use App\Models\Service;
+    use App\Models\Productcategory;
     $services = Service::where('status', 1)->select('title', 'slug')->orderBy('serial', 'asc')->get();
+    
+$productcategories = Productcategory::where('status', 1)
+    ->whereNull('parent_id')
+    ->with('children.children.children')
+    ->orderBy('serial', 'asc')
+    ->get();
 @endphp
 <style>
     
@@ -54,28 +61,111 @@
                 </li>
 
 
-                <!-- Products Dropdown -->
-                <li class="nav-item dropdown hover-dropdown custom-corner-item">
-                    <a class="nav-link fw-medium-changed dropdown-toggle-changed {{ request()->is('product/*') ? 'active' : '' }}"
-                       id="productsDropdown"
-                       href="javascript:void(0);"
-                       role="button">
-                        PRODUCTS
-                    </a>
 
-                    <ul class="dropdown-menu top-pointer-dropdown" aria-labelledby="productsDropdown">
-                        @foreach($services as $service)
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    {{ $service->title }}
+
+
+
+
+
+
+
+
+
+
+
+<!-- Products Dropdown -->
+<li class="nav-item dropdown hover-dropdown custom-corner-item product-nav-main">
+
+    <a class="nav-link fw-medium-changed dropdown-toggle-changed {{ request()->is('product/*') ? 'active' : '' }}"
+       id="productsDropdown"
+       href="javascript:void(0);"
+       role="button">
+        PRODUCTS
+    </a>
+
+    <!-- Level 1 -->
+    <ul class="dropdown-menu top-pointer-dropdown product-nav-level-1"
+        aria-labelledby="productsDropdown">
+
+        @foreach($productcategories as $level1)
+
+            <li class="product-nav-parent">
+
+                <a class="dropdown-item product-nav-link"
+                   href="{{ url('/product/'.$level1->slug) }}">
+
+                    {{ $level1->title }}
+
+                    @if($level1->children->isNotEmpty())
+                        <span class="product-nav-arrow"></span>
+                    @endif
+
+                </a>
+
+                @if($level1->children->isNotEmpty())
+
+                    <!-- Level 2 -->
+                    <ul class="dropdown-menu product-nav-level-2">
+
+                        @foreach($level1->children as $level2)
+
+                            <li class="product-nav-parent">
+
+                                <a class="dropdown-item product-nav-link"
+                                   href="{{ url('/product/'.$level2->slug) }}">
+
+                                    {{ $level2->title }}
+
+                                    @if($level2->children->isNotEmpty())
+                                        <span class="product-nav-arrow"></span>
+                                    @endif
+
                                 </a>
-                                                                <!-- <a class="dropdown-item" href="/service/{{ $service->slug }}">
-                                    {{ $service->title }}
-                                </a> -->
+
+                                @if($level2->children->isNotEmpty())
+
+                                    <!-- Level 3 -->
+                                    <ul class="dropdown-menu product-nav-level-3">
+
+                                        @foreach($level2->children as $level3)
+
+                                            <li>
+                                                <a class="dropdown-item product-nav-link"
+                                                   href="{{ url('/product/'.$level3->slug) }}">
+                                                    {{ $level3->title }}
+                                                </a>
+                                            </li>
+
+                                        @endforeach
+
+                                    </ul>
+
+                                @endif
+
                             </li>
+
                         @endforeach
+
                     </ul>
-                </li>
+
+                @endif
+
+            </li>
+
+        @endforeach
+
+    </ul>
+
+</li>
+
+
+
+
+
+
+
+
+
 
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('team') ? 'active' : '' }} fw-medium-changed" href="#">

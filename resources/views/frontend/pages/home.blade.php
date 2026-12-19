@@ -469,10 +469,12 @@
 
                 {{-- LEFT CARD --}}
                 <div class="strengths-peek" data-position="left">
-                    <img src="{{ $leftSlider ? asset($leftSlider->image) : '' }}" alt="">
+                    <img src="{{ $leftSlider->image }}" alt="">
 
                     <div class="strengths-peek-overlay"></div>
-
+                    <div class="strengths-icon left_icon">
+                        {!! $leftSlider->icon ?? '' !!}
+                    </div>
                     <div class="strengths-peek-content">
                         <h4>{{ $leftSlider->title ?? '' }}</h4>
                         <p>{{ $leftSlider ? Str::limit(strip_tags($leftSlider->description), 100) : '' }}</p>
@@ -490,14 +492,14 @@
                     <div class="strengths-feature-image">
                         <img
                             id="strengths-image"
-                            src="{{ $centerSlider ? asset($centerSlider->image) : '' }}"
+                            src="{{ $centerSlider->image }}"
                             alt=""
                         >
                     </div>
 
                     <div class="strengths-feature-content">
 
-                        <div class="strengths-icon" id="strengths-icon">
+                        <div class="strengths-icon center_icon" id="strengths-icon">
                             {!! $centerSlider->icon ?? '' !!}
                         </div>
 
@@ -526,10 +528,12 @@
 
                 {{-- RIGHT CARD --}}
                 <div class="strengths-peek" data-position="right">
-                    <img src="{{ $rightSlider ? asset($rightSlider->image) : '' }}" alt="">
+                    <img src="{{ $rightSlider->image }}" alt="">
 
                     <div class="strengths-peek-overlay"></div>
-
+                    <div class="strengths-icon right_icon">
+                        {!! $rightSlider->icon ?? '' !!}
+                    </div>
                     <div class="strengths-peek-content">
                         <h4>{{ $rightSlider->title ?? '' }}</h4>
                         <p>{{ $rightSlider ? Str::limit(strip_tags($rightSlider->description), 100) : '' }}</p>
@@ -636,27 +640,23 @@
         <div class="row g-4 align-items-center">
 
             {{-- Left Column: Editorial Intro & CTA --}}
-            <div class="col-12 col-lg-4 product-intro">
+            <div class="col-12 col-lg-4 product-intro product-page-description">
                 <div class="product-eyebrow">
                     <span class="product-eyebrow-line" aria-hidden="true"></span>
-                    <span>{{ $sectionData->eyebrow }}</span>
+                    <span>Our Products</span>
                 </div>
 
-                <h2 class="product-heading">
-                    <span class="d-block">{{ $sectionData->line_1 }}</span>
-                    <span class="d-block">{{ $sectionData->line_2 }}</span>
-                    <span class="d-block product-heading-italic">{{ $sectionData->line_3_italic }}</span>
-                    <span class="d-block">{{ $sectionData->line_4 }}</span>
+                <h2 class="product-heading product-page-heading">
+                    <span class="d-block">{!! $producttext? $producttext->home_page_title : '' !!}</span>
                 </h2>
 
-                <div class="product-divider" aria-hidden="true"></div>
-
-                <p class="product-description">
-                    {{ $sectionData->description }}
-                </p>
-
-                <a href="{{ $sectionData->cta_url }}" class="product-cta-btn">
-                    <span>{{ $sectionData->cta_text }}</span>
+               <span class="all_description">
+                    <p class="product-description">
+                        {!! $producttext? $producttext->home_page_description : '' !!}
+                    </p>
+                </span>
+                <a href="/contact-us" class="product-cta-btn">
+                    <span>EXPLORE COLLECTION</span>
                     <span aria-hidden="true">&#8599;</span>
                 </a>
             </div>
@@ -1800,332 +1800,98 @@
 <!-- ========== partner's  End============ -->
 
 
-
-  <!-- ========== TESTIMONIALS ========== -->
-  <!-- <section class="py-5">
-    <div class="container py-4">
-      <div class="text-center mb-5">
-        <p class="text-uppercase text-danger fw-semibold small letter-spacing mb-2">Testimonial</p>
-        <h2 class="display-5 fw-bold mb-3">What Our Clients Say</h2>
-        
-      </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="testimonial-card card border-0 shadow-sm h-100">
-            <div class="card-body p-4">
-              <div class="mb-3 text-warning">
-                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              </div>
-              <p class="card-text text-muted mb-4">"Their attention to detail and commitment to quality set them apart in the industry."</p>
-              <div class="d-flex align-items-center">
-                <div class="flex-shrink-0">
-                  <div class="avatar bg-danger text-white rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;">NA</div>
-                </div>
-                <div class="ms-3">
-                  <h6 class="mb-0 fw-bold">Nguyễn Minh Anh</h6>
-                  <small class="text-muted">Operations Director · Client</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="testimonial-card card border-0 shadow-sm h-100">
-            <div class="card-body p-4">
-              <div class="mb-3 text-warning">
-                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              </div>
-              <p class="card-text text-muted mb-4">"Impressed by their dedication to excellence. Would not hesitate to work with them again."</p>
-              <div class="d-flex align-items-center">
-                <div class="flex-shrink-0">
-                  <div class="avatar bg-danger text-white rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;">AL</div>
-                </div>
-                <div class="ms-3">
-                  <h6 class="mb-0 fw-bold">Adrian Lim</h6>
-                  <small class="text-muted">Production Manager · Partner</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="testimonial-card card border-0 shadow-sm h-100">
-            <div class="card-body p-4">
-              <div class="mb-3 text-warning">
-                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-              </div>
-              <p class="card-text text-muted mb-4">"Outstanding craftsmanship and reliability define this company. Thank you!"</p>
-              <div class="d-flex align-items-center">
-                <div class="flex-shrink-0">
-                  <div class="avatar bg-danger text-white rounded-circle d-flex align-items-center justify-content-center" style="width:48px;height:48px;">PC</div>
-                </div>
-                <div class="ms-3">
-                  <h6 class="mb-0 fw-bold">Paula Carson</h6>
-                  <small class="text-muted">Client</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-
-<!-- ========== Our team ========== -->
-<!-- <section class="our-team-section">
-        <div class="container">
-
-          <div class="row">
-            <div class="text-center mb-5">
-              <h2 class="display-5 fw-bold mb-3"> Company  <br> Members </h2>
-            </div>
-          </div>
-
-            <div class="row">
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="our-team">
-                        <div class="pic">
-                            <img src="/uploads/team/KageiHua.png">
-                        </div>
-                        <div class="team-content">
-                            <h3 class="title">Kagei Hua</h3>
-                            <span class="post">Chairman</span>
-                        </div>
-                        <ul class="social">
-                            <li>
-                                <a href="#"  target="_blank"class="fa fa-facebook"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-twitter"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-instagram"></a>
-                                
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-linkedin"></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="our-team">
-                        <div class="pic">
-                            <img src="/uploads/team/ChrisWang.png">
-                        </div>
-                        <div class="team-content">
-                            <h3 class="title">Chris Wang</h3>
-                            <span class="post">Chief Executive Officer (CEO)</span>
-                        </div>
-                        <ul class="social">
-                            <li>
-                                <a href="#" class="fa fa-facebook"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-twitter"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-instagram"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-linkedin"></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="our-team">
-                        <div class="pic">
-                            <img src="/uploads/team/VincentLiu.png">
-                        </div>
-                        <div class="team-content">
-                            <h3 class="title">Vincent Liu</h3>
-                            <span class="post">Chief Operational Officer (COO) </span>
-                        </div>
-                        <ul class="social">
-                            <li>
-                                <a href="#" class="fa fa-facebook"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-twitter"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-instagram"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-linkedin"></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="our-team">
-                        <div class="pic">
-                            <img src="/uploads/team/RosaHua.png">
-                        </div>
-                        <div class="team-content">
-                            <h3 class="title">Rosa Hua</h3>
-                            <span class="post">Executive Consultant (EC) </span>
-                        </div>
-                        <ul class="social">
-                            <li>
-                                <a href="#" class="fa fa-facebook"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-twitter"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-instagram"></a>
-                            </li>
-                            <li>
-                                <a href="#" class="fa fa-linkedin"></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
-
-
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+
+$(document).ready(function () {
 
     const items = @json($strengthsliders->values());
-
     if (!items.length) return;
 
-    let currentIndex = 1 < items.length ? 1 : 0;
+    let currentIndex = Math.min(1, items.length - 1);
 
-    const centerImage = document.getElementById('strengths-image');
-    const centerTitle = document.getElementById('strengths-title');
-    const centerDescription = document.getElementById('strengths-description');
+    const $centerImage = $('#strengths-image');
+    const $centerTitle = $('#strengths-title');
+    const $centerDescription = $('#strengths-description');
+    const $centerIcon = $('#strengths-icon');
+    const $centerLink = $('#strengths-link');
 
-    const leftCard = document.querySelector(
-        '.strengths-peek[data-position="left"]'
-    );
+    const $left = $('.strengths-peek[data-position="left"]');
+    const $right = $('.strengths-peek[data-position="right"]');
+    const $pagination = $('.strengths-pagination');
 
-    const rightCard = document.querySelector(
-        '.strengths-peek[data-position="right"]'
-    );
-
-    const pagination = document.querySelector('.strengths-pagination');
-
-    const nextButton = document.querySelector('.strengths-next');
-    const prevButton = document.querySelector('.strengths-prev');
-
-    // Create pagination
+    // Generate pagination
     items.forEach((item, index) => {
-
-        const bullet = document.createElement('span');
-
-        bullet.className = 'swiper-pagination-bullet';
-
-        bullet.addEventListener('click', function () {
-            currentIndex = index;
-            updateStrengths();
-        });
-
-        pagination.appendChild(bullet);
-
+        $('<span>', {
+            class: 'swiper-pagination-bullet',
+            click: () => updateStrengths(index)
+        }).appendTo($pagination);
     });
 
-    const bullets = pagination.querySelectorAll(
-        '.swiper-pagination-bullet'
-    );
+    const $bullets = $pagination.find('.swiper-pagination-bullet');
 
     // Update side cards
-    function updateSideCard(card, item) {
+    function updateSideCard($card, item) {
+        if (!$card.length) return;
 
-        if (!card || !item) return;
+        $card.find('img').attr({
+            src: item.image,
+            alt: item.title
+        });
 
-        card.querySelector('img').src = item.image;
-        card.querySelector('img').alt = item.title;
+        $card.find('.strengths-icon').html(item.icon || '');
 
-        card.querySelector('h4').textContent = item.title;
-        card.querySelector('p').textContent = item.description
-            ? item.description.replace(/<[^>]*>/g, '').substring(0, 100)
-            : '';
+        $card.find('h4').text(item.title || '');
 
+        $card.find('p').text(
+            (item.description || '').replace(/<[^>]*>/g, '').substring(0, 100)
+        );
+
+        $card.find('.strengths-peek-link').attr('href', item.link || '#');
     }
 
-    // Update all three cards
-    function updateStrengths() {
+    // Update all slider content
+    function updateStrengths(index = currentIndex) {
 
         const total = items.length;
+        currentIndex = (index + total) % total;
+
+        const center = items[currentIndex];
 
         const leftIndex = (currentIndex - 1 + total) % total;
         const rightIndex = (currentIndex + 1) % total;
 
-        const centerItem = items[currentIndex];
+        // Center image
+        $centerImage.stop().animate({ opacity: 0 }, 150, function () {
+            $(this).attr({
+                src: center.image,
+                alt: center.title
+            }).animate({ opacity: 1 }, 150);
+        });
 
-        // Center card image
-        centerImage.style.opacity = '0';
+        // Center content + icon
+        $centerTitle.text(center.title || '');
+        $centerDescription.html(center.description || '');
+        $centerIcon.html(center.icon || '');
+        $centerLink.attr('href', center.link || '#');
 
-        setTimeout(() => {
-
-            centerImage.src = centerItem.image;
-            centerImage.alt = centerItem.title;
-
-            centerImage.style.opacity = '1';
-
-        }, 150);
-
-        // Center content
-        centerTitle.textContent = centerItem.title;
-
-        // Preserve HTML formatting in the database description
-        // centerDescription.innerHTML = centerItem.description || '';
-
-        // Left and right cards
-        updateSideCard(leftCard, items[leftIndex]);
-        updateSideCard(rightCard, items[rightIndex]);
+        // Left and right cards + icons
+        updateSideCard($left, items[leftIndex]);
+        updateSideCard($right, items[rightIndex]);
 
         // Pagination
-        bullets.forEach((bullet, index) => {
-
-            bullet.classList.toggle(
-                'swiper-pagination-bullet-active',
-                index === currentIndex
-            );
-
-        });
-
+        $bullets.removeClass('swiper-pagination-bullet-active')
+            .eq(currentIndex).addClass('swiper-pagination-bullet-active');
     }
 
-    // Next button
-    if (nextButton) {
+    // Navigation
+    $('.strengths-next').on('click', () => updateStrengths(currentIndex + 1));
+    $('.strengths-prev').on('click', () => updateStrengths(currentIndex - 1));
 
-        nextButton.addEventListener('click', function () {
-
-            currentIndex = (currentIndex + 1) % items.length;
-
-            updateStrengths();
-
-        });
-
-    }
-
-    // Previous button
-    if (prevButton) {
-
-        prevButton.addEventListener('click', function () {
-
-            currentIndex = (currentIndex - 1 + items.length) % items.length;
-
-            updateStrengths();
-
-        });
-
-    }
-
-    // Initial rendering
+    // Initial render
     updateStrengths();
 
 });
+
 </script>
 
 <script>

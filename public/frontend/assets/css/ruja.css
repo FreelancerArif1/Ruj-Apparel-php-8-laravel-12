@@ -4129,3 +4129,105 @@ blockquote:before {
     font-size: 30px  !important;
 }
 /* ==============================About Page End======================= */
+
+
+/* =====================================
+   PRODUCT NAVIGATION DROPDOWN
+===================================== */
+
+/* Main Dropdown */
+.product-nav-main {
+    position: relative;
+}
+
+/* All Dropdown Boxes */
+.product-nav-main .product-nav-level-1,
+.product-nav-main .product-nav-level-2,
+.product-nav-main .product-nav-level-3 {
+    min-width: 230px;
+    padding: 8px 0;
+    margin: 0;
+}
+
+/* Nested Parent */
+.product-nav-main .product-nav-parent {
+    position: relative;
+}
+
+/* Hide Level 2 and Level 3 */
+.product-nav-main .product-nav-level-2,
+.product-nav-main .product-nav-level-3 {
+    display: none !important;
+    position: absolute;
+    top: 0 !important;
+    left: 100% !important;
+    right: auto !important;
+    margin: 0 !important;
+}
+
+/* Level 2 - Right Side of Level 1 */
+.product-nav-main .product-nav-level-1 > .product-nav-parent:hover > .product-nav-level-2 {
+    display: block !important;
+    top: 0 !important;
+    left: 100% !important;
+}
+
+/* Level 3 - Right Side of Level 2 */
+.product-nav-main .product-nav-level-2 > .product-nav-parent:hover > .product-nav-level-3 {
+    display: block !important;
+    top: 0 !important;
+    left: 100% !important;
+}
+
+/* Dropdown Links */
+.product-nav-main .product-nav-link {
+    display: block;
+    padding: 10px 15px;
+    white-space: nowrap;
+}
+
+/* Right Arrow */
+.product-nav-main .product-nav-arrow {
+    float: right;
+    width: 7px;
+    height: 7px;
+    margin-top: 6px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+/* Hover Background */
+.product-nav-main .product-nav-link:hover {
+    background: #f69520;
+    color: #fff;
+}
+
+/* Prevent Dropdown Clipping */
+.product-nav-main,
+.product-nav-main .dropdown-menu {
+    overflow: visible;
+}
+.product-page-heading p span, .productbanner_title p span{
+font-size: 35px !important;
+}
+.all_description{
+text-align: justify !important;
+    padding-bottom: 10px !important;
+}
+.productbanner_btn, .product-cta-btn{
+    margin-top: 10px !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

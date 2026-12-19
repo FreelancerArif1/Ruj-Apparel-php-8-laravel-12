@@ -11,6 +11,8 @@ use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Frontend\FrontendController;
+
+
 use App\Http\Controllers\Backend\PortfolioController;
 use App\Http\Controllers\Backend\ProjectController;
 use App\Http\Controllers\Backend\AboutController;
@@ -39,6 +41,17 @@ use App\Http\Controllers\Backend\OrderTrackingController;
 use App\Http\Controllers\Backend\OrderServiceController;
 use App\Http\Controllers\Backend\StrengthController;
 use App\Http\Controllers\Backend\StrengthsliderController;
+use App\Http\Controllers\Backend\ProductcategoryController;
+
+use App\Http\Controllers\Backend\ProducttextController;
+
+
+
+
+
+
+
+
 
 
 Route::get('/store-cache', function () {
@@ -189,7 +202,12 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/strength-list', [StrengthController::class, 'list'])->name('admin.strength.list');
     Route::resource('strengthslider', StrengthsliderController::class);
     Route::get('/strengthslider-list', [StrengthsliderController::class, 'list'])->name('admin.strengthslider.list');
-
+    Route::resource('productcategory', ProductcategoryController::class);
+    Route::get('/productcategory-list', [ProductcategoryController::class, 'list'])->name('admin.productcategory.list');
+    Route::post('/productcategory-generate-slug', [
+    ProductcategoryController::class,'generateSlug'])->name('admin.productcategory.generateSlug');
+    Route::resource('producttext', ProducttextController::class);
+    Route::get('/producttext-list', [ProducttextController::class, 'list'])->name('admin.producttext.list');
 
 
 
@@ -213,7 +231,10 @@ Route::get('admin/logout', [LoginController::class, 'logout'])->name('admin.logo
 
 
 //public routes
+
 Route::get('/', [FrontendController::class, 'home'])->name('home');
+Route::get('/products', [FrontendController::class, 'products'])->name('products');
+
 Route::get('/about-us', [FrontendController::class, 'about'])->name('about');
 Route::get('/contact-us', [FrontendController::class, 'contact'])->name('contact');
 Route::get('/team', [FrontendController::class, 'team'])->name('team');

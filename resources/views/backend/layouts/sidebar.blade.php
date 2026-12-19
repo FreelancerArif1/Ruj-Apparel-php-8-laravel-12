@@ -545,26 +545,51 @@
                                         </a>
                                     </li>
                                 @endif
-                              <!-- @if (Helper::hasRight('ordertracking.view'))
-                                    <li class="{{ Route::is('ordertracking.index') ? 'active' : '' }}">
-                                        <a href="{{ route('ordertracking.index') }}">
-                                            <span class="sub-item">{{ trans('Order Tracking') }}</span>
-                                        </a>
-                                    </li>
-                                @endif 
-                              @if (Helper::hasRight('orderservice.view'))
-                                    <li class="{{ Route::is('orderservice.index') ? 'active' : '' }}">
-                                        <a href="{{ route('orderservice.index') }}">
-                                            <span class="sub-item">{{ trans('Order Service') }}</span>
-                                        </a>
-                                    </li>
-                                @endif  -->
-                                
                             </ul>
                         </div>
                     </li>
                 @endif
                 <!====================Strength End===========================>
+
+                <!====================product Start===========================>
+                @if (Helper::hasRight('strength.view'))
+                    <li class="nav-item">
+                        <a data-bs-toggle="collapse" href="#product"
+                            aria-expanded="@if (Route::is('service.index')) true @else false @endif">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Products') }}</p>
+                            <span class="caret"></span>
+                        </a>
+                        <div class="collapse @if (
+                        
+                        Route::is('productcategory.index')
+                        
+                        ) show @endif" id="product">
+                            <ul class="nav nav-collapse">
+                                 @if (Helper::hasRight('producttext.view'))
+                                    <li class="{{ Route::is('producttext.index') ? 'active' : '' }}">
+                                        <a href="{{ route('producttext.index') }}">
+                                            <span class="sub-item">{{ trans('Product Text') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                 @if (Helper::hasRight('productcategory.view'))
+                                    <li class="{{ Route::is('productcategory.index') ? 'active' : '' }}">
+                                        <a href="{{ route('productcategory.index') }}">
+                                            <span class="sub-item">{{ trans('Product Category') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                            </ul>
+                        </div>
+                    </li>
+                @endif
+                <!====================product End===========================>
+
+
+
+
+                
 
 
 

@@ -44,7 +44,7 @@ use App\Models\Strengthslider;
 
 use Intervention\Image\Laravel\Facades\Image;
 use Illuminate\Support\Str;
-
+use App\Models\Producttext;
 
 class FrontendController extends Controller
 {
@@ -63,10 +63,13 @@ class FrontendController extends Controller
         $strengthsliders = Strengthslider::where('status', 1)->orderBy('serial', 'asc')->get();
         
         $about = About::where('id', 1)->first();
+        $producttext = Producttext::where('id', 1)->first();
+        
         $servietitle = Servietitle::where('id', 1)->first();
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
         return view('frontend.pages.home', compact(
+            'producttext',
             'strengthsliders',
             'strength',
             'orderservices', 
@@ -102,7 +105,93 @@ class FrontendController extends Controller
     }
 
 
+    public function products()
+    {
+        $categories = [
+            'Womenswear',
+            'Menswear',
+            'Girlswear',
+            'Boyswear',
+            'Loungewear',
+            'Sweaterwear',
+        ];
 
+        // Replace this with your Eloquent query: Product::with('category')->latest()->get();
+        $products = [
+            [
+                'id' => 1,
+                'title' => 'Olive Velvet Blazer',
+                'category' => 'Womenswear',
+                'image' => 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Tailored velvet blazer crafted with premium cotton-blend lining for seasonal layering.',
+            ],
+            [
+                'id' => 2,
+                'title' => 'Plaid Bow-Tie Blouse',
+                'category' => 'Womenswear',
+                'image' => 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Lightweight woven blouse with classic check pattern and soft neck tie detail.',
+            ],
+            [
+                'id' => 3,
+                'title' => 'Cream Knit Sweater',
+                'category' => 'Sweaterwear',
+                'image' => 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Cozy jacquard-knit pullover designed for everyday warmth and comfort.',
+            ],
+            [
+                'id' => 4,
+                'title' => 'Linen Button-Down Shirt',
+                'category' => 'Loungewear',
+                'image' => 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Breathable relaxed-fit linen shirt ideal for resort and casual collections.',
+            ],
+            [
+                'id' => 5,
+                'title' => 'Tailored Waistcoat Set',
+                'category' => 'Womenswear',
+                'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Modern two-piece neutral tailoring with structured shoulders.',
+            ],
+            [
+                'id' => 6,
+                'title' => 'Checkered Flannel Shacket',
+                'category' => 'Menswear',
+                'image' => 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Heavyweight brushed flannel overshirt with dual chest pockets.',
+            ],
+            [
+                'id' => 7,
+                'title' => 'Classic Navy Flannel',
+                'category' => 'Menswear',
+                'image' => 'https://images.unsplash.com/photo-1507680434567-5739c80be1ac?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Yarn-dyed cotton flannel built for durability and soft hand-feel.',
+            ],
+            [
+                'id' => 8,
+                'title' => 'Earth-Tone Grid Jacket',
+                'category' => 'Menswear',
+                'image' => 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Structured plaid jacket in warm neutral tones for autumn-winter lines.',
+            ],
+            [
+                'id' => 9,
+                'title' => 'Girls Denim Midi Skirt',
+                'category' => 'Girlswear',
+                'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Soft-washed cotton denim skirt with elastic back waistband.',
+            ],
+            [
+                'id' => 10,
+                'title' => 'Boys Casual Check Shirt',
+                'category' => 'Boyswear',
+                'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80',
+                'description' => 'Comfortable everyday cotton shirt with reinforced stitching.',
+            ],
+        ];
+        $producttext = Producttext::where('id', 1)->first();
+        return view('frontend.pages.products', compact('producttext', 'categories', 'products'));
+    }
 
 
 
