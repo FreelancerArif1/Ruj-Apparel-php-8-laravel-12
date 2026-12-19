@@ -11,7 +11,7 @@ use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Frontend\FrontendController;
-
+use App\Http\Controllers\Backend\ProductController;
 
 use App\Http\Controllers\Backend\PortfolioController;
 use App\Http\Controllers\Backend\ProjectController;
@@ -208,7 +208,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     ProductcategoryController::class,'generateSlug'])->name('admin.productcategory.generateSlug');
     Route::resource('producttext', ProducttextController::class);
     Route::get('/producttext-list', [ProducttextController::class, 'list'])->name('admin.producttext.list');
-
+    Route::resource('product', ProductController::class);
+    Route::get('/product-list', [ProductController::class, 'list'])->name('admin.product.list');
 
 
 

@@ -35,68 +35,157 @@
         </div>
     </section>
 
-    <!-- 2. GALLERY SECTION (productgaller) -->
-    <section id="productgaller_section" class="productgaller_section">
-        <div class="container">
-            <div class="text-center mb-4">
-                <div class="productgaller_eyebrow">BROWSE BY CATEGORY</div>
-                <h2 class="productgaller_heading"> {!! $producttext->product_page_product_title !!}</h2>
-            </div>
 
-            <!-- Dynamic Category Filter -->
-            <div class="productgaller_filters d-flex flex-wrap justify-content-center gap-2 mb-5">
-                <button type="button" class="productgaller_filter_btn active" data-filter="all">
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="productgaller_section" class="productgaller_section productgaller_section_v2">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="productgaller_eyebrow">BROWSE BY CATEGORY</div>
+            <h2 class="productgaller_heading"> {!! $producttext->product_page_product_title !!}</h2>
+        </div>
+
+        <!-- Horizontal Category Tree Filter (All > Level-1 > Level-2 > Level-3) -->
+        <div class="productgaller_filters productgaller_htree_wrap mb-4" id="productgaller_tree_filters">
+            <div class="productgaller_htree_all">
+                <button type="button"
+                        class="productgaller_filter_btn productgaller_level_btn active is-active-path"
+                        data-filter="all"
+                        data-level="0"
+                        data-path="All">
                     All
                 </button>
-                @foreach($categories as $category)
-                    <button type="button"
-                            class="productgaller_filter_btn"
-                            data-filter="{{ \Illuminate\Support\Str::slug($category) }}">
-                        {{ $category }}
-                    </button>
-                @endforeach
             </div>
 
-            <!-- 5-Column Responsive Grid -->
-            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3" id="productgaller_grid">
-                @foreach($products as $index => $product)
-                    @php
-                        $catSlug = \Illuminate\Support\Str::slug($product['category']);
-                    @endphp
-                    <div class="col productgaller_item"
-                         data-category="{{ $catSlug }}"
-                         data-index="{{ $index }}">
-                        <div class="productgaller_card"
-                             role="button"
-                             data-bs-toggle="modal"
-                             data-bs-target="#productgallerModal"
-                             data-title="{{ $product['title'] }}"
-                             data-category-label="{{ strtoupper($product['category']) }}"
-                             data-image="{{ $product['image'] }}"
-                             data-description="{{ $product['description'] }}">
-                            <span class="productgaller_badge">{{ strtoupper($product['category']) }}</span>
-                            <img src="{{ $product['image'] }}"
-                                 alt="{{ $product['title'] }}"
-                                 class="productgaller_img"
-                                 loading="lazy">
+            <div class="productgaller_htree_arrow" aria-hidden="true">&gt;</div>
+
+            <div class="productgaller_htree_l1_list">
+                @foreach($categoryTree as $mainCat)
+                    <div class="productgaller_htree_l1_row" data-main-slug="{{ $mainCat['slug'] }}">
+                        <div class="productgaller_htree_l1_col">
+                            <button type="button"
+                                    class="productgaller_filter_btn productgaller_level_btn productgaller_lvl_1"
+                                    data-filter="{{ $mainCat['slug'] }}"
+                                    data-level="1"
+                                    data-path="{{ $mainCat['title'] }}">
+                                {{ $mainCat['title'] }}
+                            </button>
                         </div>
+
+                        @if($mainCat['children']->isNotEmpty())
+                            <div class="productgaller_htree_arrow" aria-hidden="true">&gt;</div>
+
+                            <div class="productgaller_htree_l2_list">
+                                @foreach($mainCat['children'] as $lvl2)
+                                    <div class="productgaller_htree_l2_row">
+                                        <div class="productgaller_htree_l2_col">
+                                            <button type="button"
+                                                    class="productgaller_filter_btn productgaller_level_btn productgaller_lvl_2"
+                                                    data-filter="{{ $lvl2['slug'] }}"
+                                                    data-parent-filter="{{ $mainCat['slug'] }}"
+                                                    data-level="2"
+                                                    data-path="{{ $mainCat['title'] }} > {{ $lvl2['title'] }}">
+                                                {{ $lvl2['title'] }}
+                                            </button>
+                                        </div>
+
+                                        @if($lvl2['children']->isNotEmpty())
+                                            <div class="productgaller_htree_arrow" aria-hidden="true">&gt;</div>
+
+                                            <div class="productgaller_htree_l3_list">
+                                                @foreach($lvl2['children'] as $lvl3)
+                                                    <button type="button"
+                                                            class="productgaller_filter_btn productgaller_level_btn productgaller_lvl_3"
+                                                            data-filter="{{ $lvl3['slug'] }}"
+                                                            data-parent-filter="{{ $lvl2['slug'] }}"
+                                                            data-root-filter="{{ $mainCat['slug'] }}"
+                                                            data-level="3"
+                                                            data-path="{{ $mainCat['title'] }} > {{ $lvl2['title'] }} > {{ $lvl3['title'] }}">
+                                                        {{ $lvl3['title'] }}
+                                                    </button>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
                 @endforeach
             </div>
+        </div>
 
-            <!-- Load More & Count -->
-            <div class="text-center mt-5">
-                <button type="button" id="productgaller_load_more" class="btn productgaller_load_btn">
-                    LOAD MORE
-                </button>
-                <div class="productgaller_count mt-2" id="productgaller_count_text">
-                    Showing 0 products
+        <!-- Active Breadcrumb (1 > 2 > 3 in red) -->
+        <div class="text-center mb-5">
+            <span class="productgaller_active_path" id="productgaller_active_path">All</span>
+        </div>
+
+        <!-- 5-Column Responsive Grid -->
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 productgaller_grid_wrap" id="productgaller_grid">
+            @foreach($products as $index => $product)
+                @php
+                    $catLabel = $product['category'] ?? 'Uncategorized';
+                    $catSlug  = $product['category_slug'] ?? \Illuminate\Support\Str::slug($catLabel);
+                    $allSlugs = $product['filter_slugs'] ?? $catSlug;
+                    $title    = $product['title'] ?? '';
+                    $image    = $product['image'] ?? '';
+                    $desc     = trim(strip_tags($product['description'] ?? ''));
+                @endphp
+                <div class="col productgaller_item productgaller_item_card"
+                     data-category="{{ $catSlug }}"
+                     data-categories="{{ $allSlugs }}"
+                     data-index="{{ $index }}">
+                    <div class="productgaller_card productgaller_modal_trigger"
+                         role="button"
+                         tabindex="0"
+                         data-productgaller-modal-target="#productgallerModal"
+                         data-title="{{ $title }}"
+                         data-category-label="{{ strtoupper($catLabel) }}"
+                         data-image="{{ $image }}"
+                         data-description="{{ $desc }}">
+                        <span class="productgaller_badge">{{ strtoupper($catLabel) }}</span>
+                        <img src="{{ $image }}"
+                             alt="{{ $title }}"
+                             class="productgaller_img productgaller_img_fit"
+                             loading="lazy">
+                    </div>
                 </div>
+            @endforeach
+        </div>
+
+        <!-- Load More & Count -->
+        <div class="text-center mt-5">
+            <button type="button" id="productgaller_load_more" class="btn productgaller_load_btn">
+                LOAD MORE
+            </button>
+            <div class="productgaller_count mt-2" id="productgaller_count_text">
+                Showing 0 products
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Bootstrap Dynamic Modal for Gallery -->
+
+
+
+
+
+
+
+
+
+
+
     <div class="modal fade productgaller_modal" id="productgallerModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content productgaller_modal_content">

@@ -27,6 +27,26 @@ class Productcategory extends Model
         return $this->belongsTo(Productcategory::class, 'parent_id');
     }
 
+    public function getBreadcrumbPathAttribute(): string
+    {
+        $names = [];
+        $current = $this;
+        $visited = [];
+
+        while ($current && !in_array($current->id, $visited, true)) {
+            $visited[] = $current->id;
+            $title = trim((string) ($current->title ?? $current->name ?? ''));
+            if ($title !== '') {
+                $names[] = e($title);
+            }
+
+            $current = $current->relationLoaded('parent')
+                ? $current->parent
+                : $current->parent()->first();
+        }
+
+        return empty($names) ? '-' : implode(' / ', $names);
+    }
     // Direct Child Categories
     public function children()
     {
@@ -59,4 +79,8 @@ class Productcategory extends Model
 
         return implode(' / ', $path);
     }
+
+   
+
+
 }

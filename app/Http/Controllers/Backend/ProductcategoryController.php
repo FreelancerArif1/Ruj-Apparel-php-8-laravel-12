@@ -18,7 +18,29 @@ class ProductcategoryController extends Controller
     /**
      * Display listing.
      */
+  public function getBreadcrumbPathAttribute(): string
+    {
+        $names = [];
+        $current = $this;
+        $visited = [];
 
+        while ($current && !in_array($current->id, $visited, true)) {
+            $visited[] = $current->id;
+            $title = $current->title ?? $current->name ?? null;
+            if ($title) {
+                $names[] = e($title);
+            }
+            $current = $current->relationLoaded('parent')
+                ? $current->parent
+                : $current->parent()->first();
+        }
+
+        if (empty($names)) {
+            return '-';
+        }
+
+        return implode(' / ', $names) . ' /';
+    }
     public function generateSlug(Request $request)
     {
         $request->validate([
@@ -70,16 +92,16 @@ class ProductcategoryController extends Controller
     /**
      * DataTable List.
      */
-    public function list(Request $request)
+  public function list(Request $request)
     {
-        $data = Productcategory::with('parent')
+        $data = Productcategory::with('parent.parent.parent.parent')
             ->orderBy('id', 'desc');
 
         return Datatables::of($data)
 
             ->addColumn('parent_category', function ($row) {
                 return $row->parent
-                    ? $row->parent->full_path
+                    ? $row->parent->breadcrumb_path
                     : 'Main Category';
             })
 

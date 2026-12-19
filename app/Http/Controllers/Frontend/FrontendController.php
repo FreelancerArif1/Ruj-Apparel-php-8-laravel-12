@@ -45,6 +45,10 @@ use App\Models\Strengthslider;
 use Intervention\Image\Laravel\Facades\Image;
 use Illuminate\Support\Str;
 use App\Models\Producttext;
+use App\Models\Product;
+use App\Models\Productcategory;
+
+
 
 class FrontendController extends Controller
 {
@@ -105,93 +109,102 @@ class FrontendController extends Controller
     }
 
 
-    public function products()
-    {
-        $categories = [
-            'Womenswear',
-            'Menswear',
-            'Girlswear',
-            'Boyswear',
-            'Loungewear',
-            'Sweaterwear',
-        ];
 
-        // Replace this with your Eloquent query: Product::with('category')->latest()->get();
-        $products = [
-            [
-                'id' => 1,
-                'title' => 'Olive Velvet Blazer',
-                'category' => 'Womenswear',
-                'image' => 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Tailored velvet blazer crafted with premium cotton-blend lining for seasonal layering.',
-            ],
-            [
-                'id' => 2,
-                'title' => 'Plaid Bow-Tie Blouse',
-                'category' => 'Womenswear',
-                'image' => 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Lightweight woven blouse with classic check pattern and soft neck tie detail.',
-            ],
-            [
-                'id' => 3,
-                'title' => 'Cream Knit Sweater',
-                'category' => 'Sweaterwear',
-                'image' => 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Cozy jacquard-knit pullover designed for everyday warmth and comfort.',
-            ],
-            [
-                'id' => 4,
-                'title' => 'Linen Button-Down Shirt',
-                'category' => 'Loungewear',
-                'image' => 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Breathable relaxed-fit linen shirt ideal for resort and casual collections.',
-            ],
-            [
-                'id' => 5,
-                'title' => 'Tailored Waistcoat Set',
-                'category' => 'Womenswear',
-                'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Modern two-piece neutral tailoring with structured shoulders.',
-            ],
-            [
-                'id' => 6,
-                'title' => 'Checkered Flannel Shacket',
-                'category' => 'Menswear',
-                'image' => 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Heavyweight brushed flannel overshirt with dual chest pockets.',
-            ],
-            [
-                'id' => 7,
-                'title' => 'Classic Navy Flannel',
-                'category' => 'Menswear',
-                'image' => 'https://images.unsplash.com/photo-1507680434567-5739c80be1ac?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Yarn-dyed cotton flannel built for durability and soft hand-feel.',
-            ],
-            [
-                'id' => 8,
-                'title' => 'Earth-Tone Grid Jacket',
-                'category' => 'Menswear',
-                'image' => 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Structured plaid jacket in warm neutral tones for autumn-winter lines.',
-            ],
-            [
-                'id' => 9,
-                'title' => 'Girls Denim Midi Skirt',
-                'category' => 'Girlswear',
-                'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Soft-washed cotton denim skirt with elastic back waistband.',
-            ],
-            [
-                'id' => 10,
-                'title' => 'Boys Casual Check Shirt',
-                'category' => 'Boyswear',
-                'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80',
-                'description' => 'Comfortable everyday cotton shirt with reinforced stitching.',
-            ],
-        ];
-        $producttext = Producttext::where('id', 1)->first();
-        return view('frontend.pages.products', compact('producttext', 'categories', 'products'));
-    }
+public function products()
+{
+    $allCategories = Productcategory::where('status', 1)
+        ->orderBy('serial', 'asc')
+        ->orderBy('title', 'asc')
+        ->get(['id', 'title', 'slug', 'parent_id']);
+
+    $byParent = $allCategories->groupBy('parent_id');
+    $byId = $allCategories->keyBy('id');
+
+    $buildTree = function ($parentId = null, $level = 1) use (&$buildTree, $byParent) {
+        return ($byParent->get($parentId) ?? collect())->map(function ($cat) use (&$buildTree, $level) {
+            $slug = $cat->slug ?: Str::slug($cat->title);
+            return [
+                'id'       => $cat->id,
+                'title'    => $cat->title,
+                'slug'     => $slug,
+                'level'    => $level,
+                'children' => $level < 3 ? $buildTree($cat->id, $level + 1) : collect(),
+            ];
+        });
+    };
+
+    $categoryTree = $buildTree(null, 1);
+
+    // Collect self + all descendant slugs for cascading filters
+    $getDescendantSlugs = function ($categoryId) use (&$getDescendantSlugs, $byParent, $byId) {
+        $slugs = [];
+        if (isset($byId[$categoryId])) {
+            $cat = $byId[$categoryId];
+            $slugs[] = $cat->slug ?: Str::slug($cat->title);
+        }
+
+        foreach ($byParent->get($categoryId) ?? collect() as $child) {
+            $slugs = array_merge($slugs, $getDescendantSlugs($child->id));
+        }
+
+        return array_values(array_unique($slugs));
+    };
+
+    // Ancestor chain for breadcrumb display (1 > 2 > 3)
+    $getAncestors = function ($categoryId) use ($byId) {
+        $chain = [];
+        $visited = [];
+        $currId = $categoryId;
+
+        while ($currId && isset($byId[$currId]) && !in_array($currId, $visited, true)) {
+            $visited[] = $currId;
+            $cat = $byId[$currId];
+            $chain[] = [
+                'title' => $cat->title,
+                'slug'  => $cat->slug ?: Str::slug($cat->title),
+            ];
+            $currId = $cat->parent_id;
+        }
+
+        return array_reverse($chain);
+    };
+
+    $products = Product::with('category')
+        ->where('status', 1)
+        ->orderBy('serial', 'asc')
+        ->latest('id')
+        ->get()
+        ->map(function ($product) use ($getAncestors) {
+            $chain = $product->category_id ? $getAncestors($product->category_id) : [];
+            $categoryTitle = $product->category?->title ?? 'Uncategorized';
+            $categorySlug  = $product->category?->slug ?: Str::slug($categoryTitle);
+
+            $image = $product->image ?: 'assets/images/placeholder.png';
+            if (!Str::startsWith($image, ['http://', 'https://'])) {
+                $image = asset(ltrim($image, '/'));
+            }
+
+            return [
+                'id'            => $product->id,
+                'title'         => $product->title,
+                'category'      => $categoryTitle,
+                'category_slug' => $categorySlug,
+                // Space-separated ancestors so Main matches Main+L2+L3, and L2 matches L2+L3
+                'filter_slugs'  => collect($chain)->pluck('slug')->implode(' '),
+                'breadcrumb'    => collect($chain)->pluck('title')->implode(' > '),
+                'image'         => $image,
+                'description'   => $product->description ?? '',
+            ];
+        });
+
+    $producttext = Producttext::where('id', 1)->first();
+
+    return view('frontend.pages.products', compact(
+        'producttext',
+        'categoryTree',
+        'products'
+    ));
+}
 
 
 

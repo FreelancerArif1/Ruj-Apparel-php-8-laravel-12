@@ -149,6 +149,9 @@ $(document).on('click', '#EditFormSubmitBtn', function(e) {
                     });
                 }
             }
+         
+
+
         });
     }
 });
@@ -201,3 +204,26 @@ $(document).on('click', '.deleteBtn', function(e) {
 setTimeout(() => {
     $('.alert').hide();
 }, 3500);
+
+
+
+function showValidationErrors(errors, formId) {
+
+    let form = $(formId);
+
+    // Clear previous errors
+    form.find('.text-danger').remove();
+    form.find('.is-invalid').removeClass('is-invalid');
+
+    $.each(errors, function(key, value) {
+
+        let input = form.find('[name="' + key + '"]');
+
+        input.addClass('is-invalid');
+
+        input.after(
+            '<span class="text-danger d-block">' + value[0] + '</span>'
+        );
+
+    });
+}

@@ -562,7 +562,9 @@
                         </a>
                         <div class="collapse @if (
                         
-                        Route::is('productcategory.index')
+                        Route::is('productcategory.index') ||
+                        Route::is('producttext.index') ||
+                        Route::is('product.index')
                         
                         ) show @endif" id="product">
                             <ul class="nav nav-collapse">
@@ -577,6 +579,13 @@
                                     <li class="{{ Route::is('productcategory.index') ? 'active' : '' }}">
                                         <a href="{{ route('productcategory.index') }}">
                                             <span class="sub-item">{{ trans('Product Category') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                 @if (Helper::hasRight('product.view'))
+                                    <li class="{{ Route::is('product.index') ? 'active' : '' }}">
+                                        <a href="{{ route('product.index') }}">
+                                            <span class="sub-item">{{ trans('Products') }}</span>
                                         </a>
                                     </li>
                                 @endif
