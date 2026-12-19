@@ -1,11 +1,16 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    // =====================================
+    // 1. CATEGORY FILTER ELEMENTS
+    // =====================================
+
     const filterButtons = Array.from(
         document.querySelectorAll('.productgaller_filter_btn')
     );
 
     const grid = document.getElementById('productgaller_grid');
+
     const items = grid
         ? Array.from(grid.querySelectorAll('.productgaller_item'))
         : [];
@@ -19,14 +24,16 @@ document.addEventListener('DOMContentLoaded', function () {
     let activeFilter = 'all';
     let visibleLimit = itemsPerBatch;
 
-    // Normalize category slugs
     const normalizeSlug = slug => (slug || '').trim().toLowerCase();
 
-    // Get selected category from URL
     const urlParams = new URLSearchParams(window.location.search);
     const selectedCategory = normalizeSlug(urlParams.get('category'));
 
-    // Update category selection and parent hierarchy
+
+    // =====================================
+    // 2. CATEGORY HIERARCHY
+    // =====================================
+
     function setActiveHierarchy(clickedBtn) {
 
         filterButtons.forEach(btn => {
@@ -55,7 +62,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Filter products
+
+    // =====================================
+    // 3. PRODUCT FILTER
+    // =====================================
+
     function updateGallery() {
 
         const matchedItems = items.filter(item => {
@@ -96,7 +107,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Category button click
+
+    // =====================================
+    // 4. CATEGORY BUTTON CLICK
+    // =====================================
+
     filterButtons.forEach(btn => {
 
         btn.addEventListener('click', function () {
@@ -113,7 +128,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-    // AUTO SELECT CATEGORY FROM URL
+
+    // =====================================
+    // 5. AUTO SELECT CATEGORY FROM URL
+    // =====================================
+
     if (selectedCategory) {
 
         const selectedBtn = filterButtons.find(btn =>
@@ -126,20 +145,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
             activeFilter = selectedCategory;
 
-            console.log('Selected category:', selectedCategory);
-
         } else {
 
-            console.warn(
-                'Category not found in category tree:',
-                selectedCategory
-            );
+            console.warn('Category not found:', selectedCategory);
 
         }
-
     }
 
-    // Load More
+
+    // =====================================
+    // 6. LOAD MORE
+    // =====================================
+
     if (loadMoreBtn) {
 
         loadMoreBtn.addEventListener('click', function () {
@@ -152,10 +169,222 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }
 
-    // INITIAL GALLERY LOAD
+
+    // =====================================
+    // 7. PRODUCT MODAL ELEMENTS
+    // =====================================
+
+    const modalEl = document.getElementById('productgallerModal');
+
+    let activeTrigger = null;
+
+
+    // Populate modal content
+    function populateModal(trigger) {
+
+        if (!trigger || !modalEl) return;
+
+        const titleEl = document.getElementById('productgaller_modal_title');
+        const catEl = document.getElementById('productgaller_modal_category');
+        const descEl = document.getElementById('productgaller_modal_desc');
+        const imgEl = document.getElementById('productgaller_modal_img');
+
+        if (titleEl) {
+            titleEl.textContent = trigger.dataset.title || '';
+        }
+
+        if (catEl) {
+            catEl.textContent = trigger.dataset.categoryLabel || '';
+        }
+
+        if (descEl) {
+            descEl.textContent = trigger.dataset.description || '';
+        }
+
+        if (imgEl) {
+            imgEl.src = trigger.dataset.image || '';
+            imgEl.alt = trigger.dataset.title || 'Product image';
+        }
+    }
+
+
+    // =====================================
+    // 8. OPEN MODAL
+    // =====================================
+
+    function openSafeModal(trigger) {
+
+        if (!modalEl) return;
+
+        activeTrigger = trigger;
+
+        populateModal(trigger);
+
+        if (window.bootstrap && typeof window.bootstrap.Modal === 'function') {
+
+            try {
+
+                window.bootstrap.Modal
+                    .getOrCreateInstance(modalEl)
+                    .show();
+
+                return;
+
+            } catch (error) {
+
+                console.error('Bootstrap modal error:', error);
+
+            }
+        }
+
+        // Fallback modal
+        modalEl.classList.add('show', 'productgaller_modal_open');
+
+        modalEl.style.display = 'block';
+
+        modalEl.removeAttribute('aria-hidden');
+
+        document.body.classList.add(
+            'modal-open',
+            'productgaller_modal_locked'
+        );
+
+        if (!document.getElementById('productgaller_fallback_backdrop')) {
+
+            const backdrop = document.createElement('div');
+
+            backdrop.id = 'productgaller_fallback_backdrop';
+
+            backdrop.className =
+                'modal-backdrop fade show productgaller_backdrop_fallback';
+
+            document.body.appendChild(backdrop);
+        }
+    }
+
+
+    // =====================================
+    // 9. CLOSE MODAL
+    // =====================================
+
+    function closeSafeModal() {
+
+        if (!modalEl) return;
+
+        if (window.bootstrap && typeof window.bootstrap.Modal === 'function') {
+
+            const instance = window.bootstrap.Modal.getInstance(modalEl);
+
+            if (instance) {
+                instance.hide();
+                return;
+            }
+        }
+
+        modalEl.classList.remove('show', 'productgaller_modal_open');
+
+        modalEl.style.display = 'none';
+
+        modalEl.setAttribute('aria-hidden', 'true');
+
+        document.body.classList.remove(
+            'modal-open',
+            'productgaller_modal_locked'
+        );
+
+        const backdrop = document.getElementById(
+            'productgaller_fallback_backdrop'
+        );
+
+        if (backdrop) {
+            backdrop.remove();
+        }
+    }
+
+
+    // =====================================
+    // 10. PRODUCT CARD CLICK
+    // =====================================
+
+    if (grid) {
+
+        grid.addEventListener('click', function (e) {
+
+            const trigger = e.target.closest('.productgaller_card');
+
+            if (!trigger) return;
+
+            e.preventDefault();
+
+            e.stopPropagation();
+
+            openSafeModal(trigger);
+
+        });
+
+    }
+
+
+    // =====================================
+    // 11. MODAL CLOSE BUTTON
+    // =====================================
+
+    if (modalEl) {
+
+        modalEl.addEventListener('show.bs.modal', function (event) {
+
+            populateModal(event.relatedTarget || activeTrigger);
+
+        });
+
+        modalEl.querySelectorAll('[data-bs-dismiss="modal"], .btn-close')
+            .forEach(btn => {
+
+                btn.addEventListener('click', function (e) {
+
+                    e.preventDefault();
+
+                    closeSafeModal();
+
+                });
+
+            });
+
+        modalEl.addEventListener('click', function (e) {
+
+            if (e.target === modalEl) {
+                closeSafeModal();
+            }
+
+        });
+
+        modalEl.addEventListener('hidden.bs.modal', function () {
+
+            activeTrigger = null;
+
+        });
+    }
+
+
+    // =====================================
+    // 12. FALLBACK BACKDROP CLICK
+    // =====================================
+
+    document.addEventListener('click', function (e) {
+
+        if (e.target && e.target.id === 'productgaller_fallback_backdrop') {
+
+            closeSafeModal();
+
+        }
+
+    });
+
+
+    // =====================================
+    // 13. INITIALIZE GALLERY
+    // =====================================
+
     updateGallery();
-
-
-    // KEEP YOUR EXISTING MODAL JAVASCRIPT BELOW THIS LINE
 
 });
