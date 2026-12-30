@@ -12,7 +12,7 @@ use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Backend\ProductController;
-
+use App\Http\Controllers\Backend\SampleimageController;
 use App\Http\Controllers\Backend\PortfolioController;
 use App\Http\Controllers\Backend\ProjectController;
 use App\Http\Controllers\Backend\AboutController;
@@ -42,6 +42,9 @@ use App\Http\Controllers\Backend\OrderServiceController;
 use App\Http\Controllers\Backend\StrengthController;
 use App\Http\Controllers\Backend\StrengthsliderController;
 use App\Http\Controllers\Backend\ProductcategoryController;
+
+use App\Http\Controllers\Backend\SampledevelopmentController;
+
 
 use App\Http\Controllers\Backend\ProducttextController;
 
@@ -210,7 +213,10 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/producttext-list', [ProducttextController::class, 'list'])->name('admin.producttext.list');
     Route::resource('product', ProductController::class);
     Route::get('/product-list', [ProductController::class, 'list'])->name('admin.product.list');
-
+    Route::resource('sampledevelopment', SampledevelopmentController::class);
+    Route::get('/sampledevelopment-list', [ SampledevelopmentController::class,'list'])->name('admin.sampledevelopment.list');
+    Route::resource('sampleimage', SampleimageController::class);
+    Route::get('/sampleimage-list', [SampleimageController::class, 'list'])->name('admin.sampleimage.list');
 
 
 
@@ -251,3 +257,4 @@ Route::get('/careers', [FrontendController::class, 'careers'])->name('careers');
 Route::get('/careers/{slug}', [FrontendController::class, 'careerSingle'])->name('career.single');
 Route::post('/career-submit', [FrontendController::class, 'careerSubmit'])->name('career.submit');
 Route::get('/service/{slug}', [FrontendController::class, 'singleService'])->name('single.service');
+Route::get('/sample-development/{slug}', [FrontendController::class, 'singleSample'])->name('single.sample');

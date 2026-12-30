@@ -892,49 +892,84 @@
                 <div class="sample-slider-box h-100">
                     <div class="swiper sample-swiper h-100" id="sampleSwiper">
                         <div class="swiper-wrapper">
-                            @foreach($slides as $slide)
+                            @foreach($sampledevelopments as $slide)
+                            
                                 <div class="swiper-slide sample-slide">
-                                    <img src="{{ $slide->image }}" alt="{{ $slide->title }}" class="sample-slide-img">
+                                    @if($slide->image)
+                                        <img src="{{ asset($slide->image) }}"
+                                            alt="{{ $slide->title }}"
+                                            class="sample-slide-img">
+                                    @endif
                                     <div class="sample-slide-scrim"></div>
-
                                     <div class="sample-slide-caption">
-                                        <span class="sample-slide-icon" aria-hidden="true">
-                                            <i class="fa {{ $slide->icon ?? 'fa-scissors' }}"></i>
-                                        </span>
                                         <div>
-                                            <h3 class="sample-slide-title">{{ $slide->title }}</h3>
-                                            <p class="sample-slide-subtitle">{{ $slide->subtitle }}</p>
+                                            <a href="/sample-development/{{ $slide->add_info_1 }}"> 
+                                            <h3 class="sample-slide-title">
+                                                {{ $slide->title }}
+                                            </h3>
+                                            
+                                            <p class="sample-slide-subtitle">
+                                                {{ $slide->short_description }}
+                                            </p>
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
-                        <button type="button" class="sample-nav-btn sample-prev-btn" aria-label="Previous slide">
+                        <button type="button"
+                            class="sample-nav-btn sample-prev-btn"
+                            aria-label="Previous slide">
                             &#8249;
                         </button>
-                        <button type="button" class="sample-nav-btn sample-next-btn" aria-label="Next slide">
+                        <button type="button"
+                            class="sample-nav-btn sample-next-btn"
+                            aria-label="Next slide">
                             &#8250;
                         </button>
                         <div class="swiper-pagination sample-pagination"></div>
                     </div>
+
                 </div>
             </div>
             <div class="col-12 col-lg-3">
                 <div class="sample-side-stack h-100">
-                    @foreach($sideCards as $card)
-                        <a href="{{ $card->url ?? '#' }}" class="sample-side-card">
-                            <img src="{{ $card->image }}" alt="{{ $card->title }}" class="sample-side-img">
+
+                    @foreach($sampledevelopments->sortByDesc('id')->take(2) as $card)
+
+                        <a href="{{ url('/sample-development/' . $card->add_info_1) }}"
+                            class="sample-side-card">
+
+                            @if($card->banner)
+                                <img src="{{ asset($card->image) }}"
+                                    alt="{{ $card->title }}"
+                                    class="sample-side-img">
+                            @endif
+
                             <div class="sample-side-scrim"></div>
+
                             <div class="sample-side-content">
-                                <h3 class="sample-side-title">{{ $card->title }}</h3>
-                                <p class="sample-side-subtitle">{{ $card->subtitle }}</p>
+
+                                <h3 class="sample-side-title">
+                                    {{ $card->title }}
+                                </h3>
+
+                                <p class="sample-side-subtitle">
+                                    {{ $card->short_description }}
+                                </p>
+
                             </div>
-                            <span class="sample-side-arrow" aria-hidden="true">&#8599;</span>
+
+                            <span class="sample-side-arrow" aria-hidden="true">
+                                &#8599;
+                            </span>
+
                         </a>
+
                     @endforeach
+
                 </div>
             </div>
-
         </div>
         <div class="row g-3 mt-1">
             <div class="col-12 col-md-4">

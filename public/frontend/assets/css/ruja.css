@@ -1140,7 +1140,7 @@ justify-content: flex-start;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f69520;
+    /* background: #f69520; */
     border: 1px solid #f38a0a;
     border-radius: 50%;
     color: #fff;
@@ -1149,7 +1149,7 @@ justify-content: flex-start;
 }
 
 .strengths-peek-link:hover {
-    background: #fff;
+    background: #f69520;
     color: #333;
 }
 .strengths-controls {
@@ -1635,7 +1635,7 @@ justify-content: flex-start;
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background-color: #f69520;
+    /* background-color: #f69520; */
     border: 1px solid #f08a0f;
     color: #fff;
     font-size: 0.78rem;
@@ -1934,7 +1934,7 @@ justify-content: flex-start;
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background-color: #f69520;
+    /* background-color: #f69520; */
     border: 1px solid #f69520;
     color: #ffffff;
     font-size: 0.72rem;
@@ -4219,8 +4219,17 @@ text-align: justify !important;
     margin-top: 10px !important;
 }
 
+.sampleimage_single{
+    margin-top: 20px;
+}
 
 
+.sampleimage_single img{
+    max-height: 200px;
+    object-fit: cover;
+    background: #d3d3d3;
+    border-radius: 7px;
+}
 
 
 

@@ -595,7 +595,48 @@
                 @endif
                 <!====================product End===========================>
 
-
+                <!====================sampledevelopment Start===========================>
+                @if (Helper::hasRight('sampledevelopment.view'))
+                    <li class="nav-item">
+                        <a data-bs-toggle="collapse" href="#sampledevelopment"
+                            aria-expanded="@if (Route::is('sampledevelopment.index')) true @else false @endif">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Sample Development') }}</p>
+                            <span class="caret"></span>
+                        </a>
+                        <div class="collapse @if (
+                        
+                        Route::is('sampledevelopment.index')
+                        
+                        ) show @endif" id="sampledevelopment">
+                            <ul class="nav nav-collapse">
+                                 @if (Helper::hasRight('sampledevelopment.view'))
+                                    <li class="{{ Route::is('sampledevelopment.index') ? 'active' : '' }}">
+                                        <a href="{{ route('sampledevelopment.index') }}">
+                                            <span class="sub-item">{{ trans('Samples') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                @if (Helper::hasRight('sampleimage.view'))
+                                    <li class="{{ Route::is('sampleimage.index') ? 'active' : '' }}">
+                                        <a href="{{ route('sampleimage.index') }}">
+                                            <span class="sub-item">{{ trans('Sample Image ') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                 <!-- 
+                                 @if (Helper::hasRight('product.view'))
+                                    <li class="{{ Route::is('product.index') ? 'active' : '' }}">
+                                        <a href="{{ route('product.index') }}">
+                                            <span class="sub-item">{{ trans('Products') }}</span>
+                                        </a>
+                                    </li>
+                                @endif -->
+                            </ul>
+                        </div>
+                    </li>
+                @endif
+                <!====================sampledevelopment End===========================>
 
 
                 

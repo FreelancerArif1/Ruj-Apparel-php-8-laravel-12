@@ -41,13 +41,13 @@ use App\Models\OrderTracking;
 use App\Models\OrderService;
 use App\Models\Strength;
 use App\Models\Strengthslider;
-
+use App\Models\Sampledevelopment;
 use Intervention\Image\Laravel\Facades\Image;
 use Illuminate\Support\Str;
 use App\Models\Producttext;
 use App\Models\Product;
 use App\Models\Productcategory;
-
+use App\Models\Sampleimage;
 
 
 class FrontendController extends Controller
@@ -64,6 +64,7 @@ class FrontendController extends Controller
         $currentOrder = OrderTracking::where('active', 1)->where('homepage', 1)->first();
         $strength = Strength::first();
         $orderservices = OrderService::where('status', 1)->orderBy('serial', 'asc')->get();
+        $sampledevelopments = Sampledevelopment::where('status', 1)->orderBy('serial', 'asc')->get();
         $strengthsliders = Strengthslider::where('status', 1)->orderBy('serial', 'asc')->get();
         $parentIds = [1, 2, 3];
 
@@ -86,6 +87,7 @@ class FrontendController extends Controller
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
         return view('frontend.pages.home', compact(
+            'sampledevelopments',
             'productcategoryhomepage',
             'producttext',
             'strengthsliders',
@@ -231,6 +233,13 @@ public function products()
         $services = Service::where('status', 1)->orderBy('serial', 'asc')->get();
         $single = Service::where('slug', $slug)->first();
         return view('frontend.pages.singleService', compact('single','services'));
+    }
+    public function singleSample($slug)
+    {
+        $single = Sampledevelopment::where('add_info_1', $slug)->first();
+        $sampleimages = Sampleimage::where('status', 1)->orderBy('serial', 'asc')->get();
+
+        return view('frontend.pages.singleSample', compact('single', 'sampleimages'));
     }
 
     public function singleCompany($slug)

@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', 'News | ' . Helper::getSettings('application_name') ?? 'Ruja Apparels')
+@section('title', 'Service | ' . Helper::getSettings('application_name') ?? 'Ruja Apparels')
 @section('content')
 
 <style>
