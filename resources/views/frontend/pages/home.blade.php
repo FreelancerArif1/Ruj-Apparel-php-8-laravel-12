@@ -1052,13 +1052,25 @@
 
                 {{-- 4th Block: Our Sample Process Stepper --}}
                 <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
-                
-
-
-
-
-
                     <div class="sample-process-box">
+                        <div class="sample-process-heading">{{ $process->label }}</div>
+
+                        <div class="sample-process-steps">
+                            @foreach($process->steps as $index => $step)
+                                <div class="sample-process-step">
+                                    <span class="sample-process-circle">{{ $step->number }}</span>
+                                    <span class="sample-process-caption">{!! nl2br(e($step->title)) !!}</span>
+                                </div>
+
+                                @if(!$loop->last)
+                                    <span class="sample-process-connector" aria-hidden="true"></span>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
+
+
+                    <!-- <div class="sample-process-box">
                         <div class="sample-process-heading">Our Sample Process</div>
 
                         <div class="sample-process-steps">
@@ -1083,16 +1095,13 @@
                                 <span class="sample-process-connector" aria-hidden="true"></span>
                         </div>
 
-                    </div>
+                    </div> -->
 
 
 
 
 
-
-
-
-
+                    
                 </div>
 
             </div>
