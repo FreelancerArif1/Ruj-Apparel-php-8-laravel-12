@@ -818,12 +818,6 @@
         'approval_label' => 'FIRST SAMPLE APPROVAL',
         'approval_value' => '96%+',
         'approval_sub' => 'High first-time approval rate built on precision & expertise.',
-        'categories_label' => 'SAMPLE CATEGORIES',
-        'categories' => [
-            ['Fit Samples', 'Proto Samples'],
-            ['PP Samples', 'Size Sets'],
-            ['TOP Samples', 'Pre-Production'],
-        ],
     ];
 
     $sectionData = $sampleSection ?? $sampleSection;
@@ -873,17 +867,15 @@
                     </div>
 
                     <h2 class="sample-heading">
-                        {{ $sectionData->title_start }}<br>
-                        <span class="sample-heading-light">{{ $sectionData->title_connector }}</span>
-                        <span class="sample-heading-italic">{{ $sectionData->title_accent }}</span>
+                        <span class="sample-heading-light">{!! $sampletext->main_title !!}</span>
                     </h2>
 
-                    <p class="sample-description">
-                        {{ $sectionData->description }}
-                    </p>
+                    <div class="sample-description">
+                       {!! $sampletext->main_description !!}
+                    </div>
 
-                    <a href="{{ $sectionData->cta_url }}" class="sample-cta-btn">
-                        <span>{{ $sectionData->cta_text }}</span>
+                    <a href="#" class="sample-cta-btn">
+                        <span>Explore Sample Development</span>
                         <span aria-hidden="true">&#8599;</span>
                     </a>
                 </div>
@@ -974,47 +966,39 @@
         <div class="row g-3 mt-1">
             <div class="col-12 col-md-4">
                 <div class="sample-metric-card h-100">
-                    <div class="sample-metric-label">{{ $metrics->turnaround_label }}</div>
+                    <div class="sample-metric-label">{!! $sampletext->turnaround_time_title !!}</div>
                     <div class="sample-metric-main">
                         <span class="sample-metric-icon" aria-hidden="true">
-                            <i class="fa fa-clock-o"></i>
+                           {!! $sampletext->turnaround_time_icon !!}
                         </span>
-                        <span class="sample-metric-value">{{ $metrics->turnaround_value }}</span>
+                        <span class="sample-metric-value">{!! $sampletext->turnaround_time_count !!}</span>
                     </div>
-                    <p class="sample-metric-sub">{{ $metrics->turnaround_sub }}</p>
+                    <p class="sample-metric-sub">{!! $sampletext->turnaround_time_description !!}</p>
                 </div>
             </div>
             <div class="col-12 col-md-4">
                 <div class="sample-metric-card h-100">
-                    <div class="sample-metric-label">{{ $metrics->approval_label }}</div>
+                    <div class="sample-metric-label">{!! $sampletext->first_sample_title !!}</div>
                     <div class="sample-metric-main">
                         <span class="sample-metric-icon" aria-hidden="true">
-                            <i class="fa fa-certificate"></i>
+                            {!! $sampletext->first_sample_icon !!}
                         </span>
-                        <span class="sample-metric-value">{{ $metrics->approval_value }}</span>
+                        <span class="sample-metric-value">{!! $sampletext->first_sample_count !!}</span>
                     </div>
-                    <p class="sample-metric-sub">{{ $metrics->approval_sub }}</p>
+                    <p class="sample-metric-sub">{!! $sampletext->first_sample_description !!}</p>
                 </div>
             </div>
             <div class="col-12 col-md-4">
                 <div class="sample-metric-card h-100">
-                    <div class="sample-metric-label">{{ $metrics->categories_label }}</div>
+                    <div class="sample-metric-label">SAMPLE CATEGORIES</div>
                     <div class="row g-2 sample-categories-grid">
-                        @foreach($metrics->categories as $pair)
+                        @foreach($samplecategories as $pair)
                             <div class="col-6">
                                 <div class="sample-category-item">
                                     <span class="sample-category-dot" aria-hidden="true"></span>
-                                    <span>{{ $pair[0] }}</span>
+                                    <span>{{ $pair->title }}</span>
                                 </div>
                             </div>
-                            @if(isset($pair[1]))
-                                <div class="col-6">
-                                    <div class="sample-category-item">
-                                        <span class="sample-category-dot" aria-hidden="true"></span>
-                                        <span>{{ $pair[1] }}</span>
-                                    </div>
-                                </div>
-                            @endif
                         @endforeach
                     </div>
                 </div>
@@ -1026,38 +1010,89 @@
             <div class="row g-0 align-items-stretch">
 
                 {{-- First 3 Feature Blocks --}}
-                @foreach($features as $feature)
-                    <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
-                        <div class="sample-feature-box">
-                            <span class="sample-feature-ring" aria-hidden="true">
-                                <i class="fa {{ $feature->icon }}"></i>
-                            </span>
-                            <div class="sample-feature-text">
-                                <h3 class="sample-feature-title">{{ $feature->title }}</h3>
-                                <p class="sample-feature-desc">{{ $feature->description }}</p>
-                            </div>
+                <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
+                    <div class="sample-feature-box">
+                        <span class="sample-feature-ring" aria-hidden="true">
+                            {!! $sampletext->fast_turnaround_icon !!}
+                        </span>
+                        <div class="sample-feature-text">
+                            <h3 class="sample-feature-title">{!! $sampletext->fast_turnaround_title !!}</h3>
+                            <p class="sample-feature-desc">{!! $sampletext->fast_turnaround_description !!}</p>
                         </div>
                     </div>
-                @endforeach
+                </div>
+                <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
+                    <div class="sample-feature-box">
+                        <span class="sample-feature-ring" aria-hidden="true">
+                            {!! $sampletext->quality_assured_icon !!}
+                        </span>
+                        <div class="sample-feature-text">
+                            <h3 class="sample-feature-title">{!! $sampletext->quality_assured_title !!}</h3>
+                            <p class="sample-feature-desc">{!! $sampletext->quality_assured_description !!}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
+                    <div class="sample-feature-box">
+                        <span class="sample-feature-ring" aria-hidden="true">
+                            {!! $sampletext->production_ready_icon !!}
+                        </span>
+                        <div class="sample-feature-text">
+                            <h3 class="sample-feature-title">{!! $sampletext->production_ready_title !!}</h3>
+                            <p class="sample-feature-desc">{!! $sampletext->production_ready_description !!}</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
 
                 {{-- 4th Block: Our Sample Process Stepper --}}
                 <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
+                
+
+
+
+
+
                     <div class="sample-process-box">
-                        <div class="sample-process-heading">{{ $process->label }}</div>
+                        <div class="sample-process-heading">Our Sample Process</div>
 
                         <div class="sample-process-steps">
-                            @foreach($process->steps as $index => $step)
                                 <div class="sample-process-step">
-                                    <span class="sample-process-circle">{{ $step->number }}</span>
-                                    <span class="sample-process-caption">{!! nl2br(e($step->title)) !!}</span>
+                                    <span class="sample-process-circle">1</span>
+                                    <span class="sample-process-caption">{!! $sampletext->sample_procces_1 !!}</span>
                                 </div>
-
-                                @if(!$loop->last)
-                                    <span class="sample-process-connector" aria-hidden="true"></span>
-                                @endif
-                            @endforeach
+                                <span class="sample-process-connector" aria-hidden="true"></span>
                         </div>
+                        <div class="sample-process-steps">
+                                <div class="sample-process-step">
+                                    <span class="sample-process-circle">1</span>
+                                    <span class="sample-process-caption">{!! $sampletext->sample_procces_1 !!}</span>
+                                </div>
+                                <span class="sample-process-connector" aria-hidden="true"></span>
+                        </div>
+                        <div class="sample-process-steps">
+                                <div class="sample-process-step">
+                                    <span class="sample-process-circle">1</span>
+                                    <span class="sample-process-caption">{!! $sampletext->sample_procces_1 !!}</span>
+                                </div>
+                                <span class="sample-process-connector" aria-hidden="true"></span>
+                        </div>
+
                     </div>
+
+
+
+
+
+
+
+
+
                 </div>
 
             </div>

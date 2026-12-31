@@ -632,6 +632,16 @@
                                         </a>
                                     </li>
                                 @endif
+                                @if (Helper::hasRight('sampletext.view'))
+                                    <li class="{{ Route::is('sampletext.index') ? 'active' : '' }}">
+                                        <a href="{{ route('sampletext.index') }}">
+                                            <span class="sub-item">{{ trans('Sample Text') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+
+
                             </ul>
                         </div>
                     </li>

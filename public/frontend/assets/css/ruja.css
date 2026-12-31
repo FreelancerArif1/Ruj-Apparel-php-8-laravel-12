@@ -1702,7 +1702,8 @@ justify-content: flex-start;
 }
 
 .sample-heading-light {
-    font-weight: 400;
+        font-weight: 700;
+    font-size: 30px;
 }
 
 .sample-heading-italic {
@@ -1716,6 +1717,7 @@ justify-content: flex-start;
     line-height: 1.65;
     color: #6f767c;
     margin-bottom: 1.5rem;
+    /* text-align: justify; */
 }
 
 .sample-cta-btn {
@@ -2127,6 +2129,7 @@ justify-content: flex-start;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.25rem;
+    /* width: 50px; */
 }
 
 .sample-process-step {
