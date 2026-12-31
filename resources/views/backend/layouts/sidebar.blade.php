@@ -624,14 +624,14 @@
                                         </a>
                                     </li>
                                 @endif
-                                 <!-- 
-                                 @if (Helper::hasRight('product.view'))
-                                    <li class="{{ Route::is('product.index') ? 'active' : '' }}">
-                                        <a href="{{ route('product.index') }}">
-                                            <span class="sub-item">{{ trans('Products') }}</span>
+                                 
+                                 @if (Helper::hasRight('samplecategory.view'))
+                                    <li class="{{ Route::is('samplecategory.index') ? 'active' : '' }}">
+                                        <a href="{{ route('samplecategory.index') }}">
+                                            <span class="sub-item">{{ trans('Sample Category') }}</span>
                                         </a>
                                     </li>
-                                @endif -->
+                                @endif
                             </ul>
                         </div>
                     </li>

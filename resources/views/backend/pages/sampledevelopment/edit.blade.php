@@ -38,7 +38,26 @@
 
                 </div>
             </div>
+            <div class="col-md-12">
+                <div class="form-group">
 
+                    <label>Sample Category</label>
+
+                    <select name="add_info_2" class="form-control">
+
+                        <option value="">Select Sample Category</option>
+
+                        @foreach ($samplecategories as $samplecategory)
+                            <option value="{{ $samplecategory->id }}"
+                                {{ $sampledevelopment->add_info_2 == $samplecategory->id ? 'selected' : '' }}>
+                                {{ $samplecategory->title }}
+                            </option>
+                        @endforeach
+
+                    </select>
+
+                </div>
+            </div>
             <!-- Short Description -->
             <div class="col-md-12">
                 <div class="form-group">

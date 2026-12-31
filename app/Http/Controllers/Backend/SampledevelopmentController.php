@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Sampledevelopment;
+use App\Models\Samplecategory;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
@@ -15,7 +16,8 @@ class SampledevelopmentController extends Controller
 {
     public function index()
     {
-        return view('backend.pages.sampledevelopment.index');
+        $samplecategories = Samplecategory::where('status', 1)->orderBy('serial', 'asc')->get();
+        return view('backend.pages.sampledevelopment.index', compact('samplecategories'));
     }
 
     public function list(Request $request)
@@ -83,10 +85,10 @@ class SampledevelopmentController extends Controller
     public function edit(string $id)
     {
         $sampledevelopment = Sampledevelopment::findOrFail($id);
-
+        $samplecategories = Samplecategory::where('status', 1)->orderBy('serial', 'asc')->get();
         return view(
             'backend.pages.sampledevelopment.edit',
-            compact('sampledevelopment')
+            compact('sampledevelopment', 'samplecategories')
         );
     }
     public function store(Request $request)

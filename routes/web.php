@@ -42,12 +42,9 @@ use App\Http\Controllers\Backend\OrderServiceController;
 use App\Http\Controllers\Backend\StrengthController;
 use App\Http\Controllers\Backend\StrengthsliderController;
 use App\Http\Controllers\Backend\ProductcategoryController;
-
 use App\Http\Controllers\Backend\SampledevelopmentController;
-
-
 use App\Http\Controllers\Backend\ProducttextController;
-
+use App\Http\Controllers\Backend\SamplecategoryController;
 
 
 
@@ -217,7 +214,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/sampledevelopment-list', [ SampledevelopmentController::class,'list'])->name('admin.sampledevelopment.list');
     Route::resource('sampleimage', SampleimageController::class);
     Route::get('/sampleimage-list', [SampleimageController::class, 'list'])->name('admin.sampleimage.list');
-
+    Route::resource('samplecategory', SamplecategoryController::class);
+    Route::get('/samplecategory-list', [ SamplecategoryController::class,'list'])->name('admin.samplecategory.list');
 
 
 
