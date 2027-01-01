@@ -997,241 +997,203 @@
 <!-- ========== Sample Development End ========== -->
 
 <!-- ================ GALLERY Start============== -->
- @php
-    $sampleGalleryHeader = (object) [
-        'eyebrow' => 'OFFICE GALLERY',
-        'title_line_1_start' => 'Spaces That',
-        'title_line_1_italic' => 'Inspire.',
-        'title_line_2_start' => 'Teams That',
-        'title_line_2_italic' => 'Deliver.',
-        'description' => 'Explore our global offices in Dhaka, Delhi, Leicester — designed to foster creativity, collaboration, and excellence across every thread.',
-        'cta_text' => 'EXPLORE OUR OFFICES',
-        'cta_url' => '#offices',
-    ];
-
-    $samplePillars = collect([
-        (object) [
-            'icon' => 'fa-globe',
-            'title' => 'GLOBAL PRESENCE',
-            'subtitle' => 'Strategically located to serve worldwide.',
-        ],
-        (object) [
-            'icon' => 'fa-users',
-            'title' => 'PEOPLE FIRST',
-            'subtitle' => 'Empowering teams to do their best work.',
-        ],
-        (object) [
-            'icon' => 'fa-lightbulb-o',
-            'title' => 'INSPIRED SPACES',
-            'subtitle' => 'Thoughtfully designed to spark innovation.',
-        ],
-    ]);
-
-    $sampleLocations = collect([
-        (object) ['slug' => 'dsl-bd', 'name' => 'DSL BD', 'icon' => 'fa-building'],
-        (object) ['slug' => 'dsl-india', 'name' => 'DSL INDIA', 'icon' => 'fa-building-o'],
-        (object) ['slug' => 'dsl-uk', 'name' => 'DSL UK', 'icon' => 'fa-industry'],
-    ]);
-
-    $samplePhotos = collect([
-        (object) [
-            'location' => 'dsl-bd',
-            'location_label' => 'DSL BD',
-            'title' => 'Recreation & Lounge Area',
-            'image' => asset('/uploads/gallery/1.jpg'),
-            'slot' => 'left-top',
-        ],
-        (object) [
-            'location' => 'dsl-bd',
-            'location_label' => 'DSL BD',
-            'title' => 'Showroom Display Floor',
-            'image' => asset('/uploads/gallery/2.jpg'),
-            'slot' => 'left-bottom',
-        ],
-        (object) [
-            'location' => 'dsl-bd',
-            'location_label' => 'DSL BD',
-            'title' => 'Main Reception & Brand Wall',
-            'image' => asset('/uploads/gallery/3.jpg'),
-            'slot' => 'center-main',
-        ],
-        (object) [
-            'location' => 'dsl-bd',
-            'location_label' => 'DSL BD',
-            'title' => 'Studio & Design Space',
-            'image' => asset('/uploads/gallery/4.jpg'),
-            'slot' => 'right-top',
-        ],
-        (object) [
-            'location' => 'dsl-bd',
-            'location_label' => 'DSL BD',
-            'title' => 'Garment Sample Racks',
-            'image' => asset('/uploads/gallery/5.jpg'),
-            'slot' => 'right-bottom',
-        ],
-        (object) [
-            'location' => 'dsl-india',
-            'location_label' => 'DSL INDIA',
-            'title' => 'Delhi Sourcing & Merchandising Hub',
-            'image' => asset('/uploads/gallery/3.jpg'),
-            'slot' => 'center-main',
-        ],
-        (object) [
-            'location' => 'dsl-india',
-            'location_label' => 'DSL INDIA',
-            'title' => 'Fabric & Trim Library',
-            'image' => asset('/uploads/gallery/1.jpg'),
-            'slot' => 'left-top',
-        ],
-        (object) [
-            'location' => 'dsl-uk',
-            'location_label' => 'DSL UK',
-            'title' => 'Leicester Design & Client Studio',
-            'image' => asset('/uploads/gallery/2.jpg'),
-            'slot' => 'center-main',
-        ],
-        (object) [
-            'location' => 'dsl-uk',
-            'location_label' => 'DSL UK',
-            'title' => 'Sample Review Room',
-            'image' => asset('/uploads/gallery/4.jpg'),
-            'slot' => 'left-top',
-        ],
-    ]);
-
-    $sampleStats = collect([
-        (object) [
-            'icon' => 'fa-building-o',
-            'value' => '6',
-            'label' => 'GLOBAL OFFICES',
-            'subtext' => 'Bangladesh, UK, India',
-        ],
-        (object) [
-            'icon' => 'fa-users',
-            'value' => '220+',
-            'label' => 'TEAM MEMBERS',
-            'subtext' => 'Across all locations',
-        ],
-        (object) [
-            'icon' => 'fa-map-marker',
-            'value' => '5+',
-            'label' => 'SHOWROOMS & LABS',
-            'subtext' => 'Design, Sample, Development',
-        ],
-        (object) [
-            'icon' => 'fa-compass',
-            'value' => '1',
-            'label' => 'PURPOSE',
-            'subtext' => 'Deliver excellence in every thread',
-        ],
-    ]);
-
-    $headerData = $galleryHeader ?? $sampleGalleryHeader;
-    $pillars = collect($galleryPillars ?? $samplePillars);
-    $locations = collect($galleryLocations ?? $sampleLocations);
-    $photos = collect($galleryPhotos ?? $samplePhotos);
-    $stats = collect($galleryStats ?? $sampleStats);
-    $defaultLocation = $locations->first()->slug ?? 'dsl-bd';
-@endphp
-
 <section class="gallery-section section_top_bottom" id="gallerySection">
     <div class="container">
 
-        {{-- Top Row: Headline & 3 Pillars --}}
         <div class="row g-4 align-items-start mb-4">
             <div class="col-12 col-lg-6">
                 <div class="gallery-eyebrow">
                     <span class="gallery-eyebrow-line" aria-hidden="true"></span>
-                    <span>{{ $headerData->eyebrow }}</span>
+                    <span>OFFICE GALLERY</span>
                 </div>
-
                 <h2 class="gallery-heading">
-                    {{ $headerData->title_line_1_start }}
-                    <span class="gallery-heading-italic">{{ $headerData->title_line_1_italic }}</span><br>
-                    {{ $headerData->title_line_2_start }}
-                    <span class="gallery-heading-italic">{{ $headerData->title_line_2_italic }}</span>
+                    <span>
+                        {!! $gallerytext->main_title !!}
+                    </span>
                 </h2>
-
-                <p class="gallery-description mb-0">
-                    {{ $headerData->description }}
-                </p>
+                <div class="gallery-description mb-0">
+                    {!! $gallerytext->main_description !!}
+                </div>
             </div>
 
             <div class="col-12 col-lg-6">
                 <div class="d-flex justify-content-lg-end mb-4">
-                    <a href="{{ $headerData->cta_url }}" class="gallery-cta-btn">
-                        <span>{{ $headerData->cta_text }}</span>
+                    <a href="#offices" class="gallery-cta-btn">
+                        <span>EXPLORE OUR OFFICES</span>
                         <span aria-hidden="true">&#8599;</span>
                     </a>
                 </div>
-
                 <div class="row g-3 text-center">
-                    @foreach($pillars as $pillar)
-                        <div class="col-4">
-                            <div class="gallery-pillar-item">
-                                <span class="gallery-pillar-icon" aria-hidden="true">
-                                    <i class="fa {{ $pillar->icon }}"></i>
-                                </span>
-                                <h3 class="gallery-pillar-title">{{ $pillar->title }}</h3>
-                                <p class="gallery-pillar-sub">{{ $pillar->subtitle }}</p>
-                            </div>
-                        </div>
-                    @endforeach
+                <div class="col-4">
+                    <div class="gallery-pillar-item">
+                        <span class="gallery-pillar-icon" aria-hidden="true">
+                            {!! $gallerytext->globalpresence_icon !!}
+                        </span>
+                        <h3 class="gallery-pillar-title">
+                            {{ $gallerytext->globalpresence_tile }}
+                        </h3>
+                        <p class="gallery-pillar-sub">
+                            {{ $gallerytext->globalpresence_description }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-4">
+                    <div class="gallery-pillar-item">
+                        <span class="gallery-pillar-icon" aria-hidden="true">
+                            {!! $gallerytext->peoplefirst_icon !!}
+                        </span>
+                        <h3 class="gallery-pillar-title">
+                            {{ $gallerytext->peoplefirst_tile }}
+                        </h3>
+                        <p class="gallery-pillar-sub">
+                            {{ $gallerytext->peoplefirst_description }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-4">
+                    <div class="gallery-pillar-item">
+                        <span class="gallery-pillar-icon" aria-hidden="true">
+                            {!! $gallerytext->inspiredspaces_icon !!}
+                        </span>
+                        <h3 class="gallery-pillar-title">
+                            {{ $gallerytext->inspiredspaces_tile }}
+                        </h3>
+                        <p class="gallery-pillar-sub">
+                            {{ $gallerytext->inspiredspaces_description }}
+                        </p>
+                    </div>
+                </div>
                 </div>
             </div>
         </div>
 
-        {{-- Location Filter Tabs --}}
-        <div class="gallery-tabs d-flex flex-wrap gap-2 mb-4" id="galleryLocationTabs" role="tablist">
-            @foreach($locations as $loc)
+        {{-- Category tabs --}}
+        <div class="gallery-tabs d-flex flex-wrap gap-2 mb-4" id="galleryLocationTabs">
+            @foreach($categories as $category)
                 <button type="button"
-                        class="gallery-tab-btn {{ $loc->slug === $defaultLocation ? 'is-active' : '' }}"
-                        data-gallery-location="{{ $loc->slug }}">
-                    <i class="fa {{ $loc->icon ?? 'fa-building' }}" aria-hidden="true"></i>
-                    <span>{{ $loc->name }}</span>
+                        class="gallery-tab-btn {{ $loop->first ? 'is-active' : '' }}"
+                        data-category="{{ $category->id }}"
+                        data-slug="{{ $category->slug }}">
+                    {!! $category->link !!}
+                    <span>{{ $category->title }}</span>
                 </button>
             @endforeach
         </div>
 
-        {{-- Dynamic Collage Grid (Populated & Filtered via JS from $photos) --}}
+        {{-- Collage is built by JS --}}
         <div class="gallery-collage-wrap mb-4" id="galleryCollageGrid"></div>
 
-        {{-- Bottom Stats Bar --}}
+        {{-- Image data for JS (not visible) --}}
+        <div id="galleryData" hidden>
+            @foreach($rujaimages as $image)
+                <span data-category="{{ $image->slier_for }}"
+                      data-title="{{ $image->title }}"
+                      data-image="{{ asset($image->image) }}"></span>
+            @endforeach
+        </div>
+
         <div class="gallery-stats-bar">
             <div class="row g-3 align-items-center">
-                @foreach($stats as $stat)
-                    <div class="col-6 col-lg-3">
-                        <div class="gallery-stat-item">
-                            <span class="gallery-stat-icon" aria-hidden="true">
-                                <i class="fa {{ $stat->icon }}"></i>
-                            </span>
-                            <div>
-                                <div class="gallery-stat-top">
-                                    <span class="gallery-stat-value">{{ $stat->value }}</span>
-                                    <span class="gallery-stat-label">{{ $stat->label }}</span>
-                                </div>
-                                <div class="gallery-stat-sub">{{ $stat->subtext }}</div>
+                
+                <div class="col-6 col-lg-3">
+                    <div class="gallery-stat-item">
+                        <span class="gallery-stat-icon" aria-hidden="true">
+                             {!! $gallerytext->globaloffices_icon !!}
+                        </span>
+                        <div>
+                            <div class="gallery-stat-top">
+                                <span class="gallery-stat-value">{{ explode(' ', trim($gallerytext->globaloffices_tile))[0] }}</span> 
+                                <span class="gallery-stat-label">{{ Str::after($gallerytext->globaloffices_tile, ' ') }}</span>
+                            </div>
+                            <div class="gallery-stat-sub">{{ $gallerytext->globaloffices_description }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="gallery-stat-item">
+                        <span class="gallery-stat-icon" aria-hidden="true">
+                            {!! $gallerytext->teammembers_icon !!}
+                        </span>
+                        <div>
+                            <div class="gallery-stat-top">
+                                <span class="gallery-stat-value">
+                                    {{ explode(' ', trim($gallerytext->teammembers_tile))[0] }}
+                                </span>
+                                <span class="gallery-stat-label">
+                                    {{ Str::after($gallerytext->teammembers_tile, ' ') }}
+                                </span>
+                            </div>
+                            <div class="gallery-stat-sub">
+                                {{ $gallerytext->teammembers_description }}
                             </div>
                         </div>
                     </div>
-                @endforeach
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="gallery-stat-item">
+                        <span class="gallery-stat-icon" aria-hidden="true">
+                            {!! $gallerytext->showrooms_icon !!}
+                        </span>
+                        <div>
+                            <div class="gallery-stat-top">
+                                <span class="gallery-stat-value">
+                                    {{ explode(' ', trim($gallerytext->showrooms_tile))[0] }}
+                                </span>
+                                <span class="gallery-stat-label">
+                                    {{ Str::after($gallerytext->showrooms_tile, ' ') }}
+                                </span>
+                            </div>
+                            <div class="gallery-stat-sub">
+                                {{ $gallerytext->showrooms_description }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="gallery-stat-item">
+                        <span class="gallery-stat-icon" aria-hidden="true">
+                            {!! $gallerytext->purpose_icon !!}
+                        </span>
+                        <div>
+                            <div class="gallery-stat-top">
+                                <span class="gallery-stat-value">
+                                    {{ explode(' ', trim($gallerytext->purpose_tile))[0] }}
+                                </span>
+                                <span class="gallery-stat-label">
+                                    {{ Str::after($gallerytext->purpose_tile, ' ') }}
+                                </span>
+                            </div>
+                            <div class="gallery-stat-sub">
+                                {{ $gallerytext->purpose_description }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
             </div>
         </div>
-
     </div>
 </section>
+
 <div class="gallery-modal-overlay" id="galleryModal" aria-hidden="true">
     <button type="button" class="gallery-modal-btn gallery-modal-close" id="galleryModalClose" aria-label="Close">&times;</button>
     <button type="button" class="gallery-modal-btn gallery-modal-prev" id="galleryModalPrev" aria-label="Previous">&#8249;</button>
-
     <div class="gallery-modal-box">
         <img id="galleryModalImg" src="" alt="">
         <div class="gallery-modal-caption" id="galleryModalCaption"></div>
-        <div class="gallery-modal-counter" id="galleryModalCounter">1 / 1</div>
+        <div class="gallery-modal-counter" id="galleryModalCounter"></div>
     </div>
-
     <button type="button" class="gallery-modal-btn gallery-modal-next" id="galleryModalNext" aria-label="Next">&#8250;</button>
 </div>
+
+
 <!-- ================ GALLERY End================ -->
 
 <!-- ================ Sustainability Start================ -->
@@ -1844,7 +1806,139 @@ $(document).ready(function () {
     updateStrengths();
 
 });
+</script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const galleryItemsData = Array.from(document.querySelectorAll('#galleryData span'), el => ({ ...el.dataset }));
+
+    const gridEl = document.getElementById('galleryCollageGrid');
+    const tabBtns = document.querySelectorAll('#galleryLocationTabs .gallery-tab-btn');
+
+    const modalEl = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('galleryModalImg');
+    const modalCaption = document.getElementById('galleryModalCaption');
+    const modalCounter = document.getElementById('galleryModalCounter');
+    const closeBtn = document.getElementById('galleryModalClose');
+    const prevBtn = document.getElementById('galleryModalPrev');
+    const nextBtn = document.getElementById('galleryModalNext');
+
+    let activePhotos = [];
+    let activeLabel = '';
+    let currentIndex = 0;
+
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function buildSlot(index, slotClass) {
+        const item = activePhotos[index];
+        if (!item) return '';
+        return `
+            <div class="${slotClass}">
+                <div class="gallery-card" data-gallery-index="${index}" role="button" tabindex="0" aria-label="${escapeHtml(item.title)}">
+                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="gallery-card-img" loading="lazy">
+                    <div class="gallery-card-scrim"></div>
+                    <span class="gallery-card-badge">
+                        <i class="fa fa-building-o" aria-hidden="true"></i>
+                        <span>${escapeHtml(activeLabel)}</span>
+                    </span>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderCategory(btn) {
+        tabBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+        activeLabel = btn.querySelector('span').textContent.trim();
+        activePhotos = galleryItemsData.filter(item => item.category === btn.dataset.category);
+
+        if (!activePhotos.length) {
+            gridEl.innerHTML = `<div class="gallery-empty">No gallery photos available for this location yet.</div>`;
+            return;
+        }
+
+        let html = `
+            <div class="row g-3 align-items-stretch">
+                <div class="col-12 col-md-4 d-flex flex-column gap-3">
+                    ${buildSlot(1, 'gallery-slot-half')}
+                    ${buildSlot(2, 'gallery-slot-half')}
+                </div>
+                <div class="col-12 col-md-4">
+                    ${buildSlot(0, 'gallery-slot-full')}
+                </div>
+                <div class="col-12 col-md-4 d-flex flex-column gap-3">
+                    ${buildSlot(3, 'gallery-slot-half')}
+                    ${buildSlot(4, 'gallery-slot-half')}
+                </div>
+            </div>
+        `;
+
+        if (activePhotos.length > 5) {
+            html += `<div class="row g-3 mt-1">`;
+            for (let i = 5; i < activePhotos.length; i++) {
+                html += `<div class="col-12 col-sm-6 col-md-4">${buildSlot(i, 'gallery-slot-half')}</div>`;
+            }
+            html += `</div>`;
+        }
+
+        gridEl.innerHTML = html;
+    }
+
+    function openModal(index) {
+        currentIndex = index;
+        updateModal();
+        modalEl.classList.add('is-open');
+        modalEl.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modalEl.classList.remove('is-open');
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    function updateModal() {
+        const current = activePhotos[currentIndex];
+        modalImg.src = current.image;
+        modalImg.alt = current.title;
+        modalCaption.textContent = current.title;
+        modalCounter.textContent = `${currentIndex + 1} / ${activePhotos.length}`;
+    }
+
+    function move(step) {
+        currentIndex = (currentIndex + step + activePhotos.length) % activePhotos.length;
+        updateModal();
+    }
+
+    tabBtns.forEach(btn => btn.addEventListener('click', () => renderCategory(btn)));
+
+    function openFromEvent(e) {
+        const card = e.target.closest('.gallery-card');
+        if (!card) return;
+        e.preventDefault();
+        openModal(Number(card.dataset.galleryIndex));
+    }
+    gridEl.addEventListener('click', openFromEvent);
+    gridEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') openFromEvent(e);
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    prevBtn.addEventListener('click', () => move(-1));
+    nextBtn.addEventListener('click', () => move(1));
+    modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
+
+    document.addEventListener('keydown', e => {
+        if (!modalEl.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') move(-1);
+        if (e.key === 'ArrowRight') move(1);
+    });
+
+    if (tabBtns.length) renderCategory(tabBtns[0]);
+});
 </script>
 
 <script>
@@ -1945,166 +2039,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const galleryItemsData = @json($photos->values());
-    const defaultLocation = @json($defaultLocation);
 
-    const gridEl = document.getElementById('galleryCollageGrid');
-    const tabBtns = document.querySelectorAll('#galleryLocationTabs .gallery-tab-btn');
 
-    const modalEl = document.getElementById('galleryModal');
-    const modalImg = document.getElementById('galleryModalImg');
-    const modalCaption = document.getElementById('galleryModalCaption');
-    const modalCounter = document.getElementById('galleryModalCounter');
-    const closeBtn = document.getElementById('galleryModalClose');
-    const prevBtn = document.getElementById('galleryModalPrev');
-    const nextBtn = document.getElementById('galleryModalNext');
 
-    let activePhotos = [];
-    let currentIndex = 0;
 
-    function buildCardHtml(item, index) {
-        const badgeText = item.location_label || item.location.toUpperCase();
-        return `
-            <div class="gallery-card" data-gallery-index="${index}" role="button" tabindex="0" aria-label="${item.title}">
-                <img src="${item.image}" alt="${item.title}" class="gallery-card-img" loading="lazy">
-                <div class="gallery-card-scrim"></div>
-                <span class="gallery-card-badge">
-                    <i class="fa fa-building-o" aria-hidden="true"></i>
-                    <span>${badgeText}</span>
-                </span>
-            </div>
-        `;
-    }
 
-    function renderLocation(locationSlug) {
-        activePhotos = galleryItemsData.filter(item => item.location === locationSlug);
 
-        if (!activePhotos.length) {
-            gridEl.innerHTML = `<div class="gallery-empty">No gallery photos available for this location yet.</div>`;
-            return;
-        }
 
-        const leftTop = activePhotos[1] || activePhotos[0];
-        const leftBottom = activePhotos[2] || activePhotos[0];
-        const centerMain = activePhotos[0];
-        const rightTop = activePhotos[3] || activePhotos[0];
-        const rightBottom = activePhotos[4] || activePhotos[0];
 
-        const leftTopIdx = activePhotos.indexOf(leftTop);
-        const leftBottomIdx = activePhotos.indexOf(leftBottom);
-        const centerMainIdx = activePhotos.indexOf(centerMain);
-        const rightTopIdx = activePhotos.indexOf(rightTop);
-        const rightBottomIdx = activePhotos.indexOf(rightBottom);
 
-        const extraStart = 5;
-        const extraPhotos = activePhotos.slice(extraStart);
 
-        let html = `
-            <div class="row g-3 align-items-stretch">
-                <div class="col-12 col-md-4 d-flex flex-column gap-3">
-                    <div class="gallery-slot-half">${buildCardHtml(leftTop, leftTopIdx)}</div>
-                    <div class="gallery-slot-half">${buildCardHtml(leftBottom, leftBottomIdx)}</div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="gallery-slot-full">${buildCardHtml(centerMain, centerMainIdx)}</div>
-                </div>
-                <div class="col-12 col-md-4 d-flex flex-column gap-3">
-                    <div class="gallery-slot-half">${buildCardHtml(rightTop, rightTopIdx)}</div>
-                    <div class="gallery-slot-half">${buildCardHtml(rightBottom, rightBottomIdx)}</div>
-                </div>
-            </div>
-        `;
 
-        if (extraPhotos.length) {
-            html += `<div class="row g-3 mt-1">`;
-            extraPhotos.forEach((item, idx) => {
-                html += `
-                    <div class="col-12 col-sm-6 col-md-4">
-                        <div class="gallery-slot-half">${buildCardHtml(item, extraStart + idx)}</div>
-                    </div>
-                `;
-            });
-            html += `</div>`;
-        }
 
-        gridEl.innerHTML = html;
-        bindCardClicks();
-    }
 
-    function bindCardClicks() {
-        gridEl.querySelectorAll('.gallery-card').forEach(card => {
-            const idx = parseInt(card.getAttribute('data-gallery-index'), 10);
-            card.addEventListener('click', () => openModal(idx));
-            card.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openModal(idx);
-                }
-            });
-        });
-    }
 
-    function openModal(index) {
-        if (!activePhotos.length) return;
-        currentIndex = index;
-        updateModal();
-        modalEl.classList.add('is-open');
-        modalEl.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
 
-    function closeModal() {
-        modalEl.classList.remove('is-open');
-        modalEl.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
 
-    function updateModal() {
-        const current = activePhotos[currentIndex];
-        modalImg.src = current.image;
-        modalImg.alt = current.title;
-        modalCaption.textContent = current.title;
-        modalCounter.textContent = `${currentIndex + 1} / ${activePhotos.length}`;
-    }
 
-    function showPrev() {
-        currentIndex = (currentIndex - 1 + activePhotos.length) % activePhotos.length;
-        updateModal();
-    }
 
-    function showNext() {
-        currentIndex = (currentIndex + 1) % activePhotos.length;
-        updateModal();
-    }
-
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-            tabBtns.forEach(b => b.classList.remove('is-active'));
-            this.classList.add('is-active');
-            renderLocation(this.getAttribute('data-gallery-location'));
-        });
-    });
-
-    closeBtn.addEventListener('click', closeModal);
-    prevBtn.addEventListener('click', showPrev);
-    nextBtn.addEventListener('click', showNext);
-
-    modalEl.addEventListener('click', function (e) {
-        if (e.target === modalEl) closeModal();
-    });
-
-    document.addEventListener('keydown', function (e) {
-        if (!modalEl.classList.contains('is-open')) return;
-        if (e.key === 'Escape') closeModal();
-        if (e.key === 'ArrowLeft') showPrev();
-        if (e.key === 'ArrowRight') showNext();
-    });
-
-    renderLocation(defaultLocation);
-});
-</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

@@ -12,7 +12,7 @@
                 <div class="modal-body">
                     <div class="server_side_error"></div>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="form-group">
                                 <label>Title</label>
                                 <input type="text" class="form-control" name="title" placeholder="Enter title">
@@ -25,12 +25,14 @@
                                 <input type="file" class="form-control" name="image">
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        -->
+                        <div class="col-md-12">
                             <div class="form-group">
-                                <label> Link</label>
-                                <input type="text" class="form-control" name="link" placeholder="Enter Link">
+                                <label> Icon</label>
+                                <input type="text" class="form-control" name="link" placeholder="Icon">
+                                <b>Search Icon</b> <a target="_blank" href="https://fontawesome.com/v4/icons/">Here</a>
                             </div>
-                        </div> -->
+                        </div> 
 
                         <div class="col-md-6">
                             <div class="form-group">

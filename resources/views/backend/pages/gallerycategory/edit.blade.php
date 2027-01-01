@@ -13,7 +13,7 @@
     <div class="modal-body">
         <div class="row">
 
-            <div class="col-md-6">
+            <div class="col-md-12">
                 <div class="form-group">
                     <label>Title</label>
                     <input type="text" class="form-control" name="title" value="{{ $gallerycategory->title }}"
@@ -29,13 +29,15 @@
                     @endif
                 </div>
             </div>
-            <div class="col-md-6">
+            -->
+            <div class="col-md-12">
                 <div class="form-group">
-                    <label> Link</label>
+                    <label> Icon</label>
                     <input type="text" class="form-control" name="link" value="{{ $gallerycategory->link }}"
-                        placeholder="Enter Link">
+                        placeholder="Icon">
+                        <b>Search Icon</b> <a target="_blank" href="https://fontawesome.com/v4/icons/">Here</a>
                 </div>
-            </div> -->
+            </div> 
             <div class="col-md-6">
                 <div class="form-group">
                     <label>Serial</label>

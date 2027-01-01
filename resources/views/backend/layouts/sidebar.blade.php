@@ -375,12 +375,17 @@
                             <p class="ms-4">{{ trans('Gallery') }}</p>
                             <span class="caret"></span>
                         </a>
-                        <div class="collapse @if (Route::is('gallery.index') || Route::is('gallerycategory.index')) show @endif" id="gallery">
+                        <div class="collapse @if (
+                        Route::is('gallery.index') || 
+                        Route::is('gallerycategory.index') ||
+                        Route::is('gallerytext.index') 
+                        
+                        ) show @endif" id="gallery">
                             <ul class="nav nav-collapse">
                                 @if (Helper::hasRight('gallery.view'))
                                     <li class="{{ Route::is('gallery.index') ? 'active' : '' }}">
                                         <a href="{{ route('gallery.index') }}">
-                                            <span class="sub-item">{{ trans('All') }}</span>
+                                            <span class="sub-item">{{ trans('All Images') }}</span>
                                         </a>
                                     </li>
                                 @endif
@@ -392,6 +397,16 @@
                                         </a>
                                     </li>
                                 @endif
+                                @if (Helper::hasRight('gallerytext.view'))
+                                    <li class="{{ Route::is('gallerytext.index') ? 'active' : '' }}">
+                                        <a href="{{ route('gallerytext.index') }}">
+                                            <span class="sub-item">{{ trans('Gallery Text') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+
+
 
                             </ul>
                         </div>

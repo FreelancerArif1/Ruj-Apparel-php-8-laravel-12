@@ -46,7 +46,7 @@ use App\Http\Controllers\Backend\SampledevelopmentController;
 use App\Http\Controllers\Backend\ProducttextController;
 use App\Http\Controllers\Backend\SamplecategoryController;
 use App\Http\Controllers\Backend\SampletextController;
-
+use App\Http\Controllers\Backend\GallerytextController;
 
 
 
@@ -218,7 +218,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/samplecategory-list', [ SamplecategoryController::class,'list'])->name('admin.samplecategory.list');
     Route::resource('sampletext', SampletextController::class);
     Route::get('/sampletext-list', [SampletextController::class, 'list'])->name('admin.sampletext.list');
-
+    Route::resource('gallerytext', GallerytextController::class);
+    Route::get('/gallerytext-list', [GallerytextController::class, 'list'])->name('admin.gallerytext.list');   
 
     
 });

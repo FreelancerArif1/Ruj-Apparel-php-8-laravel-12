@@ -50,6 +50,8 @@ use App\Models\Productcategory;
 use App\Models\Sampleimage;
 use App\Models\Samplecategory;
 use App\Models\Sampletext;
+use App\Models\Gallerytext;
+
 
 class FrontendController extends Controller
 {
@@ -57,12 +59,13 @@ class FrontendController extends Controller
     {
         $companies = Company::where('status', 1)->orderBy('serial', 'asc')->get();
         $categories = Gallerycategory::where('status', 1)->orderBy('serial', 'asc')->get();
-        $images = Gallery::where('status', 1)->orderBy('serial', 'asc')->get();
+        $rujaimages = Gallery::where('status', 1)->orderBy('serial', 'asc')->get();
         $services = Service::where('status', 1)->orderBy('serial', 'asc')->get();
         $statistics = Statistics::where('status', 1)->orderBy('serial', 'asc')->get();
         $textsliders = Textslider::where('status', 1)->orderBy('serial', 'asc')->get();
         $trackingimages = Trackingimage::where('status', 1)->orderBy('serial', 'asc')->get();
         $currentOrder = OrderTracking::where('active', 1)->where('homepage', 1)->first();
+        $gallerytext = Gallerytext::where('id', 1)->first();
         $strength = Strength::first();
         $sampletext = Sampletext::first();
         $orderservices = OrderService::where('status', 1)->orderBy('serial', 'asc')->get();
@@ -70,7 +73,7 @@ class FrontendController extends Controller
         $strengthsliders = Strengthslider::where('status', 1)->orderBy('serial', 'asc')->get();
         $parentIds = [1, 2, 3];
         $samplecategories = Samplecategory::where('status', 1)->orderBy('serial', 'asc')->get();
-
+        
         $productcategoryhomepage = Productcategory::where('status', 1)
             ->where(function ($q) use ($parentIds) {
                 $q->whereNull('parent_id')
@@ -90,6 +93,7 @@ class FrontendController extends Controller
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
         return view('frontend.pages.home', compact(
+            'gallerytext',
             'sampletext',
             'samplecategories',
             'sampledevelopments',
@@ -107,7 +111,7 @@ class FrontendController extends Controller
             'sliders', 
             'companies', 
             'categories', 
-            'images',
+            'rujaimages',
             'services', 
             'statistics'));
     }
