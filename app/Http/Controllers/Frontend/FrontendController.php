@@ -51,7 +51,7 @@ use App\Models\Sampleimage;
 use App\Models\Samplecategory;
 use App\Models\Sampletext;
 use App\Models\Gallerytext;
-
+use App\Models\Sastainability;
 
 class FrontendController extends Controller
 {
@@ -66,6 +66,7 @@ class FrontendController extends Controller
         $trackingimages = Trackingimage::where('status', 1)->orderBy('serial', 'asc')->get();
         $currentOrder = OrderTracking::where('active', 1)->where('homepage', 1)->first();
         $gallerytext = Gallerytext::where('id', 1)->first();
+        $sastainability = Sastainability::where('id', 1)->first();
         $strength = Strength::first();
         $sampletext = Sampletext::first();
         $orderservices = OrderService::where('status', 1)->orderBy('serial', 'asc')->get();
@@ -93,6 +94,7 @@ class FrontendController extends Controller
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
         return view('frontend.pages.home', compact(
+            'sastainability',
             'gallerytext',
             'sampletext',
             'samplecategories',

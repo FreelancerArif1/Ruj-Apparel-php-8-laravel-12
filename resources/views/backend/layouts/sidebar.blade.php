@@ -404,10 +404,6 @@
                                         </a>
                                     </li>
                                 @endif
-
-
-
-
                             </ul>
                         </div>
                     </li>
@@ -663,7 +659,16 @@
                 @endif
                 <!====================sampledevelopment End===========================>
 
-
+                <!====================sastainability Start===========================>
+                @if (Helper::hasRight('sastainability.view'))
+                    <li class="nav-item {{ Route::is('sastainability.index') ? 'active' : '' }}">
+                        <a href="{{ route('sastainability.index') }}">
+                            <i class="fa fa-home" aria-hidden="true"></i>
+                            <p class="ms-4"><span class="sub-item">{{ trans('Sastainability') }}</span></p>
+                        </a>
+                    </li>
+                @endif
+                <!====================sastainability End===========================>
                 
 
 

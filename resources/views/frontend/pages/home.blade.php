@@ -1197,147 +1197,247 @@
 <!-- ================ GALLERY End================ -->
 
 <!-- ================ Sustainability Start================ -->
- @php
-    $sustainabilityPillars = [
-        [
-            'title' => 'SUSTAINABLE MATERIALS',
-            'description' => 'Eco-friendly fabrics and responsible sources.',
-            'icon' => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'
-        ],
-        [
-            'title' => 'REDUCING IMPACT',
-            'description' => 'Lowering carbon emissions at every step.',
-            'icon' => '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>'
-        ],
-        [
-            'title' => 'ETHICAL WORKPLACES',
-            'description' => 'Safe, fair & inclusive environments.',
-            'icon' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'
-        ],
-        [
-            'title' => 'CIRCULAR INITIATIVES',
-            'description' => 'Recycling, reusing & reducing waste.',
-            'icon' => '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'
-        ]
-    ];
 
-    $certifications = ['BCI', 'GLOBAL RECYCLED STANDARD', 'SEDEX', 'HIGG INDEX'];
-@endphp
+<section class="sustainability-section"
+    style="background-image: url('{{ asset($sastainability->background_image) }}');">
 
-<section class="sustainability-section" style="background-image: url('{{ asset('/uploads/background.jpg') }}');">
-    <!-- Soft misty overlay to ensure text readability -->
     <div class="sustainability-overlay"></div>
 
     <div class="container sustainability-container position-relative">
         <div class="row align-items-center gy-5">
-            
-            <!-- Left Column: Eyebrow, Heading, Description & CTA -->
+
+            <!-- Left Column -->
             <div class="col-lg-4">
+
                 <div class="sustainability-eyebrow">
                     <span class="sustainability-eyebrow-line"></span>
                     <span>SUSTAINABILITY</span>
                 </div>
 
                 <h2 class="sustainability-heading">
-                    For People.<br>
-                    For Planet.<br>
-                    For Tomorrow.
+                    {!! $sastainability->main_title !!}
                 </h2>
 
                 <p class="sustainability-description">
-                    We are committed to building a sustainable future through responsible practices and continuous innovation.
+                    {!! $sastainability->main_description !!}
                 </p>
 
                 <a href="{{ url('/sustainability') }}" class="sustainability-cta-btn">
                     <span>OUR SUSTAINABILITY JOURNEY</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 17 7"/>
+                        <path d="M7 7h10v10"/>
                     </svg>
                 </a>
+
             </div>
 
-            <!-- Center Column: Circular Video Trigger -->
+
+            <!-- Center Column: Video -->
             <div class="col-lg-4 d-flex justify-content-center">
-                <div class="sustainability-video-circle" 
-                     role="button" 
-                     tabindex="0"
-                     data-bs-toggle="modal" 
-                     data-bs-target="#sustainabilityVideoModal"
-                     data-video-src="/uploads/video.mp4">
-                    
-                    <img src="{{ asset('/uploads/bg.jpg') }}" 
-                         alt="A Greener Future Together" 
-                         class="sustainability-video-thumb">
-                    
+
+                <div class="sustainability-video-circle"
+                    role="button"
+                    tabindex="0"
+                    data-bs-toggle="modal"
+                    data-bs-target="#sustainabilityVideoModal"
+                    data-video-src="{{ asset($sastainability->video) }}">
+
+                    <img src="{{ asset($sastainability->video_image) }}"
+                        alt="{{ $sastainability->video_title }}"
+                        class="sustainability-video-thumb">
+
                     <div class="sustainability-video-tint"></div>
 
                     <div class="sustainability-video-content">
+
                         <h3 class="sustainability-video-title">
-                            A GREENER FUTURE<br>TOGETHER
+                            {{ $sastainability->video_title }}
                         </h3>
+
                         <span class="sustainability-play-btn" aria-label="Play Video">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                viewBox="0 0 24 24" fill="currentColor">
                                 <polygon points="6 3 20 12 6 21 6 3"/>
                             </svg>
                         </span>
+
                     </div>
+
                 </div>
+
             </div>
 
-            <!-- Right Column: 2x2 Feature Cards & Certifications -->
+
+            <!-- Right Column: Feature Cards -->
             <div class="col-lg-4">
+
                 <div class="row g-3">
-                    @foreach($sustainabilityPillars as $pillar)
-                        <div class="col-sm-6">
-                            <div class="sustainability-card">
-                                <div class="sustainability-card-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        {!! $pillar['icon'] !!}
-                                    </svg>
-                                </div>
-                                <h4 class="sustainability-card-title">{{ $pillar['title'] }}</h4>
-                                <p class="sustainability-card-text">{{ $pillar['description'] }}</p>
+
+                    <!-- Box 1 -->
+                    <div class="col-sm-6">
+                        <div class="sustainability-card">
+
+                            <div class="sustainability-card-icon">
+                                {!! $sastainability->box_1_icon !!}
                             </div>
+
+                            <h4 class="sustainability-card-title">
+                                {{ $sastainability->box_1_title }}
+                            </h4>
+
+                            <p class="sustainability-card-text">
+                                {{ $sastainability->box_1_description }}
+                            </p>
+
                         </div>
-                    @endforeach
+                    </div>
+
+
+                    <!-- Box 2 -->
+                    <div class="col-sm-6">
+                        <div class="sustainability-card">
+
+                            <div class="sustainability-card-icon">
+                                {!! $sastainability->box_2_icon !!}
+                            </div>
+
+                            <h4 class="sustainability-card-title">
+                                {{ $sastainability->box_2_title }}
+                            </h4>
+
+                            <p class="sustainability-card-text">
+                                {{ $sastainability->box_2_description }}
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Box 3 -->
+                    <div class="col-sm-6">
+                        <div class="sustainability-card">
+
+                            <div class="sustainability-card-icon">
+                                {!! $sastainability->box_3_icon !!}
+                            </div>
+
+                            <h4 class="sustainability-card-title">
+                                {{ $sastainability->box_3_title }}
+                            </h4>
+
+                            <p class="sustainability-card-text">
+                                {{ $sastainability->box_3_description }}
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Box 4 -->
+                    <div class="col-sm-6">
+                        <div class="sustainability-card">
+
+                            <div class="sustainability-card-icon">
+                                {!! $sastainability->box_4_icon  !!}
+                            </div>
+
+                            <h4 class="sustainability-card-title">
+                                {{ $sastainability->box_4_title }}
+                            </h4>
+
+                            <p class="sustainability-card-text">
+                                {{ $sastainability->box_4_description }}
+                            </p>
+
+                        </div>
+                    </div>
+
                 </div>
+
 
                 <!-- Certifications Footer -->
                 <div class="sustainability-cert-wrapper mt-4">
+
                     <div class="sustainability-cert-label">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f69520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                            viewBox="0 0 24 24" fill="none" stroke="#f69520"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+
                         </svg>
-                        <span>Proud members of global sustainability initiatives</span>
+
+                        <span>{{ $sastainability->box_bellow_title_1 }}</span>
+
                     </div>
+
                     <div class="sustainability-cert-list">
-                        @foreach($certifications as $cert)
-                            <span class="sustainability-cert-item">{{ $cert }}</span>
-                        @endforeach
+
+                        <span class="sustainability-cert-item">
+                            {{ $sastainability->box_bellow_title_2 }}
+                        </span>
+
                     </div>
+
                 </div>
+
             </div>
 
         </div>
     </div>
+
 </section>
 
+
 <!-- Video Popup Modal (Bootstrap 5) -->
-<div class="modal fade sustainability-modal" id="sustainabilityVideoModal" tabindex="-1" aria-labelledby="sustainabilityVideoModalLabel" aria-hidden="true">
+<div class="modal fade sustainability-modal"
+    id="sustainabilityVideoModal"
+    tabindex="-1"
+    aria-labelledby="sustainabilityVideoModalLabel"
+    aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered modal-lg">
+
         <div class="modal-content sustainability-modal-content">
-            <button type="button" class="btn-close btn-close-white sustainability-modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+            <button type="button"
+                class="btn-close btn-close-white sustainability-modal-close"
+                data-bs-dismiss="modal"
+                aria-label="Close">
+            </button>
+
             <div class="modal-body p-0">
+
                 <div class="ratio ratio-16x9">
-                    <video id="sustainabilityVideoPlayer" class="w-100 h-100" controls playsinline preload="metadata">
+
+                    <video id="sustainabilityVideoPlayer"
+                        class="w-100 h-100"
+                        controls
+                        playsinline
+                        preload="metadata">
+
                         <source id="sustainabilityVideoSource" src="" type="video/mp4">
+
                         Your browser does not support the MP4 video tag.
+
                     </video>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
+
 <!-- ================ Sustainability End================ -->
 
 

@@ -2732,6 +2732,10 @@ font-size: 17px;
     color: #263238;
     margin-bottom: 20px;
 }
+.sustainability-heading p{
+    font-size: clamp(2.25rem, 3.5vw, 3.1rem) !important;
+    font-weight: 700 !important;
+}
 
 .sustainability-description {
     font-size: 14.5px;

@@ -47,6 +47,8 @@ use App\Http\Controllers\Backend\ProducttextController;
 use App\Http\Controllers\Backend\SamplecategoryController;
 use App\Http\Controllers\Backend\SampletextController;
 use App\Http\Controllers\Backend\GallerytextController;
+use App\Http\Controllers\Backend\SastainabilityController;
+
 
 
 
@@ -220,25 +222,40 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/sampletext-list', [SampletextController::class, 'list'])->name('admin.sampletext.list');
     Route::resource('gallerytext', GallerytextController::class);
     Route::get('/gallerytext-list', [GallerytextController::class, 'list'])->name('admin.gallerytext.list');   
+    Route::resource('sastainability', SastainabilityController::class);
+    Route::get('/sastainability-list', [
+    SastainabilityController::class,'list'])->name('admin.sastainability.list');
+
+
+
+
+
+
+
 
     
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Route::get('admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
-
-
-
-
-
-
-
-
-
-
-
-
-
 //public routes
-
 Route::get('/', [FrontendController::class, 'home'])->name('home');
 Route::get('/products', [FrontendController::class, 'products'])->name('products.index');
 Route::get('/products/{slug}', [ProductController::class, 'products'])->name('products.category');
