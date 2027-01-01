@@ -578,8 +578,6 @@
     $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
         ? $productcategoryhomepage->first()
         : $productcategoryhomepage;
-
-
     $leftTop = $leftTop = $productcategoryhomepage instanceof \Illuminate\Support\Collection
         ? $productcategoryhomepage->first()
         : $productcategoryhomepage;
@@ -764,105 +762,13 @@
 
 
 <!-- ========== Sample Development Start ========== -->
-@php
-    $sampleSection = (object) [
-        'eyebrow' => 'SAMPLE DEVELOPMENT',
-        'title_start' => 'From Concept',
-        'title_connector' => 'to',
-        'title_accent' => 'Confidence.',
-        'description' => 'Our in-house sample room transforms ideas into real, production-ready samples with precision, speed, and craftsmanship.',
-        'cta_text' => 'EXPLORE SAMPLE DEVELOPMENT',
-        'cta_url' => '#sample-development',
-    ];
-
-    $sampleSlides = collect([
-        (object) [
-            'icon' => 'fa-scissors',
-            'title' => 'Crafted for Production',
-            'subtitle' => 'Sample-to-bulk consistency',
-            'image' => asset('/uploads/sample/101.jpg'),
-        ],
-        (object) [
-            'icon' => 'fa-cutlery',
-            'title' => 'Precision Pattern & Fit',
-            'subtitle' => 'Accurate measurements across every size',
-            'image' => asset('/uploads/sample/102.jpg'),
-        ],
-        (object) [
-            'icon' => 'fa-check-circle-o',
-            'title' => 'Rapid Approval Cycles',
-            'subtitle' => 'Fast revisions from proto to PP sample',
-            'image' => asset('/uploads/sample/101.jpg'),
-        ],
-    ]);
-
-    $sampleSideCards = collect([
-        (object) [
-            'title' => 'Pattern & Prototype',
-            'subtitle' => 'Turning ideas into perfect fits.',
-            'image' => asset('/uploads/sample/104.jpg'),
-            'url' => '#pattern-prototype',
-        ],
-        (object) [
-            'title' => 'Detail. Refined.',
-            'subtitle' => 'Craftsmanship in every detail.',
-            'image' => asset('/uploads/sample/103.jpg'),
-            'url' => '#detail-refined',
-        ],
-    ]);
-
-    $sampleMetrics = (object) [
-        'turnaround_label' => 'TURNAROUND TIME',
-        'turnaround_value' => '3–7 Days',
-        'turnaround_sub' => 'Fast, reliable sampling to keep your timeline on track.',
-        'approval_label' => 'FIRST SAMPLE APPROVAL',
-        'approval_value' => '96%+',
-        'approval_sub' => 'High first-time approval rate built on precision & expertise.',
-    ];
-
-    $sectionData = $sampleSection ?? $sampleSection;
-    $slides = collect($sampleSlidesData ?? $sampleSlides);
-    $sideCards = collect($sampleSideCardsData ?? $sampleSideCards);
-    $metrics = $sampleMetricsData ?? $sampleMetrics;
-@endphp
-@php
-    $sampleFeatures = collect([
-        (object) [
-            'icon' => 'fa-bolt',
-            'title' => 'FAST TURNAROUND',
-            'description' => '3–7 day sampling to keep your development agile.',
-        ],
-        (object) [
-            'icon' => 'fa-shield',
-            'title' => 'QUALITY ASSURED',
-            'description' => 'Meticulous craftsmanship and multi-point inspection.',
-        ],
-        (object) [
-            'icon' => 'fa-shopping-bag',
-            'title' => 'PRODUCTION READY',
-            'description' => 'Samples built to match real production standards.',
-        ],
-    ]);
-
-    $sampleProcess = (object) [
-        'label' => 'OUR SAMPLE PROCESS',
-        'steps' => [
-            (object) ['number' => '01', 'title' => "Concept\n& Brief"],
-            (object) ['number' => '02', 'title' => "Develop\n& Refine"],
-            (object) ['number' => '03', 'title' => "Approve\n& Produce"],
-        ],
-    ];
-
-    $features = collect($sampleFeaturesData ?? $sampleFeatures);
-    $process = $sampleProcessData ?? $sampleProcess;
-@endphp
 <section class="sample-section section_top_bottom bg-light">
     <div class="container">
         <div class="row g-3 align-items-stretch">
             <div class="col-12 col-lg-3">
                 <div class="sample-intro-card h-100">
                     <div class="sample-eyebrow">
-                        <span>{{ $sectionData->eyebrow }}</span>
+                        <span>SAMPLE DEVELOPMENT</span>
                         <span class="sample-eyebrow-line" aria-hidden="true"></span>
                     </div>
 
@@ -1044,66 +950,46 @@
                     </div>
                 </div>
 
-
-
-
-
-
-
                 {{-- 4th Block: Our Sample Process Stepper --}}
                 <div class="col-12 col-md-6 col-xl-3 sample-strip-cell">
                     <div class="sample-process-box">
-                        <div class="sample-process-heading">{{ $process->label }}</div>
-
-                        <div class="sample-process-steps">
-                            @foreach($process->steps as $index => $step)
-                                <div class="sample-process-step">
-                                    <span class="sample-process-circle">{{ $step->number }}</span>
-                                    <span class="sample-process-caption">{!! nl2br(e($step->title)) !!}</span>
+                        <div class="sample-process-heading">Our Sample Process</div>
+                        <div class="row g-0 osp-strip-row-changed">
+                            <div class="col-12 col-md-6 col-xl-4 osp-strip-cell-changed">
+                                <div class="osp-card-changed">
+                                    <div class="osp-steps">
+                                            <div class="osp-step">
+                                                <span class="osp-circle">1</span>
+                                                <span class="osp-caption">{{$sampletext->sample_procces_1}}</span>
+                                            </div>
+                                            <span class="osp-connector" aria-hidden="true"></span>
+                                    </div>
                                 </div>
-
-                                @if(!$loop->last)
-                                    <span class="sample-process-connector" aria-hidden="true"></span>
-                                @endif
-                            @endforeach
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4 osp-strip-cell-changed">
+                                <div class="osp-card-changed">
+                                    <div class="osp-steps">
+                                            <div class="osp-step">
+                                                <span class="osp-circle">2</span>
+                                                <span class="osp-caption">{{$sampletext->sample_procces_2}}</span>
+                                            </div>
+                                            <span class="osp-connector" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-xl-4 osp-strip-cell-changed">
+                                <div class="osp-card-changed">
+                                    <div class="osp-steps">
+                                            <div class="osp-step">
+                                                <span class="osp-circle">3</span>
+                                                <span class="osp-caption">{{$sampletext->sample_procces_3}}</span>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-
-
-                    <!-- <div class="sample-process-box">
-                        <div class="sample-process-heading">Our Sample Process</div>
-
-                        <div class="sample-process-steps">
-                                <div class="sample-process-step">
-                                    <span class="sample-process-circle">1</span>
-                                    <span class="sample-process-caption">{!! $sampletext->sample_procces_1 !!}</span>
-                                </div>
-                                <span class="sample-process-connector" aria-hidden="true"></span>
-                        </div>
-                        <div class="sample-process-steps">
-                                <div class="sample-process-step">
-                                    <span class="sample-process-circle">1</span>
-                                    <span class="sample-process-caption">{!! $sampletext->sample_procces_1 !!}</span>
-                                </div>
-                                <span class="sample-process-connector" aria-hidden="true"></span>
-                        </div>
-                        <div class="sample-process-steps">
-                                <div class="sample-process-step">
-                                    <span class="sample-process-circle">1</span>
-                                    <span class="sample-process-caption">{!! $sampletext->sample_procces_1 !!}</span>
-                                </div>
-                                <span class="sample-process-connector" aria-hidden="true"></span>
-                        </div>
-
-                    </div> -->
-
-
-
-
-
-                    
                 </div>
-
             </div>
         </div>
     </div>
