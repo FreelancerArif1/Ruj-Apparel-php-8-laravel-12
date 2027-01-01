@@ -1218,9 +1218,9 @@
                     {!! $sastainability->main_title !!}
                 </h2>
 
-                <p class="sustainability-description">
+                <div class="sustainability-description">
                     {!! $sastainability->main_description !!}
-                </p>
+                </div>
 
                 <a href="{{ url('/sustainability') }}" class="sustainability-cta-btn">
                     <span>OUR SUSTAINABILITY JOURNEY</span>
