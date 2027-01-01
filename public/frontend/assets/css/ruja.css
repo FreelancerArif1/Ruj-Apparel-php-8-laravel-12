@@ -2179,7 +2179,8 @@ justify-content: flex-start;
 }
 .sample-next-btn {
     right: 16px;
-    background-color: #f69520;
+    background-color: #ffffff00 !important;
+    border: 1px solid #f695204d;
 }
 
 .sample-next-btn:hover {
