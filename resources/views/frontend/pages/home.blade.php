@@ -1643,93 +1643,151 @@
 </section>
 <!-- ========== TRUSTED BY End============ -->
 
-<!-- ========== partner's  Start============ -->
- @php
-    $quoteData = [
-        'quote' => "Customer's and business partner's satisfaction is one of the central aspects of our organizational culture.",
-        'author' => 'MOHAMMAD MOFAZZAL HOSEN PABEL, CEO & MANAGING DIRECTOR',
-        'company' => 'DSL',
-    ];
-
-    $partnerMetrics = [
-        [
-            'value' => 95,
-            'decimals' => 0,
-            'prefix' => '',
-            'suffix' => '%',
-            'label' => 'ON-TIME DELIVERY',
-        ],
-        [
-            'value' => 99.93,
-            'decimals' => 2,
-            'prefix' => '',
-            'suffix' => '%',
-            'label' => 'QUALITY ACCEPTANCE',
-        ],
-        [
-            'value' => 163,
-            'decimals' => 0,
-            'prefix' => '',
-            'suffix' => '+',
-            'label' => 'HAPPY PARTNERS',
-        ],
-        [
-            'value' => 36,
-            'decimals' => 0,
-            'prefix' => '',
-            'suffix' => 'M+',
-            'label' => 'GARMENTS DELIVERED',
-        ],
-    ];
-@endphp
+<!-- ========== partner_stats-section Start ============ -->
 
 <section class="partner_stats-section">
     <div class="container partner_stats-container">
+
         <div class="row align-items-center gy-5">
 
             <!-- Left Column: Quote & Attribution -->
             <div class="col-lg-6">
+
                 <div class="partner_stats-quote-wrap">
+
                     <span class="partner_stats-accent-bar"></span>
 
                     <blockquote class="partner_stats-quote">
-                        &ldquo;{{ $quoteData['quote'] }}&rdquo;
+                        &ldquo;{!! $satisfaction->title !!}&rdquo;
                     </blockquote>
 
                     <div class="partner_stats-attribution">
-                        &minus; {{ $quoteData['author'] }} &minus;
-                        <strong class="partner_stats-company">{{ $quoteData['company'] }}</strong>
+                        &minus; {!! $satisfaction->description !!} &minus;
                     </div>
+
                 </div>
+
             </div>
+
 
             <!-- Right Column: 2x2 Metrics Grid -->
             <div class="col-lg-6">
+
                 <div class="row g-5 text-center">
-                    @foreach($partnerMetrics as $metric)
-                        <div class="col-6">
-                            <div class="partner_stats-metric">
-                                <span class="partner_stats-metric-bar"></span>
-                                <div class="partner_stats-metric-value"
-                                     data-target="{{ $metric['value'] }}"
-                                     data-decimals="{{ $metric['decimals'] }}"
-                                     data-prefix="{{ $metric['prefix'] }}"
-                                     data-suffix="{{ $metric['suffix'] }}">
-                                    {{ $metric['prefix'] }}{{ number_format($metric['value'], $metric['decimals']) }}{{ $metric['suffix'] }}
-                                </div>
-                                <div class="partner_stats-metric-label">
-                                    {{ $metric['label'] }}
-                                </div>
+
+                    <!-- On Time Delivery -->
+                    <div class="col-6">
+
+                        <div class="partner_stats-metric">
+
+                            <span class="partner_stats-metric-bar"></span>
+
+                            <div class="partner_stats-metric-value"
+                                data-target="{{ $satisfaction->on_time_delevery_count }}"
+                                data-decimals="0"
+                                data-prefix=""
+                                data-suffix="%">
+
+                                {{ $satisfaction->on_time_delevery_count }}%
+
                             </div>
+
+                            <div class="partner_stats-metric-label">
+                                {{ $satisfaction->on_time_delevery_title }}
+                            </div>
+
                         </div>
-                    @endforeach
+
+                    </div>
+
+
+                    <!-- Quality Acceptance -->
+                    <div class="col-6">
+
+                        <div class="partner_stats-metric">
+
+                            <span class="partner_stats-metric-bar"></span>
+
+                            <div class="partner_stats-metric-value"
+                                data-target="{{ $satisfaction->quality_acceptance_count }}"
+                                data-decimals="2"
+                                data-prefix=""
+                                data-suffix="%">
+
+                                {{ $satisfaction->quality_acceptance_count }}%
+
+                            </div>
+
+                            <div class="partner_stats-metric-label">
+                                {{ $satisfaction->quality_acceptance_title }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Happy Partners -->
+                    <div class="col-6">
+
+                        <div class="partner_stats-metric">
+
+                            <span class="partner_stats-metric-bar"></span>
+
+                            <div class="partner_stats-metric-value"
+                                data-target="{{ $satisfaction->happy_partner_count }}"
+                                data-decimals="0"
+                                data-prefix=""
+                                data-suffix="+">
+
+                                {{ $satisfaction->happy_partner_count }}+
+
+                            </div>
+
+                            <div class="partner_stats-metric-label">
+                                {{ $satisfaction->happy_partner_title }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Delivered -->
+                    <div class="col-6">
+
+                        <div class="partner_stats-metric">
+
+                            <span class="partner_stats-metric-bar"></span>
+
+                            <div class="partner_stats-metric-value"
+                                data-target="{{ $satisfaction->delivered_count }}"
+                                data-decimals="0"
+                                data-prefix=""
+                                data-suffix="M+">
+
+                                {{ $satisfaction->delivered_count }}M+
+
+                            </div>
+
+                            <div class="partner_stats-metric-label">
+                                {{ $satisfaction->delivered_title }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
 </section>
-<!-- ========== partner's  End============ -->
+
+<!-- ========== partner_stats-section End ============ -->
 
 
 <script>

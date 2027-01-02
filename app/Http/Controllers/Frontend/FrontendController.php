@@ -56,7 +56,7 @@ use App\Models\Sastainabilitypage;
 use App\Models\Sastainabilitypillar;
 use App\Models\Partnertext;
 use App\Models\Giants;
-
+use App\Models\Satisfaction;
 
 class FrontendController extends Controller
 {
@@ -72,6 +72,7 @@ class FrontendController extends Controller
         $currentOrder = OrderTracking::where('active', 1)->where('homepage', 1)->first();
         $gallerytext = Gallerytext::where('id', 1)->first();
         $sastainability = Sastainability::where('id', 1)->first();
+        $satisfaction = Satisfaction::where('id', 1)->first();
         $partnertext = Partnertext::where('id', 1)->first();
         $strength = Strength::first();
         $sampletext = Sampletext::first();
@@ -102,6 +103,7 @@ class FrontendController extends Controller
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
         return view('frontend.pages.home', compact(
+            'satisfaction',
             'giants',
             'partnertext',
             'partners',

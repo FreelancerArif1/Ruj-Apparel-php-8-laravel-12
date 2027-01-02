@@ -756,6 +756,18 @@
                 @endif
                 <!====================Trusted by End===========================>
 
+                <!====================Satisfaction Start===========================>
+                @if (Helper::hasRight('satisfaction.view'))
+                    <li class="nav-item {{ Route::is('satisfaction.index') ? 'active' : '' }}">
+                        <a href="{{ route('satisfaction.index') }}">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Satisfaction') }}</p>
+                        </a>
+                    </li>
+                @endif
+                <!====================Satisfaction End===========================>
+
+
 
             </ul>
         </div>

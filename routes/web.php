@@ -52,7 +52,7 @@ use App\Http\Controllers\Backend\SastainabilitypageController;
 use App\Http\Controllers\Backend\SastainabilitypillarController;
 use App\Http\Controllers\Backend\PartnertextController;
 use App\Http\Controllers\Backend\GiantsController;
-
+use App\Http\Controllers\Backend\SatisfactionController;
 
 
 
@@ -239,7 +239,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/sastainabilitypillar-list', [SastainabilitypillarController::class,'list'])->name('admin.sastainabilitypillar.list');
     Route::resource('partnertext', PartnertextController::class);
     Route::get('/partnertext-list', [PartnertextController::class, 'list'])->name('admin.partnertext.list');
-
+    Route::resource('satisfaction', SatisfactionController::class);
+    Route::get('/satisfaction-list', [SatisfactionController::class, 'list'])->name('admin.satisfaction.list');
 
 
 
