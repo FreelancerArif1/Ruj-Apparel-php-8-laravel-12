@@ -53,6 +53,7 @@ use App\Models\Sampletext;
 use App\Models\Gallerytext;
 use App\Models\Sastainability;
 use App\Models\Sastainabilitypage;
+use App\Models\Sastainabilitypillar;
 
 class FrontendController extends Controller
 {
@@ -338,7 +339,9 @@ public function products()
     public function sustainability()
     {
         $sastainabilitypage = Sastainabilitypage::where('id', 1)->first();
-        return view('frontend.pages.sustainability', compact('sastainabilitypage'));
+        $sastainabilitypillars = Sastainabilitypillar::where('status', 1)->orderBy('serial', 'asc')->get();
+        
+        return view('frontend.pages.sustainability', compact('sastainabilitypage', 'sastainabilitypillars'));
     }
     public function careers()
     {

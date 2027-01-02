@@ -179,6 +179,27 @@
             </div>
 
 
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Pillas up Title</label>
+                    <input type="text"
+                        class="form-control"
+                        name="counting_box_5_title"
+                        value="{{ $sastainabilitypage->counting_box_5_title }}"
+                        placeholder="Enter Image Title">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Pillas bottom Title</label>
+                    <input type="text"
+                        class="form-control"
+                        name="counting_box_5_count"
+                        value="{{ $sastainabilitypage->counting_box_5_count }}"
+                        placeholder="Enter Image Title">
+                </div>
+            </div>
+
             {{-- Certifications Section --}}
             <div class="col-12 mt-4">
                 <hr>

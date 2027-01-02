@@ -49,6 +49,9 @@ use App\Http\Controllers\Backend\SampletextController;
 use App\Http\Controllers\Backend\GallerytextController;
 use App\Http\Controllers\Backend\SastainabilityController;
 use App\Http\Controllers\Backend\SastainabilitypageController;
+use App\Http\Controllers\Backend\SastainabilitypillarController;
+
+
 
 
 
@@ -167,9 +170,9 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/blog-list', [BlogController::class, 'list'])->name('admin.blog.list');
     Route::resource('blogcategory', BlogcategoryController::class);
     Route::get('/blogcategory-list', [BlogcategoryController::class, 'list'])->name('admin.blogcategory.list');
-    Route::post('/empty-a-table-column',  [SustainabilityController::class, 'emptyATableColumn']);
-    Route::resource('sustainability', SustainabilityController::class);
-    Route::get('/sustainability-list', [SustainabilityController::class, 'list'])->name('admin.sustainability.list');
+    // Route::post('/empty-a-table-column',  [SustainabilityController::class, 'emptyATableColumn']);
+    // Route::resource('sustainability', SustainabilityController::class);
+    // Route::get('/sustainability-list', [SustainabilityController::class, 'list'])->name('admin.sustainability.list');
     Route::resource('careerpage', CareerpageController::class);
     Route::get('/careerpage-list', [CareerpageController::class, 'list'])->name('admin.careerpage.list');
     Route::resource('careerapply', JobAppliedController::class);
@@ -229,7 +232,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/sastainability-list', [SastainabilityController::class,'list'])->name('admin.sastainability.list');
     Route::resource('sastainabilitypage', SastainabilitypageController::class);
     Route::get('/sastainabilitypage-list', [SastainabilitypageController::class,'list'])->name('admin.sastainabilitypage.list');
-
+    Route::resource('sastainabilitypillar', SastainabilitypillarController::class);
+    Route::get('/sastainabilitypillar-list', [SastainabilitypillarController::class,'list'])->name('admin.sastainabilitypillar.list');
 
 
 

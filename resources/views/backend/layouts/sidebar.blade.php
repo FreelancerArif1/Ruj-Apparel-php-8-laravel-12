@@ -689,21 +689,14 @@
                                         </a>
                                     </li>
                                 @endif
-                                 <!-- 
-                                 @if (Helper::hasRight('samplecategory.view'))
-                                    <li class="{{ Route::is('samplecategory.index') ? 'active' : '' }}">
-                                        <a href="{{ route('samplecategory.index') }}">
-                                            <span class="sub-item">{{ trans('Sample Category') }}</span>
+                                
+                                 @if (Helper::hasRight('sastainabilitypillar.view'))
+                                    <li class="{{ Route::is('sastainabilitypillar.index') ? 'active' : '' }}">
+                                        <a href="{{ route('sastainabilitypillar.index') }}">
+                                            <span class="sub-item">{{ trans('Sastainability Pillar') }}</span>
                                         </a>
                                     </li>
                                 @endif
-                                @if (Helper::hasRight('sampletext.view'))
-                                    <li class="{{ Route::is('sampletext.index') ? 'active' : '' }}">
-                                        <a href="{{ route('sampletext.index') }}">
-                                            <span class="sub-item">{{ trans('Sample Text') }}</span>
-                                        </a>
-                                    </li>
-                                @endif -->
 
 
 

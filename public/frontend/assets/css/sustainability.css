@@ -330,7 +330,7 @@
       list-style: none;
       padding: 0;
       margin: 0;
-      border-top: 1px solid #f0ece6;
+      /* border-top: 1px solid #f0ece6; */
       padding-top: 14px;
     }
 

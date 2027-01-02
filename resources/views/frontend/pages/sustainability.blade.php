@@ -102,124 +102,29 @@
   <section id="pillars" class="sust-pillars-section">
     <div class="container">
       <div class="sust-pillars-header">
-        <span class="sust-pillars-eyebrow">Our Approach</span>
-        <h2 class="sust-pillars-title">Six Pillars of Responsible Fashion</h2>
+        <span class="sust-pillars-eyebrow">{{  $sastainabilitypage->counting_box_5_title}}</span>
+        <h2 class="sust-pillars-title">{{  $sastainabilitypage->counting_box_5_count}}</h2>
       </div>
 
       <div class="row g-4">
-        <!-- Pillar 1 -->
+        @if (count($sastainabilitypillars) > 0)
+        @foreach ($sastainabilitypillars as $sastainabilitypillar)
         <div class="col-lg-4 col-md-6">
           <div class="sust-pillars-card">
             <div class="sust-pillars-icon-box">
-              <i class="fa fa-leaf"></i>
+              {!! $sastainabilitypillar->icon !!}
             </div>
-            <h3 class="sust-pillars-card-title">Sustainable Materials</h3>
-            <p class="sust-pillars-card-desc">
-              We source innovative fabrics, trims and practices aligned with eco-friendly standards from organic cotton to recycled polyester.
-            </p>
-            <ul class="sust-pillars-list">
-              <li>Organic &amp; recycled fabric sourcing</li>
-              <li>BCI cotton programmes</li>
-              <li>Low-impact dye processes</li>
-              <li>Responsible material certification</li>
-            </ul>
+            <h3 class="sust-pillars-card-title">{!! $sastainabilitypillar->title !!}</h3>
+            <div class="sust-pillars-card-desc">
+              {!! $sastainabilitypillar->first_description !!}
+            </div>
+            <div class="sust-pillars-list">
+                {!! $sastainabilitypillar->second_description !!}
+            </div>
           </div>
         </div>
-
-        <!-- Pillar 2 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="sust-pillars-card">
-            <div class="sust-pillars-icon-box">
-              <i class="fa fa-shield"></i>
-            </div>
-            <h3 class="sust-pillars-card-title">Ethical Compliance</h3>
-            <p class="sust-pillars-card-desc">
-              Every factory partner is monitored against global compliance codes. Worker rights, fair wages and safe conditions are non-negotiable.
-            </p>
-            <ul class="sust-pillars-list">
-              <li>BSCI aligned factories</li>
-              <li>Accord on Fire &amp; Building Safety</li>
-              <li>WRAP certification</li>
-              <li>ILO code of conduct</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="sust-pillars-card">
-            <div class="sust-pillars-icon-box">
-              <i class="fa fa-users"></i>
-            </div>
-            <h3 class="sust-pillars-card-title">People &amp; Community</h3>
-            <p class="sust-pillars-card-desc">
-              We invest in the communities and workers behind every garment through training, fair pay and inclusive workplace standards.
-            </p>
-            <ul class="sust-pillars-list">
-              <li>Worker welfare programmes</li>
-              <li>Gender equality initiatives</li>
-              <li>Local community investment</li>
-              <li>Skills training &amp; development</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pillar 4 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="sust-pillars-card">
-            <div class="sust-pillars-icon-box">
-              <i class="fa fa-globe"></i>
-            </div>
-            <h3 class="sust-pillars-card-title">Reducing Environmental Impact</h3>
-            <p class="sust-pillars-card-desc">
-              We actively minimize waste and energy consumption across our supply chain, working towards a lower-carbon future.
-            </p>
-            <ul class="sust-pillars-list">
-              <li>Water-efficient production processes</li>
-              <li>Waste reduction across facilities</li>
-              <li>Carbon footprint monitoring</li>
-              <li>Eco-friendly packaging options</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pillar 5 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="sust-pillars-card">
-            <div class="sust-pillars-icon-box">
-              <i class="fa fa-cogs"></i>
-            </div>
-            <h3 class="sust-pillars-card-title">Innovation in Manufacturing</h3>
-            <p class="sust-pillars-card-desc">
-              From laser wash denim to bio-based finishes, we continuously explore cleaner, smarter production technologies.
-            </p>
-            <ul class="sust-pillars-list">
-              <li>Laser wash technology for denim</li>
-              <li>PFC-free DWR coatings</li>
-              <li>Reduced chemical processing</li>
-              <li>Closed-loop water systems</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pillar 6 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="sust-pillars-card">
-            <div class="sust-pillars-icon-box">
-              <i class="fa fa-recycle"></i>
-            </div>
-            <h3 class="sust-pillars-card-title">Circular Thinking</h3>
-            <p class="sust-pillars-card-desc">
-              We design with end-of-life in mind — supporting clients who want recyclable, repairable or take-back programme garments.
-            </p>
-            <ul class="sust-pillars-list">
-              <li>Recyclable packaging design</li>
-              <li>End-of-life fabric planning</li>
-              <li>Circular design consultation</li>
-              <li>Partner take-back initiatives</li>
-            </ul>
-          </div>
-        </div>
+        @endforeach
+        @endif
       </div>
     </div>
   </section>
