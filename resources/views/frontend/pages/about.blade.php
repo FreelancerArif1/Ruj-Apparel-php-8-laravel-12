@@ -304,9 +304,9 @@
 
                 <div class="product-divider" aria-hidden="true"></div>
 
-                <p class="product-description about_page_product_description">
+                <div class="product-description about_page_product_description">
                     {!! $Whatwedo->description !!}
-                </p>
+                </div>
             </div>
 
             <div class="col-12 col-lg-6">
