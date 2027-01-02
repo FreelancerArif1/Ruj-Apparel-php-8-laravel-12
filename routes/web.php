@@ -48,6 +48,9 @@ use App\Http\Controllers\Backend\SamplecategoryController;
 use App\Http\Controllers\Backend\SampletextController;
 use App\Http\Controllers\Backend\GallerytextController;
 use App\Http\Controllers\Backend\SastainabilityController;
+use App\Http\Controllers\Backend\SastainabilitypageController;
+
+
 
 
 
@@ -223,9 +226,9 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::resource('gallerytext', GallerytextController::class);
     Route::get('/gallerytext-list', [GallerytextController::class, 'list'])->name('admin.gallerytext.list');   
     Route::resource('sastainability', SastainabilityController::class);
-    Route::get('/sastainability-list', [
-    SastainabilityController::class,'list'])->name('admin.sastainability.list');
-
+    Route::get('/sastainability-list', [SastainabilityController::class,'list'])->name('admin.sastainability.list');
+    Route::resource('sastainabilitypage', SastainabilitypageController::class);
+    Route::get('/sastainabilitypage-list', [SastainabilitypageController::class,'list'])->name('admin.sastainabilitypage.list');
 
 
 

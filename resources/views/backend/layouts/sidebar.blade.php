@@ -659,17 +659,59 @@
                 @endif
                 <!====================sampledevelopment End===========================>
 
+
                 <!====================sastainability Start===========================>
                 @if (Helper::hasRight('sastainability.view'))
-                    <li class="nav-item {{ Route::is('sastainability.index') ? 'active' : '' }}">
-                        <a href="{{ route('sastainability.index') }}">
-                            <i class="fa fa-home" aria-hidden="true"></i>
-                            <p class="ms-4"><span class="sub-item">{{ trans('Sastainability') }}</span></p>
+                    <li class="nav-item">
+                        <a data-bs-toggle="collapse" href="#sastainability"
+                            aria-expanded="@if (Route::is('sampledevelopment.index')) true @else false @endif">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Sastainability') }}</p>
+                            <span class="caret"></span>
                         </a>
+                        <div class="collapse @if (
+                        
+                        Route::is('sastainability.index')
+                        
+                        ) show @endif" id="sastainability">
+                            <ul class="nav nav-collapse">
+                                 @if (Helper::hasRight('sastainability.view'))
+                                    <li class="{{ Route::is('sastainability.index') ? 'active' : '' }}">
+                                        <a href="{{ route('sastainability.index') }}">
+                                            <span class="sub-item">{{ trans('Homepage') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                @if (Helper::hasRight('sastainabilitypage.view'))
+                                    <li class="{{ Route::is('sastainabilitypage.index') ? 'active' : '' }}">
+                                        <a href="{{ route('sastainabilitypage.index') }}">
+                                            <span class="sub-item">{{ trans('Sastainability Page') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                 <!-- 
+                                 @if (Helper::hasRight('samplecategory.view'))
+                                    <li class="{{ Route::is('samplecategory.index') ? 'active' : '' }}">
+                                        <a href="{{ route('samplecategory.index') }}">
+                                            <span class="sub-item">{{ trans('Sample Category') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                @if (Helper::hasRight('sampletext.view'))
+                                    <li class="{{ Route::is('sampletext.index') ? 'active' : '' }}">
+                                        <a href="{{ route('sampletext.index') }}">
+                                            <span class="sub-item">{{ trans('Sample Text') }}</span>
+                                        </a>
+                                    </li>
+                                @endif -->
+
+
+
+                            </ul>
+                        </div>
                     </li>
                 @endif
                 <!====================sastainability End===========================>
-                
 
 
 

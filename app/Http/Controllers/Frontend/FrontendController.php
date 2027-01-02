@@ -52,6 +52,7 @@ use App\Models\Samplecategory;
 use App\Models\Sampletext;
 use App\Models\Gallerytext;
 use App\Models\Sastainability;
+use App\Models\Sastainabilitypage;
 
 class FrontendController extends Controller
 {
@@ -336,8 +337,8 @@ public function products()
     }
     public function sustainability()
     {
-        $sustainability = Sustainability::where('id', 1)->first();
-        return view('frontend.pages.sustainability', compact('sustainability'));
+        $sastainabilitypage = Sastainabilitypage::where('id', 1)->first();
+        return view('frontend.pages.sustainability', compact('sastainabilitypage'));
     }
     public function careers()
     {

@@ -1,0 +1,506 @@
+/* ======== Hero Section CSS Start ======== */
+    .sust-hero-section {
+      position: relative;
+      background-color: #f4efe8;
+      background-image: linear-gradient(90deg, rgba(244, 239, 232, 0.96) 0%, rgba(244, 239, 232, 0.88) 45%, rgba(244, 239, 232, 0.2) 100%),
+                        url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center right;
+          padding: 70px 0 90px;
+      overflow: hidden;
+    }
+
+    .sust-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f69520;
+      margin-bottom: 18px;
+    }
+
+    .sust-hero-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1.5px;
+      background-color: #f69520;
+    }
+
+    .sust-hero-title, .sust-hero-title p, .sust-hero-title p span{
+      font-family: 'Playfair Display', serif;
+      font-size: 3.4rem !important;
+      font-weight: 600;
+      line-height: 1.12;
+      color: #1c2836;
+      margin-bottom: 22px;
+    }
+
+    .sust-hero-title-italic {
+      font-style: italic;
+      color: #f69520;
+      font-weight: 500;
+    }
+
+    .sust-hero-desc {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #4f5965;
+      max-width: 470px;
+      margin-bottom: 32px;
+    }
+
+    .sust-hero-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .sust-hero-btn-primary {
+      background-color: #f69520;
+      color: #ffffff;
+      border: 1.5px solid #f69520;
+      padding: 11px 26px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .sust-hero-btn-primary:hover {
+      background-color: #d97e12;
+      border-color: #d97e12;
+      color: #ffffff;
+    }
+
+    .sust-hero-btn-outline {
+      background-color: transparent;
+      color: #1c2836;
+      border: 1.5px solid #c5bcae;
+      padding: 11px 26px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .sust-hero-btn-outline:hover {
+      border-color: #f69520;
+      color: #f69520;
+    }
+    /* ======== Hero Section CSS End ======== */
+
+
+    /* ======== Stats Bar CSS Start ======== */
+    .sust-stats-section {
+      background-color: #1c2836;
+      padding: 46px 0;
+    }
+
+    .sust-stats-item {
+      text-align: center;
+      padding: 10px 15px;
+    }
+
+    .sust-stats-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .sust-stats-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #f69520;
+      margin: 0;
+    }
+    /* ======== Stats Bar CSS End ======== */
+
+
+    /* ======== Commitment Section CSS Start ======== */
+    .sust-commit-section {
+      padding: 90px 0;
+      background-color: #ffffff;
+    }
+
+    .sust-commit-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #f69520;
+      margin-bottom: 14px;
+    }
+
+    .sust-commit-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background-color: #f69520;
+    }
+
+    .sust-commit-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      line-height: 1.22;
+      color: #1c2836;
+      margin-bottom: 20px;
+    }
+
+    .sust-commit-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #5b6673;
+      margin-bottom: 16px;
+    }
+
+    .sust-commit-list {
+      list-style: none;
+      padding: 0;
+      margin: 26px 0 0;
+    }
+
+    .sust-commit-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #3a4552;
+      margin-bottom: 11px;
+    }
+
+    .sust-commit-list li i {
+      color: #f69520;
+      font-size: 15px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .sust-commit-media-wrap {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .sust-commit-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(28, 40, 54, 0.12);
+    }
+
+    .sust-commit-badge {
+      position: absolute;
+      bottom: -18px;
+      left: 0;
+      background-color: #ffffff;
+      border-radius: 6px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(28, 40, 54, 0.12);
+      border-left: 3px solid #f69520;
+    }
+
+    .sust-commit-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(246, 149, 32, 0.12);
+      color: #f69520;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .sust-commit-badge-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1c2836;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .sust-commit-badge-sub {
+      font-size: 11px;
+      color: #6c7785;
+      margin: 2px 0 0;
+    }
+    /* ======== Commitment Section CSS End ======== */
+
+
+    /* ======== Six Pillars CSS Start ======== */
+    .sust-pillars-section {
+      background-color: #f5f1eb;
+      padding: 85px 0;
+    }
+
+    .sust-pillars-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .sust-pillars-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f69520;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .sust-pillars-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: #1c2836;
+      margin: 0;
+    }
+
+    .sust-pillars-card {
+      background-color: #ffffff;
+      border-radius: 6px;
+      padding: 30px 26px;
+      height: 100%;
+      border: 1px solid #ebe4da;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sust-pillars-card:hover {
+      transform: translateY(-4px);
+      border-color: #f69520;
+      box-shadow: 0 14px 28px rgba(28, 40, 54, 0.07);
+    }
+
+    .sust-pillars-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      background-color: rgba(246, 149, 32, 0.12);
+      color: #f69520;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .sust-pillars-card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1c2836;
+      margin-bottom: 10px;
+    }
+
+    .sust-pillars-card-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #636e7b;
+      margin-bottom: 18px;
+    }
+
+    .sust-pillars-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid #f0ece6;
+      padding-top: 14px;
+    }
+
+    .sust-pillars-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12px;
+      color: #55606d;
+      margin-bottom: 7px;
+    }
+
+    .sust-pillars-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #f69520;
+      font-weight: 700;
+    }
+    /* ======== Six Pillars CSS End ======== */
+
+
+    /* ======== Certifications CSS Start ======== */
+    .sust-cert-section {
+      background-color: #ffffff;
+      padding: 75px 0 85px;
+      text-align: center;
+    }
+
+    .sust-cert-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f69520;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .sust-cert-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1c2836;
+      margin-bottom: 34px;
+    }
+
+    .sust-cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .sust-cert-pill {
+      display: inline-block;
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 1px solid #e6dfd5;
+      background-color: #faf8f5;
+      color: #3a4552;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .sust-cert-pill:hover {
+      border-color: #f69520;
+      background-color: rgba(246, 149, 32, 0.08);
+      color: #f69520;
+    }
+    /* ======== Certifications CSS End ======== */
+
+    @media (max-width: 767px) {
+      .sust-hero-section {
+        padding: 70px 0 60px;
+      }
+      .sust-hero-title {
+        font-size: 2.5rem;
+      }
+      .sust-commit-media-wrap {
+        padding-left: 0;
+        margin-top: 35px;
+      }
+      .sust-commit-img {
+        height: 300px;
+      }
+      .sust-commit-badge {
+        left: 12px;
+        bottom: -14px;
+      }
+    }
+
+
+
+    /* ======== Partner CTA Section CSS Start ======== */
+.sust-cta-section {
+  background-color: #1c2836;
+  padding: 95px 0;
+  text-align: center;
+  position: relative;
+}
+
+.sust-cta-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #f69520;
+  margin-bottom: 18px;
+}
+
+.sust-cta-title, .sust-cta-title p, .sust-cta-title p span{
+  font-family: 'Playfair Display', serif;
+font-size: 2.8rem !important;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 auto 34px;
+  max-width: 720px;
+}
+
+.sust-cta-title-italic {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: #f69520;
+}
+
+.sust-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f69520;
+  color: #ffffff;
+  border: 1.5px solid #f69520;
+  padding: 13px 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.sust-cta-btn:hover {
+  background-color: #d97e12;
+  border-color: #d97e12;
+  color: #ffffff;
+}
+
+.sust-cta-btn i {
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+.sust-cta-btn:hover i {
+  transform: translate(3px, -2px);
+}
+
+@media (max-width: 767px) {
+  .sust-cta-section {
+    padding: 70px 0;
+  }
+  .sust-cta-title {
+    font-size: 2.1rem;
+  }
+}
+/* ======== Partner CTA Section CSS End ======== */
