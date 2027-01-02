@@ -171,8 +171,8 @@
                     </li>
                 @endif
 
-
-                @if (Helper::hasRight('setting.view'))
+                <!-- About End -->
+                @if (Helper::hasRight('aboutcount.view'))
                     <li class="nav-item">
                         <a data-bs-toggle="collapse" href="#aboutus"
                             aria-expanded="@if (Route::is('slider.index')) true @else false @endif">
@@ -234,12 +234,11 @@
                                         </a>
                                     </li>
                                 @endif
-                                
-                                
                             </ul>
                         </div>
                     </li>
                 @endif
+                <!-- About End -->
 
                 <!-- homepage start -->
                 @if (Helper::hasRight('homepageslider.view'))
@@ -705,6 +704,47 @@
                     </li>
                 @endif
                 <!====================sastainability End===========================>
+
+
+                <!====================sastainability Start===========================>
+                @if (Helper::hasRight('partner.view'))
+                    <li class="nav-item">
+                        <a data-bs-toggle="collapse" href="#Partners"
+                            aria-expanded="@if (Route::is('sampledevelopment.index')) true @else false @endif">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Partners') }}</p>
+                            <span class="caret"></span>
+                        </a>
+                        <div class="collapse @if (
+                        
+                        Route::is('partner.index')
+                        
+                        ) show @endif" id="Partners">
+                            <ul class="nav nav-collapse">
+                                 @if (Helper::hasRight('partnertext.view'))
+                                    <li class="{{ Route::is('partnertext.index') ? 'active' : '' }}">
+                                        <a href="{{ route('partnertext.index') }}">
+                                            <span class="sub-item">{{ trans('Partner Text') }}</span>
+                                        </a>
+                                    </li>
+                                @endif 
+                                @if (Helper::hasRight('partner.view'))
+                                    <li class="{{ Route::is('partner.index') ? 'active' : '' }}">
+                                        <a href="{{ route('partner.index') }}">
+                                            <span class="sub-item"> {{ trans('All Partners') }}</span>
+                                        </a>
+                                    </li>
+                                @endif
+
+
+
+
+                            </ul>
+                        </div>
+                    </li>
+                @endif
+                <!====================sastainability End===========================>
+
 
 
 

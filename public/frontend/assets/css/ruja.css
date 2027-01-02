@@ -2961,9 +2961,9 @@ font-size: 17px;
     background-color: #f69520;
 }
 
-.certification_text-heading {
+.certification_text-heading, .certification_text-heading p, .certification_text-heading p span {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2.2rem, 3.8vw, 3.25rem);
+        font-size: 40px !important;
     font-weight: 700;
     line-height: 1.12;
     color: #16232a;

@@ -178,6 +178,7 @@ class PartnerController extends Controller
             'title'          => 'required|string|max:255',
             'image' => 'nullable|mimes:jpg,jpeg,png,webp|max:2048',
             'serial'         => 'required|integer',
+            'description'    => 'nullable|string',
             'link'         => 'required|string',
         ]);
         return $validator;

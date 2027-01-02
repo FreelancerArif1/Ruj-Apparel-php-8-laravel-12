@@ -50,6 +50,9 @@ use App\Http\Controllers\Backend\GallerytextController;
 use App\Http\Controllers\Backend\SastainabilityController;
 use App\Http\Controllers\Backend\SastainabilitypageController;
 use App\Http\Controllers\Backend\SastainabilitypillarController;
+use App\Http\Controllers\Backend\PartnertextController;
+
+
 
 
 
@@ -234,7 +237,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function () {
     Route::get('/sastainabilitypage-list', [SastainabilitypageController::class,'list'])->name('admin.sastainabilitypage.list');
     Route::resource('sastainabilitypillar', SastainabilitypillarController::class);
     Route::get('/sastainabilitypillar-list', [SastainabilitypillarController::class,'list'])->name('admin.sastainabilitypillar.list');
-
+    Route::resource('partnertext', PartnertextController::class);
+    Route::get('/partnertext-list', [PartnertextController::class, 'list'])->name('admin.partnertext.list');
 
 
 

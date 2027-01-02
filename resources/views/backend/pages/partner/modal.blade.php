@@ -25,6 +25,15 @@
                                 <input type="file" class="form-control" name="image">
                             </div>
                         </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="form-control"
+                                    name="description"
+                                    placeholder="Enter Description"
+                                    rows="4"></textarea>
+                            </div>
+                        </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label> Link</label>

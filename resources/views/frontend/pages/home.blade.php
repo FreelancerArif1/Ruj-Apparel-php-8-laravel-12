@@ -1442,26 +1442,6 @@
 
 
 <!-- ================Certification Start================ -->
- @php
-    $certificationPillars = [
-        [
-            'title' => 'GLOBAL COMPLIANCE',
-            'description' => 'Aligned with leading international standards.',
-            'icon' => '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'
-        ],
-        [
-            'title' => 'RESPONSIBLE SOURCING',
-            'description' => 'Ethical practices from source to shelf.',
-            'icon' => '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'
-        ],
-        [
-            'title' => 'VERIFIED PARTNER NETWORK',
-            'description' => 'Rigorous audits and ongoing monitoring.',
-            'icon' => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'
-        ]
-    ];
-@endphp
-
 <section id="certification" class="section_top_bottom bg-light">
 <section class="certification_text-section">
     <div class="container certification_text-container">
@@ -1469,16 +1449,15 @@
             <div class="col-lg-6">
                 <div class="certification_text-eyebrow">
                     <span class="certification_text-eyebrow-line"></span>
-                    <span>CERTIFICATIONS &amp; COMPLIANCE</span>
+                    <span>CERTIFICATIONS & COMPLIANCE</span>
                 </div>
 
-                <h2 class="certification_text-heading">
-                    Certified Standards.<br>
-                    Trusted <span class="certification_text-heading-italic">Partnerships.</span>
-                </h2>
+                <div class="certification_text-heading">
+                    {!! $partnertext->main_title??'' !!} 
+                </div>
 
                 <p class="certification_text-subtitle">
-                    Our manufacturing partners are compliant with international standards and code of conduct.
+                   {!! $partnertext->main_description??'' !!}
                 </p>
 
                 <!-- <a href="{{ url('/standards') }}" class="certification_text-btn">
@@ -1490,19 +1469,33 @@
             </div>
             <div class="col-lg-6">
                 <div class="row g-4 text-center">
-                    @foreach($certificationPillars as $pillar)
-                        <div class="col-sm-4">
-                            <div class="certification_text-pillar">
-                                <div class="certification_text-icon-ring">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                        {!! $pillar['icon'] !!}
-                                    </svg>
-                                </div>
-                                <h3 class="certification_text-pillar-title">{{ $pillar['title'] }}</h3>
-                                <p class="certification_text-pillar-desc">{{ $pillar['description'] }}</p>
+                    <div class="col-sm-4">
+                        <div class="certification_text-pillar">
+                            <div class="certification_text-icon-ring">
+                                 {!! $partnertext->box_1_icon??'' !!} 
                             </div>
+                            <h3 class="certification_text-pillar-title"> {!! $partnertext->box_1_title??'' !!} </h3>
+                            <p class="certification_text-pillar-desc">{!! $partnertext->box_1_description??'' !!}</p>
                         </div>
-                    @endforeach
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="certification_text-pillar">
+                            <div class="certification_text-icon-ring">
+                                 {!! $partnertext->box_2_icon??'' !!} 
+                            </div>
+                            <h3 class="certification_text-pillar-title"> {!! $partnertext->box_2_title??'' !!} </h3>
+                            <p class="certification_text-pillar-desc">{!! $partnertext->box_2_description??'' !!}</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="certification_text-pillar">
+                            <div class="certification_text-icon-ring">
+                                 {!! $partnertext->box_3_icon??'' !!} 
+                            </div>
+                            <h3 class="certification_text-pillar-title"> {!! $partnertext->box_3_title??'' !!} </h3>
+                            <p class="certification_text-pillar-desc">{!! $partnertext->box_3_description??'' !!}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1510,70 +1503,6 @@
     </div>
 </section>
 
-@php
-    $certificationsList = [
-        [
-            'title' => 'OEKO-TEX® STANDARD 100',
-            'description' => 'Tested for harmful substances.',
-            'image' => '/uploads/partner/1.jpg',
-            'badge_label' => 'OEKO-TEX STANDARD 100'
-        ],
-        [
-            'title' => 'HIGG INDEX',
-            'description' => 'Driving transparency and sustainability.',
-            'image' => '/uploads/partner/2.jpg',
-            'badge_label' => 'Higg Index'
-        ],
-        [
-            'title' => 'OEKO-TEX® MADE IN GREEN',
-            'description' => 'Responsibly produced and traceable.',
-            'image' => '/uploads/partner/3.jpg',
-            'badge_label' => 'OEKO-TEX MADE IN GREEN'
-        ],
-        [
-            'title' => 'GOTS',
-            'description' => 'Organic textiles with strict social criteria.',
-            'image' => '/uploads/partner/4.jpg',
-            'badge_label' => 'GOTS'
-        ],
-        [
-            'title' => 'ISO 9001:2015',
-            'description' => 'Quality management you can trust.',
-            'image' => '/uploads/partner/5.jpg',
-            'badge_label' => 'ISO 9001:2015'
-        ],
-        [
-            'title' => 'GLOBAL RECYCLED STANDARD',
-            'description' => 'Supporting a circular future.',
-            'image' => '/uploads/partner/6.jpg',
-            'badge_label' => 'Global Recycled Standard'
-        ],
-        [
-            'title' => 'BSCI',
-            'description' => 'Business social compliance initiative.',
-            'image' => '/uploads/partner/3.jpg',
-            'badge_label' => 'BSCI'
-        ],
-        [
-            'title' => 'HIGG INDEX',
-            'description' => 'Driving transparency and sustainability.',
-            'image' => '/uploads/partner/2.jpg',
-            'badge_label' => 'Higg Index'
-        ],
-        [
-            'title' => 'OEKO-TEX® MADE IN GREEN',
-            'description' => 'Responsibly produced and traceable.',
-            'image' => '/uploads/partner/3.jpg',
-            'badge_label' => 'OEKO-TEX MADE IN GREEN'
-        ],
-        [
-            'title' => 'GOTS',
-            'description' => 'Organic textiles with strict social criteria.',
-            'image' => '/uploads/partner/4.jpg',
-            'badge_label' => 'GOTS'
-        ],
-    ];
-@endphp
 
 <section class="certification_slider-section">
     <div class="container certification_slider-container">
@@ -1591,22 +1520,20 @@
             </button>
             <div class="swiper certification_slider-swiper">
                 <div class="swiper-wrapper">
-                    @foreach($certificationsList as $cert)
+                    @foreach($partners as $partner)
                         <div class="swiper-slide certification_slider-slide">
                             <div class="certification_slider-item">
-                                <div class="certification_slider-thumb">
-                                    <img src="{{ asset($cert['image']) }}"
-                                         alt="{{ $cert['badge_label'] }}"
-                                         class="certification_slider-img"
-                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                    <div class="certification_slider-fallback" style="display: none;">
-                                        <span>{{ $cert['badge_label'] }}</span>
+                                <a href="{{ $partner->link }}" target="_blank" rel="noopener noreferrer">
+                                    <div class="certification_slider-thumb">
+                                        <img src="{{ $partner->image }}"
+                                            alt="{{ $partner->title }}"
+                                            class="certification_slider-img"
+                                            onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';">
                                     </div>
-                                </div>
-
-                                <h3 class="certification_slider-title">{{ $cert['title'] }}</h3>
+                                </a>
+                                <h3 class="certification_slider-title">{{ $partner->title }}</h3>
                                 <span class="certification_slider-divider"></span>
-                                <p class="certification_slider-desc">{{ $cert['description'] }}</p>
+                                <p class="certification_slider-desc">{{ $partner->description ?? '' }}</p>
                             </div>
                         </div>
                     @endforeach
@@ -1620,23 +1547,23 @@
                     <div class="d-flex align-items-center gap-3">
                         <div class="certification_slider-shield">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
                             </svg>
                         </div>
                         <div>
                             <div class="certification_slider-banner-title">
-                                Every partner. Every process. Every product.
+                                {{ $partnertext->left_bottom_title ?? '' }}
                             </div>
                             <p class="certification_slider-banner-sub">
-                                Built on integrity, verified by globally recognised standards.
+                                {{ $partnertext->left_bottom_description ?? '' }}
                             </p>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-lg-4 text-lg-end">
-                    <a href="{{ url('/approach') }}" class="certification_slider-banner-link">
-                        <span>LEARN MORE ABOUT OUR APPROACH</span>
+                    <a href="/sustainability" class="certification_slider-banner-link">
+                        <span>{{ $partnertext->right_bottom_title ?? '' }}</span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
                         </svg>

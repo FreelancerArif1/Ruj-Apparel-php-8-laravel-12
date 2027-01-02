@@ -12,5 +12,6 @@ class Partner extends Model
         'image',
         'serial',
         'status',
+        'description'
     ];
 }
