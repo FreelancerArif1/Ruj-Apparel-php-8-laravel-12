@@ -3264,17 +3264,15 @@ font-size: 17px;
 }
 /* ============================== Certification Start======================= */
 
-
-/* ==============================Trusted by Start======================= */
+/* ============================== Trusted By Start ============================== */
 .trusted_by-section {
     background-color: #ffffff;
     padding: 72px 0;
     font-family: 'Inter', sans-serif;
+    width: 100%;
     overflow: hidden;
 }
 
-
-/* Header */
 .trusted_by-header {
     margin-bottom: 44px;
 }
@@ -3296,6 +3294,7 @@ font-size: 17px;
     width: 22px;
     height: 1.5px;
     background-color: #f69520;
+    flex-shrink: 0;
 }
 
 .trusted_by-heading {
@@ -3306,56 +3305,87 @@ font-size: 17px;
     color: #0f212d;
     text-transform: uppercase;
     margin-bottom: 0;
+    line-height: 1.3;
+}
+.trusted_by-swiper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.trusted_by-swiper .swiper-wrapper {
+    display: flex;
+    align-items: center;
+    transition-timing-function: linear !important;
+    -webkit-transition-timing-function: linear !important;
 }
 
-/* Smooth Linear Marquee Effect for Swiper */
-.trusted_by-swiper .swiper-wrapper {
+.trusted_by-swiper-left .swiper-wrapper,
+.trusted_by-swiper-right .swiper-wrapper {
     transition-timing-function: linear !important;
 }
-
 .trusted_by-slide {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     height: 76px;
-}
-
-/* Logo Box: Black & White Initially -> Full Color on Hover */
-.trusted_by-logo-box {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+.trusted_by-logo-box {
     width: 100%;
     height: 100%;
     padding: 8px 16px;
-    cursor: pointer;
-}
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    overflow: hidden;
+}
 .trusted_by-logo-img {
-    max-height: 46px;
+    display: block;
+
     max-width: 145px;
+    max-height: 46px;
+
     width: auto;
     height: auto;
+
     object-fit: contain;
+    object-position: center;
+
     filter: grayscale(100%) contrast(1.05);
     opacity: 0.55;
-    transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
-}
 
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
 .trusted_by-logo-box:hover .trusted_by-logo-img {
     filter: grayscale(0%) contrast(1);
     opacity: 1;
     transform: scale(1.06);
 }
-
-/* Fallback text if image file is missing */
 .trusted_by-logo-fallback {
+    display: inline-block;
+
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 1px;
+
     color: #9ca3af;
+
     filter: grayscale(100%);
-    transition: color 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    transition:
+        color 0.3s ease,
+        filter 0.3s ease,
+        transform 0.3s ease;
 }
 
 .trusted_by-logo-box:hover .trusted_by-logo-fallback {
@@ -3363,33 +3393,106 @@ font-size: 17px;
     filter: grayscale(0%);
     transform: scale(1.05);
 }
-
-
-.trusted_by-swiper-left .swiper-wrapper,
-.trusted_by-swiper-right .swiper-wrapper {
-    transition-timing-function: linear !important;
+.trusted_by-swiper-right {
+    margin-top: 24px;
 }
 
-.trusted_by-swiper {
-    width: 100%;
-    overflow: hidden;
+@media (max-width: 991px) {
+
+    .trusted_by-section {
+        padding: 60px 0;
+    }
+
+    .trusted_by-header {
+        margin-bottom: 36px;
+    }
+
+    .trusted_by-slide {
+        height: 70px;
+    }
+
+    .trusted_by-logo-img {
+        max-width: 130px;
+        max-height: 42px;
+    }
+
+    .trusted_by-logo-box {
+        padding: 8px 12px;
+    }
+
 }
 
-.trusted_by-swiper .swiper-wrapper {
-    transition-timing-function: linear !important;
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .trusted_by-section {
+        padding: 50px 0;
+    }
+
+    .trusted_by-header {
+        margin-bottom: 30px;
+    }
+
+    .trusted_by-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .trusted_by-heading {
+        font-size: 1.7rem;
+    }
+
+    .trusted_by-slide {
+        height: 65px;
+    }
+
+    .trusted_by-logo-img {
+        max-width: 110px;
+        max-height: 38px;
+    }
+
+    .trusted_by-logo-fallback {
+        font-size: 15px;
+    }
+
+    .trusted_by-logo-box {
+        padding: 6px 10px;
+    }
+
+    .trusted_by-swiper-right {
+        margin-top: 18px;
+    }
+
 }
 
-.trusted_by-slide {
-    height: auto;
+@media (max-width: 480px) {
+
+    .trusted_by-section {
+        padding: 40px 0;
+    }
+
+    .trusted_by-heading {
+        font-size: 1.5rem;
+    }
+
+    .trusted_by-slide {
+        height: 58px;
+    }
+
+    .trusted_by-logo-img {
+        max-width: 95px;
+        max-height: 34px;
+    }
+
+    .trusted_by-logo-fallback {
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+
 }
 
-.trusted_by-logo-box {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* ==============================Trusted by End======================= */
+/* ============================== Trusted By End ============================== */
 
 /* ==============================Partner Start======================= */
 

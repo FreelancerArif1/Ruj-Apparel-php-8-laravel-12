@@ -745,7 +745,16 @@
                 @endif
                 <!====================sastainability End===========================>
 
-
+                <!====================Trusted by Start===========================>
+                @if (Helper::hasRight('giants.view'))
+                    <li class="nav-item {{ Route::is('giants.index') ? 'active' : '' }}">
+                        <a href="{{ route('giants.index') }}">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
+                            <p class="ms-4">{{ trans('Trusted By') }}</p>
+                        </a>
+                    </li>
+                @endif
+                <!====================Trusted by End===========================>
 
 
             </ul>

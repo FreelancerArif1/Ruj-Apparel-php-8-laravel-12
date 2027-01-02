@@ -1579,33 +1579,12 @@
 
 <!-- ========== TRUSTED BY Start============ -->
 @php
-    $baseRowOne = [
-        ['name' => 'LPP', 'image' => '/uploads/trustedby/1.jpg'],
-        ['name' => 'ASOS', 'image' => '/uploads/trustedby/2.jpg'],
-        ['name' => 'MATALAN', 'image' => '/uploads/trustedby/3.jpg'],
-        ['name' => 'KAPORAL', 'image' => '/uploads/trustedby/4.jpg'],
-        ['name' => 'babyshop', 'image' => '/uploads/trustedby/5.jpg'],
-        ['name' => 'Bonmarché', 'image' => '/uploads/trustedby/6.jpg'],
-        ['name' => 'ZARA', 'image' => '/uploads/trustedby/7.jpg'],
-    ];
-
-    $baseRowTwo = [
-        ['name' => 'Biedronka', 'image' => '/uploads/trustedby/3.jpg'],
-        ['name' => 'MLSE', 'image' => '/uploads/trustedby/6.jpg'],
-        ['name' => 'SixLabel', 'image' => '/uploads/trustedby/4.jpg'],
-        ['name' => 'next', 'image' => '/uploads/trustedby/1.jpg'],
-        ['name' => 'INDITEX', 'image' => '/uploads/trustedby/7.jpg'],
-        ['name' => 'JOHN LEWIS & PARTNERS', 'image' => '/uploads/trustedby/5.jpg'],
-        ['name' => 'LPP', 'image' => '/uploads/trustedby/2.jpg'],
-    ];
-
-    $trustedByRowOne = array_merge($baseRowOne, $baseRowOne);
-    $trustedByRowTwo = array_merge($baseRowTwo, $baseRowTwo);
+    $trustedByRowOne = $giants->concat($giants);
+    $trustedByRowTwo = $giants->concat($giants);
 @endphp
 
 <section class="trusted_by-section">
     <div class="container trusted_by-container">
-
         <!-- Header -->
         <div class="trusted_by-header">
             <div class="trusted_by-eyebrow">
@@ -1614,41 +1593,52 @@
             </div>
             <h2 class="trusted_by-heading">GLOBAL GIANTS</h2>
         </div>
-
         <!-- Slider 1: Moves Left -->
         <div class="swiper trusted_by-swiper trusted_by-swiper-left">
             <div class="swiper-wrapper trusted_by-wrapper">
+
                 @foreach($trustedByRowOne as $brand)
                     <div class="swiper-slide trusted_by-slide">
-                        <div class="trusted_by-logo-box" title="{{ $brand['name'] }}">
-                            <img src="{{ asset($brand['image']) }}"
-                                 alt="{{ $brand['name'] }}"
-                                 class="trusted_by-logo-img"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-                            <span class="trusted_by-logo-fallback" style="display: none;">{{ $brand['name'] }}</span>
+                        <div class="trusted_by-logo-box" title="{{ $brand->title }}">
+
+                            <img src="{{ asset($brand->image) }}"
+                                alt="{{ $brand->title }}"
+                                class="trusted_by-logo-img"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+
+                            <span class="trusted_by-logo-fallback" style="display:none;">
+                                {{ $brand->title }}
+                            </span>
+
                         </div>
                     </div>
                 @endforeach
+
             </div>
         </div>
-
         <!-- Slider 2: Moves Right -->
         <div class="swiper trusted_by-swiper trusted_by-swiper-right mt-4">
             <div class="swiper-wrapper trusted_by-wrapper">
+
                 @foreach($trustedByRowTwo as $brand)
                     <div class="swiper-slide trusted_by-slide">
-                        <div class="trusted_by-logo-box" title="{{ $brand['name'] }}">
-                            <img src="{{ asset($brand['image']) }}"
-                                 alt="{{ $brand['name'] }}"
-                                 class="trusted_by-logo-img"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-                            <span class="trusted_by-logo-fallback" style="display: none;">{{ $brand['name'] }}</span>
+                        <div class="trusted_by-logo-box" title="{{ $brand->title }}">
+
+                            <img src="{{ asset($brand->image) }}"
+                                alt="{{ $brand->title }}"
+                                class="trusted_by-logo-img"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+
+                            <span class="trusted_by-logo-fallback" style="display:none;">
+                                {{ $brand->title }}
+                            </span>
+
                         </div>
                     </div>
                 @endforeach
+
             </div>
         </div>
-
     </div>
 </section>
 <!-- ========== TRUSTED BY End============ -->
@@ -2156,10 +2146,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 </script>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+
     if (typeof Swiper === 'undefined') {
-        console.warn('trusted_by: Swiper is not loaded. Include swiper-bundle.min.js before trusted-by.js.');
+        console.warn('Swiper JS is not loaded.');
         return;
     }
 
@@ -2167,9 +2159,19 @@ document.addEventListener('DOMContentLoaded', function () {
         slidesPerView: 2,
         slidesPerGroup: 1,
         spaceBetween: 20,
+
         loop: true,
-        speed: 1200,
+        speed: 5000,
+
+        allowTouchMove: true,
         grabCursor: true,
+
+        autoplay: {
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: false,
+        },
+
         breakpoints: {
             480: {
                 slidesPerView: 3,
@@ -2190,34 +2192,40 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    const leftEl = document.querySelector('.trusted_by-swiper-left');
-    if (leftEl) {
-        new Swiper(leftEl, {
-            ...baseOptions,
-            autoplay: {
-                delay: 0,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-                reverseDirection: false,
-            },
-        });
-    }
 
-    const rightEl = document.querySelector('.trusted_by-swiper-right');
-    if (rightEl) {
-        new Swiper(rightEl, {
+    // Slider 1: Left Direction
+    document.querySelectorAll('.trusted_by-swiper-left').forEach(function (slider) {
+
+        new Swiper(slider, {
             ...baseOptions,
+
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-                reverseDirection: true,
-            },
+                reverseDirection: false,
+            }
         });
-    }
+
+    });
+
+
+    // Slider 2: Right Direction
+    document.querySelectorAll('.trusted_by-swiper-right').forEach(function (slider) {
+
+        new Swiper(slider, {
+            ...baseOptions,
+
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+                reverseDirection: true,
+            }
+        });
+
+    });
+
 });
 </script>
-
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {

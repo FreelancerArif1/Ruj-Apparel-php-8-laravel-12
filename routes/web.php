@@ -51,7 +51,7 @@ use App\Http\Controllers\Backend\SastainabilityController;
 use App\Http\Controllers\Backend\SastainabilitypageController;
 use App\Http\Controllers\Backend\SastainabilitypillarController;
 use App\Http\Controllers\Backend\PartnertextController;
-
+use App\Http\Controllers\Backend\GiantsController;
 
 
 
@@ -286,3 +286,5 @@ Route::get('/careers/{slug}', [FrontendController::class, 'careerSingle'])->name
 Route::post('/career-submit', [FrontendController::class, 'careerSubmit'])->name('career.submit');
 Route::get('/service/{slug}', [FrontendController::class, 'singleService'])->name('single.service');
 Route::get('/sample-development/{slug}', [FrontendController::class, 'singleSample'])->name('single.sample');
+Route::resource('giants', GiantsController::class);
+Route::get('/giants-list', [GiantsController::class, 'list'])->name('admin.giants.list');

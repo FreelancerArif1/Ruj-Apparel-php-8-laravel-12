@@ -55,6 +55,7 @@ use App\Models\Sastainability;
 use App\Models\Sastainabilitypage;
 use App\Models\Sastainabilitypillar;
 use App\Models\Partnertext;
+use App\Models\Giants;
 
 
 class FrontendController extends Controller
@@ -80,6 +81,7 @@ class FrontendController extends Controller
         $parentIds = [1, 2, 3];
         $samplecategories = Samplecategory::where('status', 1)->orderBy('serial', 'asc')->get();
         $partners = Partner::where('status', 1)->orderBy('serial', 'asc')->get();
+        $giants = Giants::where('status', 1)->orderBy('serial', 'asc')->get();
 
         $productcategoryhomepage = Productcategory::where('status', 1)
             ->where(function ($q) use ($parentIds) {
@@ -100,6 +102,7 @@ class FrontendController extends Controller
         $trackingtitle = Trackingtitle::where('id', 1)->first();
         $sliders = Slider::where('status', 1)->select('title', 'image', 'short_description', 'description')->orderBy('serial', 'asc')->get();
         return view('frontend.pages.home', compact(
+            'giants',
             'partnertext',
             'partners',
             'sastainability',
