@@ -16,10 +16,10 @@
             {!! $sastainabilitypage->main_description !!}
           </div>
           <div class="sust-hero-btn-group">
-            <a href="#contact" class="sust-hero-btn-primary">
+            <a href="/contact" class="sust-hero-btn-primary">
               Work With Us <i class="fa fa-long-arrow-right"></i>
             </a>
-            <a href="#pillars" class="sust-hero-btn-outline">
+            <a href="/capabilities" class="sust-hero-btn-outline">
               Our Capabilities
             </a>
           </div>
@@ -153,7 +153,7 @@
     <div class="sust-cta-title">
       {!! $sastainabilitypage->partner_bottom_title !!}
     </div>
-    <a href="#" class="sust-cta-btn">
+    <a href="/contact" class="sust-cta-btn">
       Get In Touch <i class="fa fa-external-link"></i>
     </a>
   </div>

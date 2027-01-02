@@ -1222,7 +1222,7 @@
                     {!! $sastainability->main_description !!}
                 </div>
 
-                <a href="{{ url('/sustainability') }}" class="sustainability-cta-btn">
+                <a href="/sustainability" class="sustainability-cta-btn">
                     <span>OUR SUSTAINABILITY JOURNEY</span>
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
