@@ -2219,7 +2219,7 @@ document.addEventListener('DOMContentLoaded', function () {
         spaceBetween: 20,
 
         loop: true,
-        speed: 5000,
+        speed: 3000,
 
         allowTouchMove: true,
         grabCursor: true,
